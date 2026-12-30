@@ -5105,7 +5105,7 @@ document.addEventListener("click", e => {
     store.set("manzai-my-perfs", myPerfs); refreshShows(); return;
   }
 });
-document.addEventListener("input", e => {
+function handleSearchInput(e){
   if(e.target.dataset && e.target.dataset.search){
     galleryState[e.target.dataset.search].q = e.target.value;
     refreshGallery(e.target.dataset.search);
@@ -5113,7 +5113,9 @@ document.addEventListener("input", e => {
     dictQuery = e.target.value;
     document.getElementById("dict").innerHTML = dictHTML();
   }
-});
+}
+document.addEventListener("input", e => { if(e.isComposing) return; handleSearchInput(e); });
+document.addEventListener("compositionend", e => { handleSearchInput(e); });
 document.addEventListener("submit", e => {
   if(e.target.id !== "add-form") return;
   e.preventDefault();
