@@ -150,6 +150,35 @@ form.add .submit{background:var(--accent);color:var(--on-accent);border-radius:9
 .sheet ul.works{margin:0;padding-left:20px}
 .favbtn{border:1px solid var(--border);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:700}
 .favbtn.on{background:var(--gold-bg);color:#000;border-color:var(--gold-bg)}
+
+/* ===== 2026-12-30 分頁＋極簡改版 ===== */
+main{max-width:880px;padding:20px 20px 72px}
+.poster{border:none;background:none;padding:18px 0 0}
+.poster .big{font-size:clamp(40px,9vw,56px);letter-spacing:.18em}
+.poster .mic{display:none}
+.poster .sub{margin-top:6px;letter-spacing:.45em;font-size:11px}
+h1{font-size:clamp(24px,5vw,32px);text-align:center;margin:14px 0 8px}
+.lede{max-width:640px;margin:0 auto;text-align:center;font-size:15px}
+.duo{max-width:640px;margin:16px auto 0}
+.duo div{background:var(--surface);border:1px solid var(--border)}
+nav{margin:26px -20px 0;padding:10px 20px;border-bottom:1px solid var(--border)}
+nav .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+nav .row::-webkit-scrollbar{display:none}
+nav a{flex:none;border:none;background:none;padding:8px 14px;border-radius:999px;color:var(--dim)}
+nav a[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
+section[hidden]{display:none}
+.sec-head{margin:30px 0 14px}
+.sec-head .no{display:none}
+.sec-head h2{font-size:24px}
+h3.sub{margin:38px 0 14px;font-size:19px}
+.grid{gap:16px}
+.card{padding:18px}
+.filters{display:none;margin-top:6px;padding:14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.filters.open{display:block}
+.filters .chips:first-child{margin-top:0}
+.filter-toggle{margin-top:12px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:700}
+.search{margin-top:4px}
+@media(max-width:640px){main{padding:16px 16px 64px}nav{margin:22px -16px 0;padding:10px 16px}.duo{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -167,8 +196,8 @@ form.add .submit{background:var(--accent);color:var(--on-accent);border-radius:9
     <div><b>😤 吐槽</b><p>「才沒省到電啊！只是你看不到，房間還是亮著的！」</p></div>
   </div>
 </header>
-<nav aria-label="區塊導覽"><div class="row">
-  <a href="#taiwan">🇹🇼 台灣漫才</a><a href="#japan">🇯🇵 日本漫才</a><a href="#styles">風格分類圖鑑</a><a href="#shows">🇹🇼 台灣演出</a>
+<nav aria-label="區塊導覽"><div class="row" role="tablist">
+  <a href="#taiwan" data-tab="taiwan" role="tab">🇹🇼 台灣漫才</a><a href="#japan" data-tab="japan" role="tab">🇯🇵 日本漫才</a><a href="#styles" data-tab="styles" role="tab">風格分類</a><a href="#shows" data-tab="shows" role="tab">🇹🇼 台灣演出</a>
 </div></nav>
 <div id="app"></div>
 </main>
@@ -4764,14 +4793,18 @@ function galleryHTML(region){
         <span class="more" style="display:block">看完整百科 →</span>
       </button></article>`;
   }).join("");
+  const activeFilters = st.styles.size + st.agencies.size + st.decades.size + st.statuses.size + (st.award?1:0) + (st.favOnly?1:0);
   return `<input class="search" data-search="${region}" aria-label="搜尋${label}組合、成員、代表作或事務所"
       placeholder="搜尋${label}團名、成員、代表作、事務所…" value="${esc(st.q)}">
+    <button type="button" class="filter-toggle" data-toggle-filters="${region}" aria-expanded="${!!filtersOpen[region]}">${filtersOpen[region] ? "收起篩選 ▲" : "篩選 ▼"}${activeFilters ? `（已選 ${activeFilters}）` : ""}</button>
+    <div class="filters${filtersOpen[region] ? " open" : ""}">
     <div class="chips" role="group" aria-label="${label}風格流派篩選">${styleChips}</div>
     <div class="chips" role="group" aria-label="${label}事務所複選篩選"><span class="lab">事務所（複選）</span>${agencyChips}</div>
     <div class="chips" role="group" aria-label="${label}成立年代複選篩選"><span class="lab">成立年代（複選）</span>${decadeChips}</div>
     <div class="chips" role="group" aria-label="${label}目前狀態複選篩選"><span class="lab">狀態（複選）</span>${statusChips}
       ${chip("🏆 只看獲獎／決賽", st.award, `data-g="${region}" data-k="award"`, true)}
       ${chip("★ 只看我的收藏", st.favOnly, `data-g="${region}" data-k="favOnly"`, true)}</div>
+    </div>
     <p class="count">${label}共 ${acts.length} 組，篩選後 ${filtered.length} 組</p>
     ${filtered.length === 0 ? `<p class="empty">${st.favOnly ? "還沒有收藏，點卡片右上角的星星收藏喜歡的組合。" : "找不到符合的組合，放寬篩選或換個關鍵字。"}</p>`
       : `<div class="grid" style="margin-top:12px">${cards}</div>`}`;
@@ -4785,6 +4818,8 @@ const ALL_INFO = [...C.TW_EVENTS, ...C.VENUES, ...C.JP_ECOSYSTEM, ...C.AGENCIES,
 
 /* ---------- 頁面狀態 ---------- */
 let spoiler = false, styleTab = STYLES7[0].id, dictQuery = "", openTerm = null, perfFilter = "all", showAdd = false, formError = "";
+let activeTab = ["taiwan","japan","styles","shows"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "taiwan";
+const filtersOpen = { tw:false, jp:false };
 
 function dictHTML(){
   const list = C.DICTIONARY.filter(d => !dictQuery.trim() ||
@@ -4930,6 +4965,13 @@ function render(){
       <p>嚴格僅收錄台灣演出（專場、聯演、Open Mic）。</p></div>
     <div id="shows-box">${showsHTML()}</div>
   </section>`;
+  applyTab();
+}
+function applyTab(){
+  document.querySelectorAll("#app > section").forEach(sec => { sec.hidden = sec.id !== activeTab; });
+  document.querySelectorAll("nav a[data-tab]").forEach(a => {
+    if(a.dataset.tab === activeTab) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
 }
 function refreshGallery(region){
   const el = document.getElementById("gallery-" + region);
@@ -5062,6 +5104,12 @@ document.addEventListener("submit", e => {
     sourceUrl: "", note: "自己新增的演出（存在這台裝置的瀏覽器）。", mine: true });
   store.set("manzai-my-perfs", myPerfs);
   showAdd = false; formError = ""; perfFilter = "all"; refreshShows();
+});
+document.addEventListener("click", e => {
+  const tab = e.target.closest("nav a[data-tab]");
+  if(tab){ e.preventDefault(); activeTab = tab.dataset.tab; history.replaceState(null,"","#"+activeTab); applyTab(); window.scrollTo({top:0,behavior:"smooth"}); return; }
+  const ft = e.target.closest("[data-toggle-filters]");
+  if(ft){ const r = ft.dataset.toggleFilters; filtersOpen[r] = !filtersOpen[r]; refreshGallery(r); }
 });
 render();
 
