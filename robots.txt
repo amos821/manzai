@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amos821.github.io/manzai/sitemap.xml
