@@ -161,6 +161,9 @@ form.add .submit{background:var(--accent);color:var(--on-accent);border-radius:9
 .sheet ul.works{margin:0;padding-left:20px}
 .favbtn{border:1px solid var(--border);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:700}
 .favbtn.on{background:var(--gold-bg);color:#000;border-color:var(--gold-bg)}
+.actlinks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.actlinks a{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;text-decoration:none;color:var(--text)}
+.actlinks a:hover{border-color:var(--gold-bg)}
 
 /* ===== 2026-12-30 分頁＋極簡改版 ===== */
 /* Crash Baggage 風配色：計程車黃＋黑＋霧面白，輔以石油藍 */
@@ -437,14 +440,14 @@ const DATA = {
      "name": "阿達（陳彥達）",
      "birth": "1983-07-29",
      "role": "吐槽（ツッコミ）",
-     "position": "未公開",
+     "position": "客席左（下手）",
      "note": "北藝大戲劇系"
     },
     {
      "name": "康康（何瑞康）",
      "birth": "1984-09-25",
      "role": "裝傻（ボケ）",
-     "position": "未公開",
+     "position": "客席右（上手）",
      "note": "北藝大戲劇系・主要編劇"
     }
    ]
@@ -460,21 +463,21 @@ const DATA = {
    "intro": "日本吉本興業派駐台灣的漫才搭檔，以日語、中文混搭演出，把正宗日式漫才推廣給台灣觀眾，是台灣漫才場景的重要推手。",
    "highlight": "主持卡米地「漫才歐噴麥」",
    "sourceUrl": "https://www.cna.com.tw/culture/article/20240811w003",
-   "detail": "日本吉本興業派駐台灣的漫才搭檔，2009年在日本結成、2015年起長居台灣。以日語、中文混搭演出，玩台日文化差異與台灣諧音哏，是台灣漫才場景的重要推手，主持卡米地「漫才歐噴麥」與 Podcast《你聽得懂ㄇ？》。",
+   "detail": "日本吉本興業派駐台灣的漫才搭檔，2009年在日本結成、2015年起長居台灣。以日語、中文混搭演出，玩台日文化差異與台灣諧音哏，是台灣漫才場景的重要推手，主持卡米地「漫才歐噴麥」與 Podcast《你聽得懂ㄇ？》。兩人同為 1984 年生，2026 年底在 Podcast 宣布拿到台灣永久居留證。",
    "style": "中日混搭・諧音哏",
    "membersDetail": [
     {
      "name": "三木奮",
-     "birth": "",
+     "birth": "1984-06-01",
      "role": "裝傻（ボケ）",
-     "position": "未公開",
+     "position": "客席右（上手）",
      "note": "日本吉本興業"
     },
     {
      "name": "太田拓郎",
-     "birth": "",
+     "birth": "1984-12-28",
      "role": "吐槽（ツッコミ）",
-     "position": "未公開",
+     "position": "客席左（下手）",
      "note": "日本吉本興業"
     }
    ]
@@ -497,14 +500,14 @@ const DATA = {
      "name": "菜頭（蔡承儒）",
      "birth": "",
      "role": "裝傻（ボケ）",
-     "position": "未公開",
+     "position": "客席左（下手）",
      "note": ""
     },
     {
      "name": "冠冠（吳冠廷）",
      "birth": "",
      "role": "吐槽（ツッコミ）",
-     "position": "未公開",
+     "position": "客席右（上手）",
      "note": "段子作者"
     }
    ]
@@ -527,14 +530,14 @@ const DATA = {
      "name": "靖兒",
      "birth": "",
      "role": "吐槽（強力喜靖）",
-     "position": "未公開",
+     "position": "客席右（上手）",
      "note": "爆青筋式吐槽"
     },
     {
      "name": "喜德",
      "birth": "",
      "role": "裝傻（強力喜靖）",
-     "position": "未公開",
+     "position": "客席左（下手）",
      "note": ""
     },
     {
@@ -619,40 +622,40 @@ const DATA = {
    "nameAlt": "",
    "region": "tw",
    "members": "董軒（董任軒）、耿賢（林耿賢）、阿量（蔡惟量）、木森（林木森）",
-   "formed": "2019-01",
+   "formed": "2019-01-22",
    "tags": "短劇,職男人生,高票房",
    "intro": "2019年成立的喜劇團體，以日式漫才與短劇為主要形式，《職男人生》系列全台巡演，累積大量票房。",
    "highlight": "連續多年登上 OPENTIX 熱銷榜",
    "sourceUrl": "https://zh.wikipedia.org/wiki/%E9%9D%A2%E7%99%BD%E5%A4%A7%E4%B8%88%E5%A4%AB",
-   "detail": "團名取自日文「おもしろい だいじょうぶ」（有趣，沒問題）。董軒、耿賢、阿量、西追四位創辦成員 2013 年在魚蹦興業結緣（董軒＋耿賢當時組合名「舞力舞WOW」），相繼離團當上班族後，2017 年底重聚，2019 年 1 月正式創辦面白大丈夫。團內由兩對漫才組合組成：「搞笑救星」董軒（團長・裝傻）＋耿賢（劇本統籌・吐槽）；另一對最初是「過敏原人」阿量（副團長・裝傻）＋西追（吐槽），西追 2022 年離團後，木森（原屏風表演班、故事工廠演員）加入與阿量組成「森量」，即現在的搞笑救星＋森量。代表系列《職男人生》漫才＋短劇全台巡演逾 40 萬人次、連續多年登上 OPENTIX 熱銷榜，並有 YouTube 頻道與 Podcast《面白ON AIR》。",
+   "detail": "團名取自日文「おもしろい だいじょうぶ」（有趣，沒問題）。董軒、耿賢、阿量、西追四位創辦成員 2013 年在魚蹦興業結緣（董軒＋耿賢當時組合名「舞力舞WOW」），相繼離團當上班族後，2017 年底重聚，2019 年 1 月 22 日正式創辦面白大丈夫。團內由兩對漫才組合組成：「搞笑救星」董軒（團長・裝傻）＋耿賢（劇本統籌・吐槽）；另一對最初是「過敏原人」阿量（副團長・裝傻）＋西追（吐槽），西追 2022 年離團後，木森（原屏風表演班、故事工廠演員）加入與阿量組成「森量」，即現在的搞笑救星＋森量。代表系列《職男人生》漫才＋短劇全台巡演逾 40 萬人次、連續多年登上 OPENTIX 熱銷榜，並有 YouTube 頻道與 Podcast《面白ON AIR》。",
    "style": "漫才＋短劇・職場題材",
    "membersDetail": [
     {
      "name": "董軒（董任軒）",
      "birth": "",
      "role": "搞笑救星・裝傻（團長）",
-     "position": "未公開",
+     "position": "客席右（上手）",
      "note": ""
     },
     {
      "name": "耿賢（林耿賢）",
      "birth": "",
      "role": "搞笑救星・吐槽（劇本統籌）",
-     "position": "未公開",
+     "position": "客席左（下手）",
      "note": ""
     },
     {
      "name": "阿量（蔡惟量）",
      "birth": "",
      "role": "森量（副團長）",
-     "position": "未公開",
+     "position": "客席右（上手）",
      "note": ""
     },
     {
      "name": "木森（林木森）",
      "birth": "",
      "role": "森量（2022 加入）",
-     "position": "未公開",
+     "position": "客席左（下手）",
      "note": ""
     }
    ]
@@ -4696,6 +4699,470 @@ const DATA = {
 };
 const C = DATA.content, ACTS = DATA.acts;
 const STYLES7 = C.STYLES7, ACT_EXTRA = C.ACT_EXTRA;
+/* 台灣組合官方連結（2026-12-30 查證；僅收團體帳號，成員個人帳號不收） */
+const ACT_LINKS = {
+ "dacon": [
+  [
+   "YouTube",
+   "達康.come笑Tube",
+   "https://www.youtube.com/user/dacondacome"
+  ],
+  [
+   "Instagram",
+   "@dacon.come",
+   "https://www.instagram.com/dacon.come/"
+  ],
+  [
+   "Facebook",
+   "達康.come漫才屋",
+   "https://www.facebook.com/dacon.come"
+  ]
+ ],
+ "manzai-shaoye": [
+  [
+   "YouTube",
+   "漫才少爺",
+   "https://www.youtube.com/@mancai_shaoye"
+  ],
+  [
+   "Instagram",
+   "@mancai_shaoye",
+   "https://www.instagram.com/mancai_shaoye/"
+  ],
+  [
+   "Facebook",
+   "漫才少爺",
+   "https://www.facebook.com/mancaishaoye"
+  ]
+ ],
+ "caiguan": [
+  [
+   "YouTube",
+   "菜冠雙頭",
+   "https://www.youtube.com/@SM88888"
+  ],
+  [
+   "Instagram",
+   "@sm538451",
+   "https://www.instagram.com/sm538451/"
+  ],
+  [
+   "Facebook",
+   "菜冠雙頭的漫才村",
+   "https://www.facebook.com/%E8%8F%9C%E5%86%A0%E9%9B%99%E9%A0%AD%E7%9A%84%E6%BC%AB%E6%89%8D%E6%9D%91-100410484789627/"
+  ]
+ ],
+ "yuren": [
+  [
+   "YouTube",
+   "娛人時代",
+   "https://www.youtube.com/@comedytimes0401"
+  ],
+  [
+   "Instagram",
+   "@comedytimes0401",
+   "https://www.instagram.com/comedytimes0401/"
+  ],
+  [
+   "Facebook",
+   "娛人時代",
+   "https://www.facebook.com/comedytimes0401"
+  ]
+ ],
+ "zhixin": [
+  [
+   "YouTube",
+   "支薪好友",
+   "https://www.youtube.com/@fwb.manzai"
+  ],
+  [
+   "Instagram",
+   "@fwb.manzai",
+   "https://www.instagram.com/fwb.manzai/"
+  ]
+ ],
+ "baoluo": [
+  [
+   "YouTube",
+   "暴羅WALK",
+   "https://www.youtube.com/@walk1365"
+  ],
+  [
+   "Instagram",
+   "@b.l.walkshop",
+   "https://www.instagram.com/b.l.walkshop/"
+  ],
+  [
+   "Facebook",
+   "暴羅WALK",
+   "https://www.facebook.com/b.l.walkshop/"
+  ]
+ ],
+ "mianbai": [
+  [
+   "YouTube",
+   "面白大丈夫",
+   "https://www.youtube.com/@funnynoproblem"
+  ],
+  [
+   "Instagram",
+   "@funnynoproblem",
+   "https://www.instagram.com/funnynoproblem/"
+  ],
+  [
+   "Facebook",
+   "面白大丈夫",
+   "https://www.facebook.com/profile.php?id=61576838551112"
+  ]
+ ],
+ "xiandian": [
+  [
+   "Instagram",
+   "@doitnow.manzai",
+   "https://www.instagram.com/doitnow.manzai/"
+  ],
+  [
+   "Facebook",
+   "現點現做",
+   "https://www.facebook.com/Doitnow.manzai"
+  ]
+ ],
+ "fuli": [
+  [
+   "YouTube",
+   "福狸男孩",
+   "https://www.youtube.com/@tanukiboy"
+  ],
+  [
+   "Instagram",
+   "@tanukiboy0225",
+   "https://www.instagram.com/tanukiboy0225/"
+  ],
+  [
+   "Facebook",
+   "福狸男孩",
+   "https://www.facebook.com/tanukiboy0225"
+  ]
+ ],
+ "zhenhuihui": [
+  [
+   "YouTube",
+   "溱會灰",
+   "https://www.youtube.com/channel/UC8y_V88jwNeOe5jX_X9Za6w"
+  ],
+  [
+   "Instagram",
+   "@zhen_hui_hui",
+   "https://www.instagram.com/zhen_hui_hui"
+  ]
+ ],
+ "renyemen": [
+  [
+   "YouTube",
+   "任葉門",
+   "https://www.youtube.com/channel/UCvbZgmwmZFw3lF7IqRooSlA"
+  ],
+  [
+   "Instagram",
+   "@jen.yeh.door",
+   "https://www.instagram.com/jen.yeh.door"
+  ]
+ ],
+ "qiaobada": [
+  [
+   "YouTube",
+   "巧芭達麵包坊",
+   "https://www.youtube.com/@%E5%B7%A7%E8%8A%AD%E9%81%94%E9%BA%B5%E5%8C%85%E5%9D%8A"
+  ],
+  [
+   "Instagram",
+   "@chill_ba_da",
+   "https://www.instagram.com/chill_ba_da"
+  ]
+ ],
+ "youtule": [
+  [
+   "YouTube",
+   "又兔了",
+   "https://www.youtube.com/@youtoomanzai1022"
+  ],
+  [
+   "Instagram",
+   "@youtoomanzai",
+   "https://www.instagram.com/youtoomanzai"
+  ]
+ ],
+ "haozhuyi": [
+  [
+   "YouTube",
+   "好竹弋",
+   "https://www.youtube.com/@goodideamanzai"
+  ],
+  [
+   "Instagram",
+   "@goodideamanzai",
+   "https://www.instagram.com/goodideamanzai"
+  ],
+  [
+   "Facebook",
+   "Good Idea！好竹弋！",
+   "https://www.facebook.com/profile.php?id=100089264941341"
+  ]
+ ],
+ "danvzi": [
+  [
+   "YouTube",
+   "大女子集團",
+   "https://www.youtube.com/@loud_lady_society"
+  ],
+  [
+   "Instagram",
+   "@loud_lady_society",
+   "https://www.instagram.com/loud_lady_society"
+  ]
+ ],
+ "harusame": [
+  [
+   "YouTube",
+   "春雨の漫才株式會社",
+   "https://www.youtube.com/@harusame.manzai"
+  ],
+  [
+   "Instagram",
+   "@harusame_manzai",
+   "https://www.instagram.com/harusame_manzai"
+  ],
+  [
+   "Facebook",
+   "春雨の漫才株式會社",
+   "https://www.facebook.com/harusame.akch"
+  ]
+ ],
+ "papaye": [
+  [
+   "YouTube",
+   "趴趴葉Papaya",
+   "https://www.youtube.com/@papayeahpapaya"
+  ],
+  [
+   "Instagram",
+   "@papayeahpapaya",
+   "https://www.instagram.com/papayeahpapaya"
+  ],
+  [
+   "Facebook",
+   "趴趴葉Papaya",
+   "https://www.facebook.com/papayeahpapaya"
+  ]
+ ],
+ "sijiao": [
+  [
+   "YouTube",
+   "四角關係4ngle",
+   "https://www.youtube.com/channel/UCzV6nUrOnlKSA7M6MspHzeQ"
+  ],
+  [
+   "Instagram",
+   "@4ngle_comedy",
+   "https://www.instagram.com/4ngle_comedy"
+  ]
+ ],
+ "naozhenda": [
+  [
+   "YouTube",
+   "惱振蛋",
+   "https://www.youtube.com/@nowzendang"
+  ],
+  [
+   "Instagram",
+   "@now.zen.dang",
+   "https://www.instagram.com/now.zen.dang/"
+  ]
+ ],
+ "citypleasure": [
+  [
+   "YouTube",
+   "City Pleasure漫才",
+   "https://www.youtube.com/@CityPleasure%E6%BC%AB%E6%89%8D"
+  ],
+  [
+   "Instagram",
+   "@citypleasure",
+   "https://www.instagram.com/citypleasure/"
+  ]
+ ],
+ "meidi": [
+  [
+   "YouTube",
+   "妹迪 IN TAIWAN",
+   "https://www.youtube.com/@%E5%A6%B9%E8%BF%AAintaiwan"
+  ],
+  [
+   "Instagram",
+   "@mdintaiwan",
+   "https://www.instagram.com/mdintaiwan/"
+  ],
+  [
+   "Facebook",
+   "妹迪 IN TAIWAN",
+   "https://www.facebook.com/profile.php?id=61578362524888"
+  ]
+ ],
+ "baoxiu": [
+  [
+   "YouTube",
+   "爆秀集團BaKu Show",
+   "https://www.youtube.com/@BaKushow24"
+  ],
+  [
+   "Instagram",
+   "@bakushow24",
+   "https://www.instagram.com/bakushow24/"
+  ],
+  [
+   "Facebook",
+   "爆秀集團",
+   "https://www.facebook.com/bakushow24"
+  ]
+ ],
+ "hean": [
+  [
+   "YouTube",
+   "河岸JUMP!",
+   "https://www.youtube.com/@han_jumping"
+  ],
+  [
+   "Instagram",
+   "@han_jumping",
+   "https://www.instagram.com/han_jumping/"
+  ],
+  [
+   "Facebook",
+   "河岸Jump！",
+   "https://www.facebook.com/%E6%B2%B3%E5%B2%B8%E8%BE%A3%E8%BF%AA%E8%B3%BD-110006194689868"
+  ]
+ ],
+ "taiqu": [
+  [
+   "YouTube",
+   "退屈俱樂部",
+   "https://www.youtube.com/@TaikutsuClub"
+  ],
+  [
+   "Instagram",
+   "@taikutsuclub",
+   "https://www.instagram.com/taikutsuclub/"
+  ]
+ ],
+ "wuye": [
+  [
+   "Instagram",
+   "@wuyeh.hobo",
+   "https://www.instagram.com/wuyeh.hobo/"
+  ]
+ ],
+ "sk2": [
+  [
+   "Instagram",
+   "@sk2.comedy",
+   "https://www.instagram.com/sk2.comedy/"
+  ]
+ ],
+ "ahou": [
+  [
+   "YouTube",
+   "啊吼啊吼",
+   "https://www.youtube.com/channel/UC37WDu5G6LibySiu8RHvpmg"
+  ],
+  [
+   "Instagram",
+   "@manzai_ahoaho",
+   "https://www.instagram.com/manzai_ahoaho/"
+  ],
+  [
+   "Facebook",
+   "啊吼啊吼",
+   "https://www.facebook.com/profile.php?id=61579418322199"
+  ]
+ ],
+ "lundun": [
+  [
+   "YouTube",
+   "倫敦古印度",
+   "https://www.youtube.com/@london_ancientindia"
+  ],
+  [
+   "Instagram",
+   "@london_ancientindia",
+   "https://www.instagram.com/london_ancientindia/"
+  ]
+ ],
+ "jiadian": [
+  [
+   "Instagram",
+   "@jiaya_manzai",
+   "https://www.instagram.com/jiaya_manzai/"
+  ]
+ ],
+ "bairimeng": [
+  [
+   "YouTube",
+   "白日夢鑰匙",
+   "https://www.youtube.com/@KdaydrEamY"
+  ],
+  [
+   "Instagram",
+   "@kdaydreamy",
+   "https://www.instagram.com/kdaydreamy/"
+  ]
+ ],
+ "smile-danny": [
+  [
+   "YouTube",
+   "微笑丹尼的喜劇頻道",
+   "https://www.youtube.com/channel/UC18MkUFPSu0Ro52R2_9aI1g"
+  ],
+  [
+   "Instagram",
+   "@iamsmiledanny",
+   "https://www.instagram.com/iamsmiledanny/"
+  ],
+  [
+   "Facebook",
+   "微笑丹尼",
+   "https://www.facebook.com/IamSmileDanny/"
+  ]
+ ],
+ "wanxiao-junzi": [
+  [
+   "YouTube",
+   "玩笑君子",
+   "https://www.youtube.com/@%E7%8E%A9%E7%AC%91%E5%90%9B%E5%AD%90"
+  ],
+  [
+   "Instagram",
+   "@funny_gentleman_manzai",
+   "https://www.instagram.com/funny_gentleman_manzai/"
+  ]
+ ],
+ "yubeng": [
+  [
+   "YouTube",
+   "魚蹦興業",
+   "https://www.youtube.com/@yubon99"
+  ],
+  [
+   "Instagram",
+   "@yubon99",
+   "https://www.instagram.com/yubon99/"
+  ],
+  [
+   "Facebook",
+   "魚蹦興業",
+   "https://www.facebook.com/yubon99"
+  ]
+ ]
+};
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = {
   get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
@@ -5035,6 +5502,9 @@ function openAct(slug){
       <button type="button" class="favbtn${fav ? " on" : ""}" data-fav="${slug}" aria-pressed="${fav}" aria-label="${fav ? "取消收藏" : "收藏"} ${esc(a.name)}">${fav ? "★ 已收藏" : "☆ 收藏"}</button>
       ${styleObjs.map(s => `<span class="badge" style="margin:0">${esc(s.name)}</span>`).join("")}</div>
     ${a.highlight ? `<p style="color:var(--gold);font-weight:700">${esc(a.highlight)}</p>` : ""}
+    ${a.region === "tw" ? `<h4>官方連結</h4>${(ACT_LINKS[slug] || []).length
+      ? `<div class="actlinks">${ACT_LINKS[slug].map(([plat, label, url]) => `<a href="${esc(url)}" target="_blank" rel="noreferrer">${esc(plat)}・${esc(label)} ↗</a>`).join("")}</div>`
+      : `<p style="font-size:14px" class="dim">尚未查到團體官方帳號（YouTube／Instagram／Facebook），不放成員個人帳號。</p>`}` : ""}
     <h4>深度風格解析</h4><p>${esc(a.detail)}</p>
     ${styleObjs.map(s => `<p style="font-size:14px" class="dim"><strong style="color:var(--text)">${esc(s.name)}：</strong>${esc(s.mechanism)}節奏上${esc(s.rhythm)}</p>`).join("")}
     <p class="callout"><strong>推薦入門觀眾：</strong>${esc(recommendOf(a))}</p>
