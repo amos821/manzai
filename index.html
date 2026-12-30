@@ -4999,11 +4999,14 @@ function applyTab(){
 }
 function refreshGallery(region){
   const el = document.getElementById("gallery-" + region);
-  const active = document.activeElement;
-  const wasSearch = active && active.dataset && active.dataset.search === region;
-  const pos = wasSearch ? active.selectionStart : null;
+  const oldInp = el.querySelector("[data-search]");
+  const wasSearch = document.activeElement === oldInp;
   el.innerHTML = galleryHTML(region);
-  if(wasSearch){ const inp = el.querySelector("[data-search]"); inp.focus(); inp.setSelectionRange(pos, pos); }
+  if(oldInp){
+    const newInp = el.querySelector("[data-search]");
+    newInp.replaceWith(oldInp);
+    if(wasSearch && document.activeElement !== oldInp) oldInp.focus();
+  }
 }
 function refreshShows(){ document.getElementById("shows-box").innerHTML = showsHTML(); }
 
