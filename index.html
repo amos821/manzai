@@ -1,0 +1,5070 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>漫才百科｜台灣・日本漫才圖鑑與演出資訊</title>
+<meta name="description" content="繁體中文漫才百科與圖鑑：台灣 36 組、日本 42 組組合圖鑑，M-1 歷屆冠軍、風格分類、行話詞典與台灣漫才演出資訊。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff6e8;--surface:#fffdf7;--surface2:#fdeed3;--text:#241612;--dim:#7a5c4e;--border:#e8d5bd;--accent:#7a1622;--on-accent:#fff6e8;--gold:#b97e04;--gold-bg:#f2b705;--teal:#0f766e;--radius:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#171210;--surface:#241a16;--surface2:#2f2019;--text:#fdf1de;--dim:#c4a68d;--border:#453126;--accent:#e0576b;--on-accent:#2a0a10;--gold:#f2b705;--teal:#2dd4bf}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6}
+main{max-width:768px;margin:0 auto;padding:16px 16px 64px}
+h1,h2,h3,.serif{font-family:"Noto Serif TC","PingFang TC",serif}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:36px}
+input{font:inherit;color:var(--text)}
+a{color:var(--teal)}
+.poster{border:2px solid var(--accent);border-radius:var(--radius);background:radial-gradient(circle at 50% 120%,var(--surface2),var(--surface) 65%);padding:28px 16px 22px;text-align:center;overflow:hidden}
+.poster .big{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(64px,18vw,110px);line-height:1;letter-spacing:.08em;color:var(--accent)}
+.poster .big span{color:var(--gold)}
+.poster .sub{margin-top:10px;font-weight:700;letter-spacing:.35em;font-size:13px;color:var(--dim)}
+.mic{display:block;margin:6px auto 0}
+h1{font-size:clamp(28px,7vw,38px);font-weight:900;line-height:1.25;margin:18px 0 8px}
+h1 .red{color:var(--accent)}
+.lede{color:var(--dim);margin:0}
+.lede strong{color:var(--text)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;font-size:14px}
+.duo div{background:var(--surface2);border-radius:var(--radius);padding:12px}
+.duo p{margin:4px 0 0;color:var(--dim)}
+.duo b{display:block}
+nav{position:sticky;top:0;z-index:10;margin:22px -16px 0;padding:8px 16px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px)}
+nav .row{display:flex;flex-wrap:wrap;gap:8px}
+nav a{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;color:var(--text);text-decoration:none}
+section{scroll-margin-top:64px}
+.sec-head{margin:48px 0 16px}
+.sec-head .no{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;color:var(--gold);margin-right:12px}
+.sec-head h2{display:inline;font-size:26px;font-weight:900}
+.sec-head p{margin:4px 0 0;font-size:14px;color:var(--dim)}
+h3.sub{font-size:20px;font-weight:900;margin:32px 0 12px}
+.grid{display:grid;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:16px;text-align:left;width:100%}
+.card h4{font-family:"Noto Serif TC",serif;font-size:18px;font-weight:900;margin:0;line-height:1.35}
+.card .sub2{color:var(--teal);font-weight:700;font-size:14px;margin:2px 0 0}
+.card .body{color:var(--dim);font-size:14px;margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{color:var(--teal);font-weight:700;font-size:14px;margin:8px 0 0}
+.search{width:100%;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:10px 16px;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.chips .lab{font-size:12px;font-weight:700;color:var(--dim)}
+.chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.chip.gold[aria-pressed="true"]{background:var(--gold-bg);color:#000;border-color:var(--gold-bg)}
+.count{font-size:14px;color:var(--dim);margin:10px 0 0}
+.empty{padding:40px 0;text-align:center;color:var(--dim)}
+.act-card{position:relative}
+.fav{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:999px;font-size:20px;color:var(--dim)}
+.fav.on{color:var(--gold)}
+.act-main{display:block;width:100%;text-align:left;padding:0}
+.act-top{display:flex;align-items:center;gap:12px;padding-right:36px}
+.avatar{flex:none;width:48px;height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif TC",serif;font-weight:900;color:#fff;background:var(--teal)}
+.avatar.jp{background:var(--accent);color:var(--on-accent)}
+.act-name{font-family:"Noto Serif TC",serif;font-size:18px;font-weight:900;line-height:1.3;display:block}
+.act-meta{font-size:12px;color:var(--dim);display:block}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.tags li{background:var(--surface2);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.hl{color:var(--gold);font-weight:700;font-size:14px;margin:8px 0 0}
+.intro{color:var(--dim);font-size:14px;margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.champ{background:var(--accent);color:var(--on-accent);border-radius:var(--radius);padding:16px}
+.champ .k{font-size:14px;font-weight:700;opacity:.85;margin:0}
+.champ .v{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;margin:4px 0 0}
+.champ .d{font-size:14px;opacity:.95;margin:8px 0 0}
+.timeline{list-style:none;margin:12px 0 0;padding:0;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);overflow:hidden}
+.timeline li{padding:12px 14px}
+.timeline li+li{border-top:1px solid var(--border)}
+.timeline li.new{background:var(--surface2)}
+.timeline .yr{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--gold);margin-right:10px}
+.timeline .note{font-size:14px;color:var(--dim);margin:4px 0 0}
+.timeline .dim{color:var(--dim);font-size:14px;font-weight:400}
+.src{font-size:12px;color:var(--dim);margin-top:8px}
+.records{list-style:none;margin:0;padding:0;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);overflow:hidden}
+.records li{padding:14px}
+.records li+li{border-top:1px solid var(--border)}
+.records p{margin:4px 0 0;font-size:14px;color:var(--dim)}
+.dict-item{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius)}
+.dict-item>button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;padding:14px;text-align:left}
+.dict-item .term{font-family:"Noto Serif TC",serif;font-weight:900}
+.dict-item .reading{font-size:14px;color:var(--dim)}
+.dict-item .cat{flex:none;background:var(--surface2);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}
+.dict-item .def{padding:0 14px 14px;font-size:14px;color:var(--dim);margin:0}
+.style-panel{margin-top:16px;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:16px}
+.style-panel h3{font-size:24px;font-weight:900;margin:0}
+.style-panel h3 span{font-size:16px;color:var(--gold)}
+.style-panel p{font-size:14px;margin:12px 0 0}
+.rep{margin-top:16px}
+.rep b{font-size:14px}
+.rep .chips{margin-top:8px}
+.rep button{background:var(--surface2);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.snap{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:16px}
+.snap p{margin:0;font-size:14px;font-weight:700}
+.snap .log{font-size:12px;color:var(--dim);font-weight:400;margin-top:4px}
+.perf{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
+.perf>li{display:flex;gap:12px;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:16px}
+.perf>li.past{opacity:.6}
+.datebox{flex:none;width:56px;height:64px;border-radius:10px;background:var(--accent);color:var(--on-accent);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.datebox .m{font-size:12px;font-weight:700}
+.datebox .d{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:900;line-height:1}
+.perf h4{font-family:"Noto Serif TC",serif;font-size:18px;font-weight:900;margin:0;line-height:1.35}
+.perf .cast{font-size:14px;font-weight:700;color:var(--teal);margin:2px 0 0}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--surface2);margin-top:6px}
+.badge.on{background:var(--teal);color:#fff}
+.perf .meta{font-size:14px;color:var(--dim);margin:6px 0 0}
+.perf .note{font-size:14px;color:var(--dim);margin:4px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions button,.actions a{border:1px solid var(--border);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:700;text-decoration:none;color:var(--text);display:inline-flex;align-items:center;min-height:36px}
+.actions button[aria-pressed="true"].want{background:var(--gold-bg);color:#000;border-color:var(--gold-bg)}
+.actions button[aria-pressed="true"].seen{background:var(--teal);color:#fff;border-color:var(--teal)}
+.actions a.buy{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.addbtn{width:100%;margin-top:20px;border:2px dashed var(--border);border-radius:var(--radius);padding:12px;font-weight:700;color:var(--dim)}
+form.add{margin-top:12px;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:16px;display:grid;gap:12px}
+form.add label{font-size:14px;font-weight:700;display:block}
+form.add input{margin-top:4px;width:100%;border:1px solid var(--border);background:var(--bg);border-radius:10px;padding:8px 12px;min-height:40px}
+form.add .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form.add .submit{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:10px;font-weight:700}
+.err{color:var(--accent);font-size:14px;font-weight:700;margin:0}
+.foot{text-align:center;font-size:12px;color:var(--dim);margin-top:24px}
+.modal{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
+.modal[hidden]{display:none}
+.modal .sheet{position:relative;width:100%;max-width:672px;max-height:92dvh;overflow-y:auto;background:var(--surface);border-radius:var(--radius) var(--radius) 0 0;padding:20px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+@media(min-width:640px){.modal{align-items:center}.modal .sheet{border-radius:var(--radius)}}
+.sheet .head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sheet .kicker{font-size:14px;font-weight:700;color:var(--teal);margin:0}
+.sheet h3{font-size:30px;font-weight:900;line-height:1.2;margin:4px 0 0}
+.close{flex:none;width:40px;height:40px;border-radius:999px;background:var(--surface2);font-weight:700}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
+.facts div{background:var(--surface2);border-radius:10px;padding:12px}
+.facts dt{font-size:12px;font-weight:700;color:var(--dim)}
+.facts dd{margin:2px 0 0;font-size:14px;font-weight:700}
+.sheet p{margin:12px 0 0}
+.sheet h4{font-family:"Noto Serif TC",serif;font-size:18px;font-weight:900;margin:24px 0 8px}
+.member{background:var(--surface2);border-radius:var(--radius);padding:14px;margin-top:8px}
+.member .nm{font-family:"Noto Serif TC",serif;font-weight:900;margin:0}
+.member p{font-size:14px;margin:4px 0 0}
+.member .role{font-weight:700;color:var(--accent)}
+.member .dim,.dim{color:var(--dim)}
+.callout{background:var(--surface2);border-radius:10px;padding:12px;font-size:14px}
+.sheet ul.works{margin:0;padding-left:20px}
+.favbtn{border:1px solid var(--border);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:700}
+.favbtn.on{background:var(--gold-bg);color:#000;border-color:var(--gold-bg)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="poster" aria-hidden="true">
+    <div class="big">漫<span>才</span></div>
+    <svg class="mic" width="34" height="64" viewBox="0 0 34 64" fill="none"><rect x="11" y="2" width="12" height="26" rx="6" fill="var(--accent)"/><path d="M5 20a12 12 0 0 0 24 0" stroke="var(--gold)" stroke-width="3" fill="none"/><line x1="17" y1="34" x2="17" y2="56" stroke="var(--text)" stroke-width="3"/><line x1="7" y1="60" x2="27" y2="60" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/></svg>
+    <div class="sub">MANZAI ENCYCLOPEDIA</div>
+  </div>
+  <h1>一支麥克風，<span class="red">兩個人</span>笑翻全場</h1>
+  <p class="lede">繁體中文漫才百科與圖鑑：台灣與日本嚴格分區。漫才源自日本新年傳統藝能「萬歲」，經典形式是一人<strong>裝傻（ボケ）</strong>說荒謬的話、一人<strong>吐槽（ツッコミ）</strong>即時糾正——節奏、默契、時機，就是全部。</p>
+  <div class="duo">
+    <div><b>🤪 裝傻</b><p>「我發現省電的方法：把眼睛閉起來，房間就暗了！」</p></div>
+    <div><b>😤 吐槽</b><p>「才沒省到電啊！只是你看不到，房間還是亮著的！」</p></div>
+  </div>
+</header>
+<nav aria-label="區塊導覽"><div class="row">
+  <a href="#taiwan">🇹🇼 台灣漫才</a><a href="#japan">🇯🇵 日本漫才</a><a href="#styles">風格分類圖鑑</a><a href="#shows">🇹🇼 台灣演出</a>
+</div></nav>
+<div id="app"></div>
+</main>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<script>
+"use strict";
+/* ============================================================
+   ★ 台灣演出資料區塊（每日更新時只換這一段）★
+   更新方式：整段替換下方 PERFORMANCES 與 SNAPSHOT 兩個常數，
+   再重新部署即可，其他百科內容不用動。
+   PERFORMANCES 每場欄位：
+     slug 唯一代號 / title 演出名稱 / act 參演組合
+     date "YYYY-MM-DD" / dateLabel 日期顯示 / timeLabel 時間顯示
+     venue 場地 / city 城市 / price 票價
+     ticketUrl 原始售票／報名連結（尚未開賣填 ""，會自動歸入「尚未開賣」區）
+     sourceUrl 官方公告／來源頁 / note 備註
+   SNAPSHOT：fetchedAt 抓取時間（毫秒 timestamp）、added 本次新增場數、
+             removed 本次移除過期場數、message 更新日誌
+   ============================================================ */
+const PERFORMANCES = [
+ {
+  "slug": "gekkan-shaoye-2027-01-08",
+  "title": "月刊少爺 Fight－新連載",
+  "act": "漫才少爺",
+  "date": "2027-01-08",
+  "dateLabel": "2027/1/8（五）起每月一場",
+  "timeLabel": "晚間（以售票頁為準）",
+  "venue": "Comedy Plus 卡米地＋",
+  "city": "台北",
+  "price": "NT$600（年票 VIP NT$6,000）",
+  "ticketUrl": "https://comedyclub.kktix.cc/events/fight2027",
+  "sourceUrl": "https://comedyclub.kktix.cc/events/fight2027",
+  "note": "KKTIX 原始售票頁；2027全年12場：1/8、2/19、3/6、4/24、5/14、6/26、7/23、8/14、9/11、10/8、11/19、12/11。"
+ },
+ {
+  "slug": "shokunin3-chiayi-2027-01-08",
+  "title": "職男人生3－達成激笑（嘉義場）",
+  "act": "面白大丈夫、搞笑救星、森量、驊恩",
+  "date": "2027-01-08",
+  "dateLabel": "2027/1/8（五）–1/10（日）",
+  "timeLabel": "1/8 19:30、1/9 15:00／19:30、1/10 15:00",
+  "venue": "嘉義縣表演藝術中心演藝廳",
+  "city": "嘉義",
+  "price": "NT$600起",
+  "ticketUrl": "https://www.opentix.life/event/2115367404998193153",
+  "sourceUrl": "https://www.opentix.life/event/2115367404998193153",
+  "note": "OPENTIX 原始售票頁；台北場 2/19–2/21、高雄場 3/6–3/7 同頁售票。"
+ },
+ {
+  "slug": "caiguan-izakaya-2027-01-09",
+  "title": "《菜冠居酒屋》2027年",
+  "act": "菜冠雙頭（嘉賓：喬瑟夫、哈姆）",
+  "date": "2027-01-09",
+  "dateLabel": "2027/1/9（六）起每月一場",
+  "timeLabel": "20:00",
+  "venue": "Comedy Plus 卡米地＋",
+  "city": "台北",
+  "price": "NT$800",
+  "ticketUrl": "https://comedyclub.kktix.cc/events/izakaya2027",
+  "sourceUrl": "https://comedyclub.kktix.cc/events/izakaya2027",
+  "note": "KKTIX 原始售票頁；全談話現場節目，上半年場次 1/9、2/13、3/20、4/17、5/8、6/5。"
+ },
+ {
+  "slug": "harusame-new-2027-01-10",
+  "title": "春雨漫才《新歌加精選》",
+  "act": "春雨",
+  "date": "2027-01-10",
+  "dateLabel": "2027/1/10（日）",
+  "timeLabel": "14:30",
+  "venue": "Comedy Plus 卡米地＋",
+  "city": "台北",
+  "price": "NT$450–550",
+  "ticketUrl": "https://www.opentix.life/event/2112139483827052544",
+  "sourceUrl": "https://www.opentix.life/event/2112139483827052544",
+  "note": "OPENTIX 原始售票頁（2026/12/30 查證顯示已售完，以售票頁即時狀態為準）。"
+ },
+ {
+  "slug": "manzai-openmic-2027-01-14",
+  "title": "漫才歐噴麥（漫才 Open Mic）",
+  "act": "主持：漫才少爺",
+  "date": "2027-01-14",
+  "dateLabel": "2027/1/14（四）",
+  "timeLabel": "20:00",
+  "venue": "Comedy Plus 卡米地＋",
+  "city": "台北",
+  "price": "NT$300（含飲料＋爆米花，以售票頁為準）",
+  "ticketUrl": "https://comedyclub.kktix.cc/events/manzaiopenmic?locale=zh-TW",
+  "sourceUrl": "https://comedyclub.kktix.cc/events/manzaiopenmic?locale=zh-TW",
+  "note": "每月一次週四晚舉辦，老手練新段子、新手上台挑戰。"
+ },
+ {
+  "slug": "gaoxiao-bar-2027-01-15",
+  "title": "搞笑BAR漫才 一月號 Open Mic",
+  "act": "暴羅WALK 主持",
+  "date": "2027-01-15",
+  "dateLabel": "2027/1/15（五）",
+  "timeLabel": "20:00",
+  "venue": "Seety 新城視展演空間",
+  "city": "台南",
+  "price": "NT$450（含飲料）",
+  "ticketUrl": "https://www.facebook.com/seetytainan/posts/pfbid02HjtyqsMeBfNrXfratK3YEyLqco8qDVEbDmTywR5EDRpZoUat7QZBikHwGbTbQhUal",
+  "sourceUrl": "https://www.facebook.com/seetytainan/posts/pfbid02HjtyqsMeBfNrXfratK3YEyLqco8qDVEbDmTywR5EDRpZoUat7QZBikHwGbTbQhUal",
+  "note": "演出約80分鐘，可能含成人內容，購票前請留意。"
+ },
+ {
+  "slug": "web-2027-01-15-【01/15新竹】漫才少爺冬季專場：Don'tthink,FEEL",
+  "title": "【01/15 新竹】漫才少爺冬季專場：Don't think,FEEL",
+  "act": "漫才少爺（太田拓郎、三木奮）",
+  "date": "2027-01-15",
+  "dateLabel": "2027年1月15日（五）",
+  "timeLabel": "20:00–21:30",
+  "venue": "新竹SOGO巨城店4F演藝廳B廳",
+  "city": "新竹市",
+  "price": "NT$800–1,000（一般區800元；VIP區1,000元）",
+  "ticketUrl": "",
+  "sourceUrl": "https://www.wekengo.tw/event/ZaE1MU/0115-xin-zhu-man-cai-shao-ye-dong-ji-zhuan-chang-dontthinkfe",
+  "note": "全新冬季專場，包含中文漫才、即興Q&A與遊戲企劃；全長約70分鐘、無中場休息，開演前30分鐘入場，建議12歲以上觀眾參加。"
+ },
+ {
+  "slug": "yuren-banhui-2027-01-20",
+  "title": "娛人時代《班會別鬧！》漫才新春特別節目",
+  "act": "娛人時代",
+  "date": "2027-01-20",
+  "dateLabel": "2027/1/20（三）",
+  "timeLabel": "19:30",
+  "venue": "Comedy Plus 卡米地＋",
+  "city": "台北",
+  "price": "NT$600",
+  "ticketUrl": "https://www.opentix.life/event/2035978919460421633",
+  "sourceUrl": "https://www.opentix.life/event/2035978919460421633",
+  "note": "OPENTIX 原始售票頁；另有 2/24 場（2026/12/30 查證兩場皆顯示已售完，以售票頁即時狀態為準）。"
+ },
+ {
+  "slug": "harusame-lab-2027-01-30",
+  "title": "《春雨の喜劇力開發研究部》",
+  "act": "春雨（研究嘉賓：強力喜靖）",
+  "date": "2027-01-30",
+  "dateLabel": "2027/1/30（六）",
+  "timeLabel": "14:30",
+  "venue": "Comedy Plus 卡米地＋",
+  "city": "台北",
+  "price": "NT$500–600",
+  "ticketUrl": "https://comedyclub.kktix.cc/events/harusame2027",
+  "sourceUrl": "https://comedyclub.kktix.cc/events/harusame2027",
+  "note": "KKTIX 原始售票頁；實驗性喜劇 Open Mic，2027年每月一場，2/13 嘉賓支薪好友、3/20 福狸男孩、4/17 妹迪 IN TAIWAN。"
+ },
+ {
+  "slug": "xiangsheng-encore-2027-02-13",
+  "title": "相聲失控《原聲變態》2027 加演場",
+  "act": "相聲失控（黃逸豪、段彥希）",
+  "date": "2027-02-13",
+  "dateLabel": "2027/2/13（六）台中、2/19（五）–2/20（六）台北",
+  "timeLabel": "台中 15:00／19:30、台北 20:00",
+  "venue": "台中群島藝術園區大劇院／台北 Comedy Plus 卡米地＋",
+  "city": "台中／台北",
+  "price": "一般 NT$800、海景 NT$1,000",
+  "ticketUrl": "https://comedyclub.kktix.cc/events/lostcontrolcrosstalk2027",
+  "sourceUrl": "https://comedyclub.kktix.cc/events/lostcontrolcrosstalk2027",
+  "note": "KKTIX 原始售票頁（2026/12/30 查證）；另有新竹場 1/10，詳見售票頁。"
+ },
+ {
+  "slug": "mianbai-chungyo-2027-02-27",
+  "title": "2027 中友藝術季《中友×面白新春特輯2》",
+  "act": "面白大丈夫（嘉賓：春雨、福狸男孩、暴羅WALK）",
+  "date": "2027-02-28",
+  "dateLabel": "2027/2/28（日）、3/1（一）",
+  "timeLabel": "2/28 14:00／17:00、3/1 14:00",
+  "venue": "中友百貨 C棟13樓國際大廳",
+  "city": "台中",
+  "price": "NT$580（新聞報導，以開賣頁為準）",
+  "ticketUrl": "",
+  "sourceUrl": "https://www.chungyo.com.tw/activity/act-1798091583757",
+  "note": "尚未開賣：2027/1/7（四）起於 OPENTIX 與中友百貨 B棟13樓贈獎中心同步開賣；目前僅有主辦官方公告，售票連結未公布。售票收入5%捐公益。"
+ },
+ {
+  "slug": "shokunin6-hsinchu-2027-06-11",
+  "title": "職男人生6－不想上班（新竹場）",
+  "act": "面白大丈夫、搞笑救星、森量",
+  "date": "2027-06-11",
+  "dateLabel": "2027/6/11（五）–6/13（日）",
+  "timeLabel": "共四場（以售票頁為準）",
+  "venue": "新竹縣政府文化局演藝廳",
+  "city": "新竹",
+  "price": "NT$600–1,200",
+  "ticketUrl": "https://www.opentix.life/event/2128081048191340545",
+  "sourceUrl": "https://www.opentix.life/event/2128081048191340545",
+  "note": "OPENTIX 原始售票頁；漫才與短劇穿插，全長約100分鐘，無中場休息。"
+ }
+];
+const SNAPSHOT = {
+ "fetchedAt": 1798599159825,
+ "added": 1,
+ "removed": 0,
+ "message": "聯網搜尋 KKTIX、OPENTIX、Accupass、卡米地、二三喜劇與主要團體售票資訊完成"
+};
+/* ============ 演出資料區塊結束（以下為百科內容與程式） ============ */
+const DATA = {
+ "acts": [
+  {
+   "slug": "dacon",
+   "name": "達康.come",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "阿達（陳彥達）、康康（何瑞康）",
+   "formed": "2013",
+   "tags": "劇場,最萌身高差,笑太夫",
+   "intro": "兩人皆畢業於國立臺北藝術大學戲劇系，以嚴謹又充滿創意的漫才著稱，長期深耕劇場，也經營 YouTube「達康.come笑Tube」與 Podcast。",
+   "highlight": "被譽為「台灣漫才第一組」",
+   "sourceUrl": "https://zh.wikipedia.org/wiki/%E9%81%94%E5%BA%B7.come",
+   "detail": "兩人皆畢業於國立臺北藝術大學戲劇系，是笑太夫漫才集團創辦人。段子嚴謹、劇場底蘊深，常以日常與社會議題諷刺取笑；據報約九成段子由康康撰寫。代表系列《好了啦！達康！》，並經營 YouTube 與 Podcast，被譽為「台灣漫才第一組」。",
+   "style": "王道對話・社會諷刺",
+   "membersDetail": [
+    {
+     "name": "阿達（陳彥達）",
+     "birth": "1983-07-29",
+     "role": "吐槽（ツッコミ）",
+     "position": "未公開",
+     "note": "北藝大戲劇系"
+    },
+    {
+     "name": "康康（何瑞康）",
+     "birth": "1984-09-25",
+     "role": "裝傻（ボケ）",
+     "position": "未公開",
+     "note": "北藝大戲劇系・主要編劇"
+    }
+   ]
+  },
+  {
+   "slug": "manzai-shaoye",
+   "name": "漫才少爺",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "三木奮、太田拓郎",
+   "formed": "2009（2015起長居台灣）",
+   "tags": "日本吉本,中日混搭,推廣",
+   "intro": "日本吉本興業派駐台灣的漫才搭檔，以日語、中文混搭演出，把正宗日式漫才推廣給台灣觀眾，是台灣漫才場景的重要推手。",
+   "highlight": "主持卡米地「漫才歐噴麥」",
+   "sourceUrl": "https://www.cna.com.tw/culture/article/20240811w003",
+   "detail": "日本吉本興業派駐台灣的漫才搭檔，2009年在日本結成、2015年起長居台灣。以日語、中文混搭演出，玩台日文化差異與台灣諧音哏，是台灣漫才場景的重要推手，主持卡米地「漫才歐噴麥」與 Podcast《你聽得懂ㄇ？》。",
+   "style": "中日混搭・諧音哏",
+   "membersDetail": [
+    {
+     "name": "三木奮",
+     "birth": "",
+     "role": "裝傻（ボケ）",
+     "position": "未公開",
+     "note": "日本吉本興業"
+    },
+    {
+     "name": "太田拓郎",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "未公開",
+     "note": "日本吉本興業"
+    }
+   ]
+  },
+  {
+   "slug": "caiguan",
+   "name": "菜冠雙頭",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "菜頭（蔡承儒）、冠冠（吳冠廷）",
+   "formed": "2015-12-25（2017職業出道）",
+   "tags": "無厘頭,高能量,企劃",
+   "intro": "以無厘頭高能量演出著稱，角色對比強烈、語言節奏緊湊；有企劃節目《菜冠雙TALK》《菜冠居酒屋》等。",
+   "highlight": "",
+   "sourceUrl": "https://zh.wikipedia.org/wiki/%E8%8F%9C%E5%86%A0%E9%9B%99%E9%A0%AD",
+   "detail": "以無厘頭高能量演出著稱：荒謬設定、大聲肢體、刻意笑場與後設劇本，招牌是「神聖的吐槽」巴掌。代表作有《漫才日曜日》與首場專場《笑翻整座島》，並有企劃節目《菜冠雙TALK》《菜冠居酒屋》。",
+   "style": "高能量無厘頭・後設",
+   "membersDetail": [
+    {
+     "name": "菜頭（蔡承儒）",
+     "birth": "",
+     "role": "裝傻（ボケ）",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "冠冠（吳冠廷）",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "未公開",
+     "note": "段子作者"
+    }
+   ]
+  },
+  {
+   "slug": "yuren",
+   "name": "娛人時代",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "靖兒、喜德、小蓉包、丹利",
+   "formed": "2018-04-01",
+   "tags": "短劇,即興,多元喜劇",
+   "intro": "2018年愚人節成立的多元喜劇劇團，演出涵蓋漫才、短劇與即興喜劇。",
+   "highlight": "",
+   "sourceUrl": "https://manchai.tw/orgs/obt0crr",
+   "detail": "2018年愚人節成立的多元喜劇劇團，演出涵蓋漫才、短劇與即興。現役四人分成子組合「蓉丹利」與「強力喜靖」；代表作《請支援收銀》、《班會別鬧》系列與 Podcast《娛人的喜劇日常》。",
+   "style": "漫才＋短劇＋即興",
+   "membersDetail": [
+    {
+     "name": "靖兒",
+     "birth": "",
+     "role": "吐槽（強力喜靖）",
+     "position": "未公開",
+     "note": "爆青筋式吐槽"
+    },
+    {
+     "name": "喜德",
+     "birth": "",
+     "role": "裝傻（強力喜靖）",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "小蓉包",
+     "birth": "",
+     "role": "裝傻（蓉丹利）",
+     "position": "未公開",
+     "note": "傻妹角色"
+    },
+    {
+     "name": "丹利",
+     "birth": "",
+     "role": "吐槽（蓉丹利）",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "zhixin",
+   "name": "支薪好友",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "柏文、傑哥",
+   "formed": "",
+   "tags": "職場,上班族,看我笑話工作室",
+   "intro": "以職場日常為主題，名稱取自 Friends With Benefits，以老闆與員工關係為核心設定，笑點貼近上班族生活。",
+   "highlight": "",
+   "sourceUrl": "https://tw-manzai.vercel.app/",
+   "detail": "以職場日常為主題，名稱取自 Friends With Benefits，核心設定是廣告公司員工與其上司的僱傭關係，笑點貼近上班族生活。屬看我笑話工作室；固定裝傻／吐槽分工未公開。",
+   "style": "職場設定漫才",
+   "membersDetail": [
+    {
+     "name": "柏文",
+     "birth": "",
+     "role": "員工角色",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "傑哥",
+     "birth": "",
+     "role": "上司角色",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "baoluo",
+   "name": "暴羅WALK",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "暴牙（吳品源）、小羅（羅弘昇）",
+   "formed": "2019（2024台南立案）",
+   "tags": "台南在地,搞笑BAR漫才",
+   "intro": "紮根台南的在地漫才團體，以台南在地文化與生活觀察為素材，是南部漫才場景的代表。",
+   "highlight": "與 Seety 新城視合辦「搞笑BAR漫才」",
+   "sourceUrl": "https://zh.wikipedia.org/wiki/%E6%9A%B4%E7%BE%85WALK",
+   "detail": "2019年於台南街頭藝術節正式成立、2024年在台南立案的在地漫才團體，以台南在地文化與生活觀察為素材，是南部漫才場景的代表，並與 Seety 新城視合辦「搞笑BAR漫才」Open Mic。",
+   "style": "台南在地・日常觀察",
+   "membersDetail": [
+    {
+     "name": "暴牙（吳品源）",
+     "birth": "",
+     "role": "多為裝傻",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "小羅（羅弘昇）",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "mianbai",
+   "name": "面白大丈夫",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "董軒（董任軒）、耿賢（林耿賢）、阿量（蔡惟量）、木森（林木森）",
+   "formed": "2019-01",
+   "tags": "短劇,職男人生,高票房",
+   "intro": "2019年成立的喜劇團體，以日式漫才與短劇為主要形式，《職男人生》系列全台巡演，累積大量票房。",
+   "highlight": "連續多年登上 OPENTIX 熱銷榜",
+   "sourceUrl": "https://zh.wikipedia.org/wiki/%E9%9D%A2%E7%99%BD%E5%A4%A7%E4%B8%88%E5%A4%AB",
+   "detail": "2019年成立的喜劇團體，以日式漫才與短劇為主要形式，內部子組合為「搞笑救星」（董軒／耿賢）與「森量」（阿量／木森）。代表系列《職男人生》全台巡演、連續多年登上 OPENTIX 熱銷榜，並有 Podcast《面白ON AIR》。",
+   "style": "漫才＋短劇・職場題材",
+   "membersDetail": [
+    {
+     "name": "董軒（董任軒）",
+     "birth": "",
+     "role": "搞笑救星",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "耿賢（林耿賢）",
+     "birth": "",
+     "role": "搞笑救星",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "阿量（蔡惟量）",
+     "birth": "",
+     "role": "森量",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "木森（林木森）",
+     "birth": "",
+     "role": "森量",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "xiandian",
+   "name": "現點現做",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "哈利（張承賢）、慶慶（顧家慶）",
+   "formed": "2016首次挑戰雙人漫才",
+   "tags": "你好漫才工作室,諧音哏",
+   "intro": "團名靈感來自炒飯店老闆「現點現做」的堅持，演出風格無厘頭而充滿活力。",
+   "highlight": "",
+   "sourceUrl": "https://www.accupass.com/event/2506101510571749092214",
+   "detail": "團名靈感來自炒飯店老闆「現點現做」的堅持。台中出身、受劇場訓練，演出荒謬而高能量；作品有《地方的媽媽需要漫才》《以退為進化論》《人生蔡氏場》《哇賽一點顛》。",
+   "style": "荒謬高能量・劇場訓練",
+   "membersDetail": [
+    {
+     "name": "哈利（張承賢）",
+     "birth": "",
+     "role": "裝傻（ボケ）",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "慶慶（顧家慶）",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "fuli",
+   "name": "福狸男孩",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "哈姆、劉向",
+   "formed": "2024（1月／2月兩說）",
+   "tags": "漫才日曜日,新生代",
+   "intro": "2024年2月成軍的新生代組合，以狸貓（たぬき）為精神圖騰，風格活潑清新。",
+   "highlight": "",
+   "sourceUrl": "https://www.pad.stu.edu.tw/?p=443",
+   "detail": "2024年成軍的新生代組合，以狸貓（たぬき）為精神圖騰。兩人皆換過多位搭檔才組成：哈姆天然直接地裝傻，劉向以崩潰／笑場式吐槽接招，是《漫才日曜日》常客。",
+   "style": "新生代・天然裝傻",
+   "membersDetail": [
+    {
+     "name": "哈姆",
+     "birth": "",
+     "role": "裝傻（ボケ）",
+     "position": "未公開",
+     "note": "天然直接"
+    },
+    {
+     "name": "劉向",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "未公開",
+     "note": "崩潰／笑場式吐槽"
+    }
+   ]
+  },
+  {
+   "slug": "zhenhuihui",
+   "name": "溱會灰",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "阿灰、阿溱",
+   "formed": "",
+   "tags": "台語,女子組合",
+   "intro": "由兩位女生組成的漫才組合，路邊相遇後決定一起登台表演漫才。",
+   "highlight": "",
+   "sourceUrl": "https://tw-manzai.vercel.app/groups/zhen-hui-hui",
+   "detail": "由兩位女生組成的台語漫才組合，路邊相遇後決定一起登台，曾登上《Talk Talk 秀台語》；已知哏有「發燒38度要喝58度的高粱」。成員角色分工未公開。",
+   "style": "台語漫才・女子組合",
+   "membersDetail": [
+    {
+     "name": "阿灰",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "阿溱",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "renyemen",
+   "name": "任葉門",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "阿任、阿葉",
+   "formed": "",
+   "tags": "生活趣事,恐龍",
+   "intro": "台灣漫才組合，以輕鬆幽默的方式呈現生活趣事。",
+   "highlight": "",
+   "sourceUrl": "https://tw-manzai.vercel.app/groups/jen-yeh-door",
+   "detail": "以輕鬆幽默呈現生活趣事的台灣漫才組合，台灣漫才地圖以「恐龍」標記其特色；代表網路段子《特色便當店》。",
+   "style": "輕鬆日常幽默",
+   "membersDetail": [
+    {
+     "name": "阿任",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "阿葉",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "qiaobada",
+   "name": "巧芭達",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "芭樂、巧達",
+   "formed": "",
+   "tags": "看我笑話工作室,養成系",
+   "intro": "以可愛活潑的演出風格見長，主打「養成系喜劇」，定期在 YouTube 發布漫才短片。",
+   "highlight": "",
+   "sourceUrl": "https://tw-manzai.vercel.app/groups/chill-ba-da",
+   "detail": "看我笑話工作室旗下，以可愛活潑的演出風格見長，主打「養成系喜劇」，定期在 YouTube「巧芭達麵包坊」發布漫才短片。固定角色分工各資料說法不一，未有定論。",
+   "style": "可愛活潑・養成系",
+   "membersDetail": [
+    {
+     "name": "芭樂",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "巧達",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "youtule",
+   "name": "又兔了",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "兔子、又又",
+   "formed": "",
+   "tags": "看我笑話工作室",
+   "intro": "由又又與兔子組成的漫才組合。",
+   "highlight": "",
+   "sourceUrl": "https://twtheater.com/organizations/",
+   "detail": "看我笑話工作室組合，據描述兩人皆為台師大教育／英文相關學生，因酒友緣起組成，自稱「理性癮酒系」。",
+   "style": "理性酒友系",
+   "membersDetail": [
+    {
+     "name": "兔子",
+     "birth": "",
+     "role": "多為裝傻",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "又又",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "haozhuyi",
+   "name": "好竹弋",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "竹節蟲、大弋",
+   "formed": "",
+   "tags": "看我笑話工作室,肢體",
+   "intro": "擅長以豐富肢體與急速節奏堆疊笑點，玩樂感十足。",
+   "highlight": "",
+   "sourceUrl": "https://tw-manzai.vercel.app/",
+   "detail": "看我笑話工作室組合，擅長以豐富肢體與急速節奏堆疊笑點，玩樂感十足，是台灣少見的「裝傻連發」型節奏。",
+   "style": "肢體・急速節奏堆疊",
+   "membersDetail": [
+    {
+     "name": "竹節蟲",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "大弋",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "danvzi",
+   "name": "大女子集團",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "大屁、茶茶",
+   "formed": "",
+   "tags": "女子組合,女性視角",
+   "intro": "雙人女子漫才組合，以女性視角探討生活百態，風格輕鬆詼諧。",
+   "highlight": "",
+   "sourceUrl": "https://www.accupass.com/go/short_june",
+   "detail": "雙人女子漫才組合，相識逾十年、以女性視角探討生活百態。大屁是柔軟的「陽奉陰違型」裝傻，茶茶是嘮叨的「娘親系」吐槽，自稱「無力抵抗型漫才」。",
+   "style": "女子組合・女性視角",
+   "membersDetail": [
+    {
+     "name": "大屁",
+     "birth": "",
+     "role": "裝傻（ボケ）",
+     "position": "未公開",
+     "note": "陽奉陰違型"
+    },
+    {
+     "name": "茶茶",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "未公開",
+     "note": "娘親系吐槽"
+    }
+   ]
+  },
+  {
+   "slug": "harusame",
+   "name": "春雨",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "聖博、照明",
+   "formed": "2022-05-13／2023-05-14（兩說）",
+   "tags": "劇場,你好漫才工作室,實驗企劃",
+   "intro": "由劇場演員組成的組合，兼具劇場張力與漫才節奏；主辦實驗性 Open Mic《春雨の喜劇力開發研究部》。",
+   "highlight": "",
+   "sourceUrl": "https://comedyclub.kktix.cc/events/harusame20270213",
+   "detail": "由劇場演員組成的組合，自稱「三碩士漫才團體」，兼具劇場張力與漫才節奏，屬你好漫才工作室。代表專場《黑鳶色的少年》，並主辦實驗性 Open Mic《春雨の喜劇力開發研究部》。",
+   "style": "劇場底蘊・實驗企劃",
+   "membersDetail": [
+    {
+     "name": "聖博",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "照明",
+     "birth": "",
+     "role": "裝傻（ボケ）",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "papaye",
+   "name": "趴趴葉",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "趴趴（蒲聖崴）、葉葉（李葉）",
+   "formed": "",
+   "tags": "中歐組合,跨文化",
+   "intro": "中歐漫才組合，以獨特的跨文化幽默活躍於喜劇圈。",
+   "highlight": "",
+   "sourceUrl": "https://podcasts.apple.com/tw/podcast/ep39-%E6%B0%B4%E7%85%AE%E8%82%89%E7%89%87%E6%80%8E%E9%BA%BC%E6%98%AF%E8%BE%A3%E7%9A%84/id1804420162?i=1000802553858",
+   "detail": "中歐漫才組合，以獨特的跨文化幽默活躍於喜劇圈，演出涵蓋短劇與漫才。",
+   "style": "中歐跨文化",
+   "membersDetail": [
+    {
+     "name": "趴趴（蒲聖崴）",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "葉葉（李葉）",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "sijiao",
+   "name": "四角關係",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "可樂、小飛、阿云",
+   "formed": "",
+   "tags": "女子組合,三人組合",
+   "intro": "三位女學生組成的三人漫才團體，探索生活中各種微妙的「關係」。",
+   "highlight": "",
+   "sourceUrl": "https://manchai.tw/people/p303e97",
+   "detail": "三位女學生組成的三人漫才團體，探索生活中各種微妙的「關係」，高能量演出校園與關係題材，2026年有多場 Open Mic 與漫才特別寄席演出紀錄。",
+   "style": "三人女子・關係題材",
+   "membersDetail": [
+    {
+     "name": "可樂",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "小飛",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "阿云",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "naozhenda",
+   "name": "惱振蛋",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "振寧、小蛋",
+   "formed": "",
+   "tags": "女子組合,哲學×戲劇",
+   "intro": "哲學系與戲劇系的組合，笑鬧之間透著真實的自我調侃。",
+   "highlight": "",
+   "sourceUrl": "https://tw-manzai.vercel.app/",
+   "detail": "哲學系與戲劇系的女子組合，笑鬧之間透著真實的自我調侃，以自虐日常與荒謬感取笑。",
+   "style": "哲學×戲劇・自虐日常",
+   "membersDetail": [
+    {
+     "name": "振寧",
+     "birth": "",
+     "role": "裝傻（ボケ）",
+     "position": "未公開",
+     "note": "哲學背景"
+    },
+    {
+     "name": "小蛋",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "未公開",
+     "note": "戲劇背景"
+    }
+   ]
+  },
+  {
+   "slug": "citypleasure",
+   "name": "City Pleasure",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "文鴻、許綾",
+   "formed": "2025-07",
+   "tags": "新生代",
+   "intro": "2025年7月成立的漫才組合。",
+   "highlight": "",
+   "sourceUrl": "https://tw-manzai.vercel.app/",
+   "detail": "2025年7月成立的新生代漫才組合，據 Podcast 資料為前情侶轉漫才搭檔，曾宣傳首場專場。",
+   "style": "新生代",
+   "membersDetail": [
+    {
+     "name": "文鴻",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "許綾",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "meidi",
+   "name": "妹迪 IN TAIWAN",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "表妹（姚辰穎）、胡迪（謝明璋）",
+   "formed": "2024",
+   "tags": "台語漫才,TalkTalk冠軍",
+   "intro": "台語漫才組合，兩人皆在台語與劇場環境中成長，以台語創作漫才。",
+   "highlight": "🏆 2025 公視台語台《TalkTalk 秀台語》第二季總冠軍",
+   "sourceUrl": "https://tw-manzai.vercel.app/",
+   "detail": "台語漫才組合，兩人皆在台語與劇場環境中成長，以台語創作漫才，2025年拿下公視台語台《TalkTalk 秀台語》第二季總冠軍，是台語漫才的代表組合。",
+   "style": "台語漫才",
+   "membersDetail": [
+    {
+     "name": "表妹（姚辰穎）",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "胡迪（謝明璋）",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "baoxiu",
+   "name": "爆秀集團",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "詹淨、張智、Gino",
+   "formed": "",
+   "tags": "劇場,荒誕肢體,迷因",
+   "intro": "以劇場演出為核心的喜劇團體，結合荒誕肢體表演與幹片迷因風格。",
+   "highlight": "",
+   "sourceUrl": "https://www.wekengo.tw/event/2FFKY5/xian-chang-xi-ju-dui-kang-sai-gao-xiao-ni-duo-hui",
+   "detail": "以劇場演出為核心的三人喜劇團體，結合荒誕肢體表演與幹片迷因風格，藝術總監暨表演指導為宋少卿。",
+   "style": "劇場・荒誕肢體・迷因",
+   "membersDetail": [
+    {
+     "name": "詹淨",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "張智",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "Gino",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "hean",
+   "name": "河岸Jump",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "承翰（莊承翰）、翰平（陳翰平）",
+   "formed": "",
+   "tags": "板橋人,音樂喜劇",
+   "intro": "由板橋人組成的組合，以漫才、音樂喜劇與短劇在舞台上搞笑。",
+   "highlight": "",
+   "sourceUrl": "https://tw-manzai.vercel.app/",
+   "detail": "由板橋人組成的組合，以漫才、音樂喜劇與短劇搞笑，源於 Podcast《河岸辣敵賽》與遠距練習；網路作品有《KTV點餐》《兒時記趣》。",
+   "style": "音樂喜劇・短劇",
+   "membersDetail": [
+    {
+     "name": "承翰（莊承翰）",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "翰平（陳翰平）",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "taiqu",
+   "name": "退屈俱樂部",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "Saul（彭盛韶）、Luke",
+   "formed": "",
+   "tags": "輕鬆,日文團名",
+   "intro": "名稱取自日文「退屈」（無聊），自述內容介於無聊到有點有趣之間。",
+   "highlight": "",
+   "sourceUrl": "https://www.threads.com/@saul.peng/post/DarQppFPwGL",
+   "detail": "名稱取自日文「退屈」（たいくつ，無聊），自述內容介於無聊到有點有趣之間，輕鬆對話風格；成員為上班族兼表演者。",
+   "style": "輕鬆對話",
+   "membersDetail": [
+    {
+     "name": "Saul（彭盛韶）",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "Luke",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "haimeizhangda",
+   "name": "還沒長大",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "黑萬萬、沁、采君",
+   "formed": "",
+   "tags": "三人漫才,新生代",
+   "intro": "年差一輪的三人組合，無腦題材、難以預測的哏。",
+   "highlight": "",
+   "sourceUrl": "https://tw-manzai.vercel.app/",
+   "detail": "年差一輪的三人組合（另稱有隱藏成員），無腦題材、難以預測的哏，黑萬萬的肢體摔倒是一大特色。年齡細節未公開。",
+   "style": "三人漫才・難以預測",
+   "membersDetail": [
+    {
+     "name": "黑萬萬",
+     "birth": "",
+     "role": "團長兼劇本",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "沁",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "采君",
+     "birth": "",
+     "role": "吉祥物／多功能",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "ganxing",
+   "name": "感性炸彈",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "下水彼得、福壽螺",
+   "formed": "2026",
+   "tags": "南部,新生代",
+   "intro": "南部漫才團體，2026年成軍。",
+   "highlight": "",
+   "sourceUrl": "https://www.threads.com/@shitamizupeter_comedy/post/DcLyOa4CQDZ",
+   "detail": "2026年成軍的南部漫才團體，片段可見黑色幽默、情境荒謬與即興文字遊戲。",
+   "style": "黑色幽默・情境荒謬",
+   "membersDetail": [
+    {
+     "name": "下水彼得",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "福壽螺",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "wuye",
+   "name": "吳葉遊民",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "硬硬、湘亞",
+   "formed": "",
+   "tags": "女子組合,新生代",
+   "intro": "新生代漫才組合。",
+   "highlight": "",
+   "sourceUrl": "https://www.instagram.com/reel/DQZkbYdDxnq/",
+   "detail": "新生代女子漫才組合，台灣漫才地圖以「哈雷路亞嗆司」標記；以自嘲式日常對話與周邊商品哏演出。",
+   "style": "新生代女子・自嘲日常",
+   "membersDetail": [
+    {
+     "name": "硬硬",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "湘亞",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "sk2",
+   "name": "SK2",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "小蘇、凱文",
+   "formed": "2025",
+   "tags": "單口×即興,Open Mic",
+   "intro": "由單口演員與即興演員組成，不定期出現在漫才 Open Mic。",
+   "highlight": "",
+   "sourceUrl": "https://tw-manzai.vercel.app/",
+   "detail": "由單口演員小蘇與偶爾玩即興的凱文組成，2025年成軍，不定期出現在漫才 Open Mic。",
+   "style": "單口×即興",
+   "membersDetail": [
+    {
+     "name": "小蘇",
+     "birth": "",
+     "role": "單口演員",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "凱文",
+     "birth": "",
+     "role": "即興演員",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "yaqilai",
+   "name": "牙起來",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "",
+   "formed": "",
+   "tags": "初心者,Open Mic",
+   "intro": "登上過漫才 Open Mic 舞台的新興組合。",
+   "highlight": "",
+   "sourceUrl": "https://tw-manzai.vercel.app/",
+   "detail": "登上過漫才 Open Mic 舞台的新興組合，台灣漫才地圖記其曾登台兩次、具潛力；成員、角色與結成年皆未公開，資料可能已更新。",
+   "style": "初心者・Open Mic",
+   "membersDetail": []
+  },
+  {
+   "slug": "ahou",
+   "name": "啊吼啊吼",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "阿生、凱婷",
+   "formed": "",
+   "tags": "桃園樂君亭,卡米地",
+   "intro": "兩個「啊吼」（アホ＝傻子）的組合，主要出沒在桃園樂君亭、卡米地及二三喜劇。",
+   "highlight": "",
+   "sourceUrl": "https://www.threads.com/@king51244/post/Dgu1iEgiinE",
+   "detail": "團名玩日文「アホ」（傻子）哏，兩個「啊吼」的組合，以誇張表情與同步肢體演出，主要出沒桃園樂君亭、卡米地及二三喜劇。觀演紀錄描述阿生多擔吐槽、應對凱婷忘詞，固定角色仍待官方確認。",
+   "style": "雙傻（アホ）・誇張肢體",
+   "membersDetail": [
+    {
+     "name": "阿生",
+     "birth": "",
+     "role": "多為吐槽（觀演紀錄）",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "凱婷",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "lundun",
+   "name": "倫敦古印度",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "0jz、幽浮 YoF",
+   "formed": "",
+   "tags": "中部,饒舌歌手",
+   "intro": "由饒舌歌手組成的中部漫才團體。",
+   "highlight": "",
+   "sourceUrl": "https://www.instagram.com/p/DdGu5w_kwRF/",
+   "detail": "由饒舌歌手組成的中部漫才團體，把嘻哈精神帶進喜劇，以失眠等日常題材與饒舌元素演出。",
+   "style": "饒舌×漫才",
+   "membersDetail": [
+    {
+     "name": "0jz",
+     "birth": "",
+     "role": "饒舌歌手",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "幽浮 YoF",
+     "birth": "",
+     "role": "饒舌歌手",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "jiadian",
+   "name": "家點鴨力",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "家凱、醬子鴨",
+   "formed": "",
+   "tags": "學生×老師,新生代",
+   "intro": "由學生與老師組成，軟弱的吐槽配上強勢的裝傻。",
+   "highlight": "",
+   "sourceUrl": "https://tw-manzai.vercel.app/",
+   "detail": "由學生與老師組成的新生代組合，軟弱的吐槽配上強勢的裝傻，角色對比本身就是笑點。",
+   "style": "學生×老師",
+   "membersDetail": [
+    {
+     "name": "家凱",
+     "birth": "",
+     "role": "軟弱吐槽",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "醬子鴨",
+     "birth": "",
+     "role": "強勢裝傻",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "xuezhang",
+   "name": "學長學妹",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "阿墪、品欣",
+   "formed": "",
+   "tags": "高雄,歌聲,笑點工作室",
+   "intro": "來自高雄的雙人組合，可憐與可愛的風格下有著動人的歌聲。",
+   "highlight": "",
+   "sourceUrl": "https://tw-manzai.vercel.app/",
+   "detail": "來自高雄的雙人組合（笑點工作室），可憐與可愛的風格下有著動人的歌聲，阿墪是處劣勢、沒地位的吐槽，品欣裝傻。",
+   "style": "高雄・歌聲",
+   "membersDetail": [
+    {
+     "name": "阿墪",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "未公開",
+     "note": "沒地位的吐槽"
+    },
+    {
+     "name": "品欣",
+     "birth": "",
+     "role": "裝傻（ボケ）",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "bairimeng",
+   "name": "白日夢鑰匙",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "小龜、又儀",
+   "formed": "",
+   "tags": "生活日常,肢體",
+   "intro": "以幽默對話和搞笑肢體動作帶來歡笑。",
+   "highlight": "",
+   "sourceUrl": "https://www.threads.com/@ula.ula.jy/post/DhCjFOZn112",
+   "detail": "以幽默對話和搞笑肢體動作帶來歡笑；小龜一人分飾多角的「累人裝傻」把吐槽又儀逼至崩潰，受觀演者稱道。",
+   "style": "日常對話・肢體",
+   "membersDetail": [
+    {
+     "name": "小龜",
+     "birth": "",
+     "role": "裝傻（ボケ）",
+     "position": "未公開",
+     "note": "一人分飾多角"
+    },
+    {
+     "name": "又儀",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "gokai",
+   "name": "豪快キャプテン",
+   "nameAlt": "豪快隊長 Gōkai Captain",
+   "region": "jp",
+   "members": "べーやん、山下ギャンブルゴリラ",
+   "formed": "2019-05-27",
+   "tags": "大阪,王道しゃべくり,吉本興業",
+   "intro": "大阪・よしもと漫才劇場出身的王道對話漫才。2025年首度進決賽拿第6，2026年以「壽喜燒」「竹筍」等食物哏逆轉奪冠。",
+   "highlight": "🏆 M-1 2026 冠軍（第22代，12,663組參賽）",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E8%B1%AA%E5%BF%AB%E3%82%AD%E3%83%A3%E3%83%97%E3%83%86%E3%83%B3",
+   "detail": "大阪・よしもと漫才劇場出身的日常雜談型しゃべくり：べーやん慵懶的廣島腔裝傻，山下以禮貌關西腔吐槽、逐漸升溫甚至反成裝傻。2025年首度進 M-1 決賽拿第6，2026年以「壽喜燒」「竹筍」等食物哏逆轉奪冠。",
+   "style": "王道しゃべくり",
+   "membersDetail": [
+    {
+     "name": "べーやん",
+     "birth": "1994-10-02",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": "廣島腔"
+    },
+    {
+     "name": "山下ギャンブルゴリラ",
+     "birth": "1988-07-16",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "smile-danny",
+   "name": "微笑丹尼",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "微笑丹尼",
+   "formed": "",
+   "tags": "二三喜劇,站立喜劇,漫才塾",
+   "intro": "台灣現場喜劇重要推手、二三喜劇俱樂部共同創辦人，長期參與漫才塾、PBS 與跨團企劃。",
+   "highlight": "二三喜劇共同創辦人",
+   "sourceUrl": "https://www.mirrormedia.mg/story/20200507insight005",
+   "detail": "發跡於卡米地，與博恩、Sam Yarborough 共同創辦台灣首家中英文喜劇酒吧「二三喜劇俱樂部」（2019年12月20日成立）。表演以自身經驗改編為主，界限是不傷害朋友、保護自己；同時深度參與達康.come 漫才塾與 PBS 跨團企劃，是台灣現場喜劇的制度建設者型人物。",
+   "style": "站立喜劇・漫才塾・場地經營",
+   "membersDetail": [
+    {
+     "name": "微笑丹尼",
+     "birth": "",
+     "role": "單人喜劇演員／企劃者",
+     "position": "未公開",
+     "note": "二三喜劇共同創辦人"
+    }
+   ]
+  },
+  {
+   "slug": "takuro",
+   "name": "たくろう",
+   "nameAlt": "Takurō",
+   "region": "jp",
+   "members": "赤木裕、きむらバンド（木村太一）",
+   "formed": "2016-03-09",
+   "tags": "大阪,吉本興業",
+   "intro": "結成10年、年年挑戰 M-1，2025年首度進決賽就以壓倒性票數奪冠，賽後還辦了「たくろう万博」。",
+   "highlight": "🏆 M-1 2025 冠軍（最終決戰 8/9 票）",
+   "sourceUrl": "https://www.weblio.jp/content/%E3%81%9F%E3%81%8F%E3%82%8D%E3%81%86",
+   "detail": "結成10年、年年挑戰 M-1，2025年首度進決賽就以最終決戰8/9票奪冠。緊張笨拙的赤木被きむら溫和糾正，2022年前後起兩人角色互換／模糊化；賽後還辦了「たくろう万博」。",
+   "style": "コント漫才",
+   "membersDetail": [
+    {
+     "name": "赤木裕",
+     "birth": "1991-10-24",
+     "role": "主裝傻",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "きむらバンド（木村太一）",
+     "birth": "1990-01-28",
+     "role": "主吐槽",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "yubeng",
+   "name": "魚蹦興業",
+   "nameAlt": "",
+   "region": "tw",
+   "members": "阿達（陳彥達）、康康（何瑞康）",
+   "formed": "",
+   "tags": "卡米地,系譜,已解散",
+   "intro": "台灣早期以日式漫才為主的明星團體，達康.come 兩人皆出身此系譜，是理解台灣漫才源流的關鍵。",
+   "highlight": "達康.come 的出身系譜",
+   "sourceUrl": "https://ir.lib.nycu.edu.tw/handle/11536/36874?locale=en",
+   "detail": "台灣早期唯一以日式漫才形式演出的團體之一，曾是卡米地明星團體，以更年輕、快速、無厘頭的風格帶來全新體驗，口號是「關於搞笑，我們是認真的」。阿達曾任副團長、康康為團員，兩人後來結成達康.come 並創立笑太夫漫才集團；魚蹦興業已解散，但其系譜是台灣漫才的源頭活水。",
+   "style": "日式漫才先行者",
+   "membersDetail": [
+    {
+     "name": "阿達（陳彥達）",
+     "birth": "1983-07-29",
+     "role": "曾任副團長",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "康康（何瑞康）",
+     "birth": "1984-09-25",
+     "role": "團員",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "reiwa-roman",
+   "name": "令和ロマン",
+   "nameAlt": "令和浪漫 Reiwa Roman",
+   "region": "jp",
+   "members": "髙比良くるま、松井ケムリ",
+   "formed": "2018（大學時期2015以「魔人無骨」結成）",
+   "tags": "東京,吉本興業,高學歷",
+   "intro": "以縝密構成與角色漫才著稱，2024年完成 M-1 史上首次連霸。",
+   "highlight": "🏆 M-1 2023・2024 連霸（史上首組）",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E4%BB%A4%E5%92%8C%E3%83%AD%E3%83%9E%E3%83%B3",
+   "detail": "以縝密構成與角色漫才著稱：くるま高速分飾多角色、構築世界觀，ケムリ以本人身分精準吐槽。2023、2024年完成 M-1 史上首次連霸，也拿過 ABC お笑いグランプリ冠軍。",
+   "style": "コント＋しゃべくり",
+   "membersDetail": [
+    {
+     "name": "髙比良くるま",
+     "birth": "1994-09-03",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "松井ケムリ",
+     "birth": "1993-05-29",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "westland",
+   "name": "ウエストランド",
+   "nameAlt": "Westland",
+   "region": "jp",
+   "members": "井口浩之、河本太",
+   "formed": "2008-11",
+   "tags": "毒舌,タイタン",
+   "intro": "以井口的毒舌吐槽與抱怨式漫才聞名。",
+   "highlight": "🏆 M-1 2022 冠軍",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A8%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E3%83%89",
+   "detail": "毒舌漫才的代表：河本丟出話題，井口以長篇邏輯抱怨、偏見哏、比喻、自虐與天丼（重複哏）推進，2022年奪下 M-1 冠軍。",
+   "style": "毒舌漫才",
+   "membersDetail": [
+    {
+     "name": "井口浩之",
+     "birth": "1983-05-06",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席左（下手）",
+     "note": "毒舌吐槽"
+    },
+    {
+     "name": "河本太",
+     "birth": "1984-01-25",
+     "role": "裝傻（ボケ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "nishikigoi",
+   "name": "錦鯉",
+   "nameAlt": "錦鯉 Nishikigoi",
+   "region": "jp",
+   "members": "長谷川雅紀、渡辺隆",
+   "formed": "2012-04-01",
+   "tags": "大器晚成,バカ漫才",
+   "intro": "50歲才奪冠的大器晚成代表，裝傻的荒謬感無人能敵。",
+   "highlight": "🏆 M-1 2021 冠軍",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E9%8C%A6%E9%AF%89_(%E3%81%8A%E7%AC%91%E3%81%84%E3%82%B3%E3%83%B3%E3%83%93)",
+   "detail": "大器晚成的代表：誇張的「笨蛋」長谷川演夢想與職業，渡辺冷靜制止，招牌開場「こ～んに～ちは～!!」。2021年奪冠時長谷川50歲，為當時最年長的 M-1 冠軍／決賽者。",
+   "style": "キャラ漫才",
+   "membersDetail": [
+    {
+     "name": "長谷川雅紀",
+     "birth": "1971-07-30",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "渡辺隆",
+     "birth": "1978-04-15",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "magical-lovely",
+   "name": "マヂカルラブリー",
+   "nameAlt": "Magical Lovely",
+   "region": "jp",
+   "members": "野田クリスタル、村上",
+   "formed": "2007-02",
+   "tags": "肢體,設定漫才",
+   "intro": "以野田的奇想設定與肢體表現打破漫才框架，引發「這算漫才嗎」大論戰。",
+   "highlight": "🏆 M-1 2020 冠軍",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%83%9E%E3%82%B8%E3%82%AB%E3%83%AB%E3%83%A9%E3%83%96%E3%83%AA%E3%83%BC",
+   "detail": "以野田的奇想設定與高度肢體／視覺裝傻打破漫才框架，近乎無言的一人短劇配上村上大聲說出顯而易見之事。2020年奪冠並引發「這算漫才嗎」大論戰；野田同年也是 R-1 冠軍。",
+   "style": "肢體・設定漫才",
+   "membersDetail": [
+    {
+     "name": "野田クリスタル",
+     "birth": "1986-11-28",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "村上",
+     "birth": "1984-10-15",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "milkboy",
+   "name": "ミルクボーイ",
+   "nameAlt": "Milk Boy",
+   "region": "jp",
+   "members": "駒場孝、内海崇",
+   "formed": "2007-07",
+   "tags": "大阪,王道,コーンフレーク",
+   "intro": "「コーンフレーク」段子成為國民級名作，王道對話漫才的教科書。",
+   "highlight": "🏆 M-1 2019 冠軍（史上最高分級表現）",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%83%9F%E3%83%AB%E3%82%AF%E3%83%9B%E3%83%BC%E3%82%A4",
+   "detail": "「歸還／系統漫才」的教科書：忘記的物品被反覆肯定又否定，以内海獨特句式累積資訊、固定系統推進。代表段子「コーンフレーク」「もなか」，2019年以史上最高分級表現奪冠。",
+   "style": "システム漫才",
+   "membersDetail": [
+    {
+     "name": "駒場孝",
+     "birth": "1986-02-05",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "内海崇",
+     "birth": "1985-12-09",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "shimofuri",
+   "name": "霜降り明星",
+   "nameAlt": "霜降明星 Shimofuri Myōjō",
+   "region": "jp",
+   "members": "せいや、粗品",
+   "formed": "2013-01",
+   "tags": "年輕,勢頭",
+   "intro": "史上最年輕級的冠軍組合，奪冠後迅速成為日本綜藝台柱。",
+   "highlight": "🏆 M-1 2018 冠軍",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E9%9C%9C%E9%99%8D%E3%82%8A%E6%98%8E%E6%98%9F",
+   "detail": "せいや滿場跑動裝傻，粗品高速、多以名詞收尾、如體育播報般吐槽。2018年以當時最年輕之姿奪冠，之後迅速成為日本綜藝台柱；粗品另拿過 R-1 2019冠軍。",
+   "style": "ボケ連発・高速吐槽",
+   "membersDetail": [
+    {
+     "name": "せいや",
+     "birth": "1992-09-13",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "粗品",
+     "birth": "1993-01-07",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "torosamon",
+   "name": "とろサーモン",
+   "nameAlt": "Toro Salmon",
+   "region": "jp",
+   "members": "久保田かずのぶ、村田秀亮",
+   "formed": "2002-07",
+   "tags": "毒舌,吉本興業",
+   "intro": "以久保田的尖銳吐槽著稱，多次挑戰終於登頂。",
+   "highlight": "🏆 M-1 2017 冠軍",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%81%A8%E3%82%8D%E3%82%B5%E3%83%BC%E3%83%A2%E3%83%B3_(%E3%81%8A%E7%AC%91%E3%81%84%E3%82%B3%E3%83%B3%E3%83%93)",
+   "detail": "久保田獨特的角色與邏輯使沉穩的村田不安，對話式コント段子如「石焼きイモ」是代表。多次挑戰後，2017年在最後參賽年奪冠。",
+   "style": "キャラ・對話コント",
+   "membersDetail": [
+    {
+     "name": "久保田かずのぶ",
+     "birth": "1979-09-29",
+     "role": "裝傻（ボケ）",
+     "position": "客席右（上手）",
+     "note": ""
+    },
+    {
+     "name": "村田秀亮",
+     "birth": "1979-12-03",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席左（下手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "ginshari",
+   "name": "銀シャリ",
+   "nameAlt": "銀舍利 Ginshari",
+   "region": "jp",
+   "members": "鰻和弘、橋本直",
+   "formed": "2005",
+   "tags": "大阪,王道,言葉遊び",
+   "intro": "以橋本的語言吐槽與鰻的天然裝傻構成的王道大阪漫才。",
+   "highlight": "🏆 M-1 2016 冠軍",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E9%8A%80%E3%82%B7%E3%83%A3%E3%83%AA_(%E3%81%8A%E7%AC%91%E3%81%84%E3%82%B3%E3%83%B3%E3%83%93)",
+   "detail": "傳統大阪しゃべくり：橋本的語言吐槽與鰻的天然裝傻，角色可互換，另有戲仿歌段子，藍色西裝是標誌。2016年 M-1 冠軍。",
+   "style": "王道大阪しゃべくり・言葉遊び",
+   "membersDetail": [
+    {
+     "name": "鰻和弘",
+     "birth": "1983-08-31",
+     "role": "主裝傻",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "橋本直",
+     "birth": "1980-09-27",
+     "role": "主吐槽",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "trendy",
+   "name": "トレンディエンジェル",
+   "nameAlt": "Trendy Angel",
+   "region": "jp",
+   "members": "斎藤司、たかし（須藤敬志）",
+   "formed": "2004（吉本系資料記2005-04）",
+   "tags": "禿頭哏,吉本興業",
+   "intro": "復活後第一屆 M-1 冠軍，「ぺっ」成為招牌哏。",
+   "highlight": "🏆 M-1 2015 冠軍（復活首屆）",
+   "sourceUrl": "https://dic.pixiv.net/a/%E3%83%88%E3%83%AC%E3%83%B3%E3%83%87%E3%82%A3%E3%82%A8%E3%83%B3%E3%82%B8%E3%82%A7%E3%83%AB",
+   "detail": "快節奏的禿頭自虐漫才，「斎藤さんだぞ」「ぺっ」與ハゲラップ（禿頭饒舌）是招牌。2015年從敗者復活晉級，拿下復活後第一屆 M-1 冠軍。",
+   "style": "自虐・歌／饒舌哏",
+   "membersDetail": [
+    {
+     "name": "斎藤司",
+     "birth": "1979-02-15",
+     "role": "裝傻（ボケ）",
+     "position": "客席右（上手）",
+     "note": ""
+    },
+    {
+     "name": "たかし（須藤敬志）",
+     "birth": "1986-01-30",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席左（下手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "waraimeshi",
+   "name": "笑い飯",
+   "nameAlt": "笑飯 Warai Meshi",
+   "region": "jp",
+   "members": "西田幸治、哲夫（中西哲夫）",
+   "formed": "2000-07",
+   "tags": "奈良,ダブルボケ",
+   "intro": "雙裝傻（ダブルボケ）與高速攻防的代表，停辦前最後一屆冠軍。",
+   "highlight": "🏆 M-1 2010 冠軍",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E7%AC%91%E3%81%84%E9%A3%AF",
+   "detail": "經典雙裝傻（ダブルボケ）與高速攻防的代表，角色不斷反轉，伏線密集、重複與超現實前提如「鳥人」。九度進決賽後，2010年拿下停辦前最後一屆冠軍。",
+   "style": "ダブルボケ（雙裝傻）",
+   "membersDetail": [
+    {
+     "name": "西田幸治",
+     "birth": "1974-05-28",
+     "role": "裝傻兼吐槽",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "哲夫（中西哲夫）",
+     "birth": "1974-12-25",
+     "role": "裝傻兼吐槽",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "punkbooboo",
+   "name": "パンクブーブー",
+   "nameAlt": "Punk Boo Boo",
+   "region": "jp",
+   "members": "佐藤哲夫、黒瀬純",
+   "formed": "2001-04",
+   "tags": "福岡,吉本興業",
+   "intro": "以穩定構成與吐槽節奏奪冠。",
+   "highlight": "🏆 M-1 2009 冠軍",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%83%91%E3%83%B3%E3%82%AF%E3%83%96%E3%83%BC%E3%83%96%E3%83%BC",
+   "detail": "以コント漫才與誤會推進為主，結構緊密、快速升級。2009年 M-1 冠軍，2011年再拿 THE MANZAI 冠軍。",
+   "style": "コント漫才・誤會推進",
+   "membersDetail": [
+    {
+     "name": "佐藤哲夫",
+     "birth": "1976-04-03",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "黒瀬純",
+     "birth": "1975-05-08",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "nonstyle",
+   "name": "NON STYLE",
+   "nameAlt": "NON STYLE",
+   "region": "jp",
+   "members": "石田明、井上裕介",
+   "formed": "2000-05-14",
+   "tags": "大阪,吉本興業",
+   "intro": "石田的吐槽與井上的自戀裝傻，節奏明快。",
+   "highlight": "🏆 M-1 2008 冠軍",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/NON_STYLE",
+   "detail": "高節奏コント漫才：石田「機關槍」式裝傻堆疊，井上以自戀／耍帥角色接招，偶有角色反轉。2008年 M-1 冠軍。",
+   "style": "高節奏コント・ボケ連発",
+   "membersDetail": [
+    {
+     "name": "石田明",
+     "birth": "1980-02-20",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "井上裕介",
+     "birth": "1980-03-01",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": "自戀角色"
+    }
+   ]
+  },
+  {
+   "slug": "sandwichman",
+   "name": "サンドウィッチマン",
+   "nameAlt": "三明治人 Sandwichman",
+   "region": "jp",
+   "members": "伊達みきお、富澤たけし",
+   "formed": "1998-09",
+   "tags": "仙台,敗者復活,コント漫才",
+   "intro": "從敗者復活一路奪冠的傳說，之後長期穩坐日本最受歡迎搞笑藝人前列。",
+   "highlight": "🏆 M-1 2007 冠軍（敗者復活奪冠）",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%82%B5%E3%83%B3%E3%83%89%E3%82%A6%E3%82%A3%E3%83%83%E3%83%81%E3%83%9E%E3%83%B3_(%E3%81%8A%E7%AC%91%E3%81%84%E3%82%B3%E3%83%B3%E3%83%93)",
+   "detail": "親切的店員／客人等日常角色コント漫才與言語誤會，「ちょっと何言ってるか分からない」是招牌句。2007年從敗者復活一路奪冠的傳說，之後長期穩坐日本最受歡迎搞笑藝人前列。",
+   "style": "コント漫才・日常角色",
+   "membersDetail": [
+    {
+     "name": "伊達みきお",
+     "birth": "1974-09-05",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "富澤たけし",
+     "birth": "1974-04-30",
+     "role": "裝傻（ボケ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "tutorial",
+   "name": "チュートリアル",
+   "nameAlt": "Tutorial",
+   "region": "jp",
+   "members": "徳井義実、福田充徳",
+   "formed": "1998-03",
+   "tags": "京都,妄想漫才",
+   "intro": "徳井的妄想暴走型裝傻配上福田的吐槽，創下高分紀錄。",
+   "highlight": "🏆 M-1 2006 冠軍",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB_(%E3%81%8A%E7%AC%91%E3%81%84%E3%82%B3%E3%83%B3%E3%83%93)",
+   "detail": "「妄想漫才」：徳井對瑣事異常執著、幻想不斷升級，福田保持常識吐槽。2006年決賽全票奪冠。",
+   "style": "妄想しゃべくり",
+   "membersDetail": [
+    {
+     "name": "徳井義実",
+     "birth": "1975-04-16",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": "妄想暴走"
+    },
+    {
+     "name": "福田充徳",
+     "birth": "1975-08-11",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "blackmayo",
+   "name": "ブラックマヨネーズ",
+   "nameAlt": "黑美乃滋 Black Mayonnaise",
+   "region": "jp",
+   "members": "吉田敬、小杉竜一",
+   "formed": "1998-04",
+   "tags": "大阪,吉本興業",
+   "intro": "吉田的陰沉吐槽與小杉的反應，構成獨特的「負能量漫才」。",
+   "highlight": "🏆 M-1 2005 冠軍",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9E%E3%83%A8%E3%83%8D%E3%83%BC%E3%82%BA",
+   "detail": "吉田的煩惱與負面邏輯、小杉給建議，升級成爭吵且常角色反轉，構成獨特的「負能量漫才」。2005年 M-1 冠軍。",
+   "style": "對話しゃべくり・負能量",
+   "membersDetail": [
+    {
+     "name": "吉田敬",
+     "birth": "1973-06-27",
+     "role": "裝傻（ボケ）",
+     "position": "客席右（上手）",
+     "note": "陰沉邏輯"
+    },
+    {
+     "name": "小杉竜一",
+     "birth": "1973-07-05",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席左（下手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "untouchable",
+   "name": "アンタッチャブル",
+   "nameAlt": "Untouchable",
+   "region": "jp",
+   "members": "山崎弘也、柴田英嗣",
+   "formed": "1994",
+   "tags": "東京,人力舎",
+   "intro": "柴田的高速吐槽被譽為天才級，山崎的裝傻自由奔放。",
+   "highlight": "🏆 M-1 2004 冠軍",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%B3%E3%82%BF%E3%83%83%E3%83%81%E3%83%A3%E3%83%96%E3%83%AB_(%E3%81%8A%E7%AC%91%E3%81%84%E3%82%B3%E3%83%B3%E3%83%93)",
+   "detail": "極快、即興多：山崎不完全背稿，圍繞關鍵詞如爵士樂般即興，柴田的高速吐槽被譽為天才級。2004年 M-1 冠軍。",
+   "style": "高速即興",
+   "membersDetail": [
+    {
+     "name": "山崎弘也",
+     "birth": "1976-01-14",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "柴田英嗣",
+     "birth": "1975-07-15",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": "天才吐槽"
+    }
+   ]
+  },
+  {
+   "slug": "footballhour",
+   "name": "フットボールアワー",
+   "nameAlt": "Football Hour",
+   "region": "jp",
+   "members": "岩尾望、後藤輝基",
+   "formed": "1999-04",
+   "tags": "大阪,吉本興業",
+   "intro": "後藤的吐槽功力深厚，岩尾的裝傻帶著獨特哀愁。",
+   "highlight": "🏆 M-1 2003 冠軍",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%83%83%E3%83%88%E3%83%9B%E3%83%BC%E3%83%AB%E3%82%A2%E3%83%AF%E3%83%BC",
+   "detail": "精密構築的設定／コント影響漫才：岩尾漂浮怪異的裝傻帶著獨特哀愁，後藤以銳利比喻吐槽。2003年 M-1 冠軍。",
+   "style": "精密構築・設定漫才",
+   "membersDetail": [
+    {
+     "name": "岩尾望",
+     "birth": "1975-12-19",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "後藤輝基",
+     "birth": "1974-06-18",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": "比喻吐槽"
+    }
+   ]
+  },
+  {
+   "slug": "masudaokada",
+   "name": "ますだおかだ",
+   "nameAlt": "Masuda Okada",
+   "region": "jp",
+   "members": "増田英彦、岡田圭右",
+   "formed": "1993-01",
+   "tags": "大阪,松竹芸能",
+   "intro": "岡田的「閉店ガラガラ」等招牌哏深入人心。",
+   "highlight": "🏆 M-1 2002 冠軍",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%81%BE%E3%81%99%E3%81%A0%E3%81%8A%E3%81%8B%E3%81%A0",
+   "detail": "正統漫才：増田略帶毒舌的裝傻與時事題材，岡田的冷笑話反成笑點的反轉，「閉店ガラガラ」等招牌哏深入人心。2002年 M-1 冠軍。",
+   "style": "正統漫才・毒舌",
+   "membersDetail": [
+    {
+     "name": "増田英彦",
+     "birth": "1970-02-09",
+     "role": "裝傻（ボケ）",
+     "position": "客席右（上手）",
+     "note": ""
+    },
+    {
+     "name": "岡田圭右",
+     "birth": "1968-11-17",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席左（下手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "nakagawake",
+   "name": "中川家",
+   "nameAlt": "中川家 Nakagawa-ke",
+   "region": "jp",
+   "members": "剛（中川剛）、礼二（中川礼二）",
+   "formed": "1992-04",
+   "tags": "大阪,兄弟,吉本興業",
+   "intro": "親兄弟組合，M-1 初代冠軍；模仿與日常觀察漫才的原點。",
+   "highlight": "🏆 M-1 2001 初代冠軍",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E4%B8%AD%E5%B7%9D%E5%AE%B6",
+   "detail": "親兄弟組合，M-1 初代冠軍。兄弟檔的大阪日常觀察、細膩模仿與正統しゃべくり，是模仿與日常觀察漫才的原點；コント／模仿時角色可反轉。",
+   "style": "王道しゃべくり・模仿",
+   "membersDetail": [
+    {
+     "name": "剛（中川剛）",
+     "birth": "1970-12-04",
+     "role": "主裝傻",
+     "position": "客席左（下手）",
+     "note": "兄"
+    },
+    {
+     "name": "礼二（中川礼二）",
+     "birth": "1972-01-19",
+     "role": "主吐槽",
+     "position": "客席右（上手）",
+     "note": "弟"
+    }
+   ]
+  },
+  {
+   "slug": "shinku",
+   "name": "真空ジェシカ",
+   "nameAlt": "真空潔西卡 Shinku Jessica",
+   "region": "jp",
+   "members": "川北茂澄、ガク（川俣岳）",
+   "formed": "2011大學結成（2012職業出道）",
+   "tags": "東京,人力舎,設定漫才",
+   "intro": "以奇想天外的設定與川北的冷面吐槽著稱，連續多年進 M-1 決賽。",
+   "highlight": "M-1 2026 亞軍（連續6年決賽）",
+   "sourceUrl": "https://www.weblio.jp/content/%E7%9C%9F%E7%A9%BA%E3%82%B8%E3%82%A7%E3%82%B7%E3%82%AB",
+   "detail": "超現實コント漫才：後設、網路／專有名詞密集的裝傻與川北的肢體變形，ガク以平凡哀嘆式吐槽接招。2021–2026連續六年進 M-1 決賽，2026年亞軍。",
+   "style": "シュール・超現實コント",
+   "membersDetail": [
+    {
+     "name": "川北茂澄",
+     "birth": "1989-05-23",
+     "role": "裝傻（ボケ）",
+     "position": "客席右（上手）",
+     "note": ""
+    },
+    {
+     "name": "ガク（川俣岳）",
+     "birth": "1990-12-03",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席左（下手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "chanpionz",
+   "name": "ちゃんぴおんず",
+   "nameAlt": "Chanpionz",
+   "region": "jp",
+   "members": "日本一おもしろい大崎、大ちゃん",
+   "formed": "2021",
+   "tags": "敗者復活,吉本興業",
+   "intro": "2026年從敗者復活殺進決賽，第一輪以867分拿下全場最高。",
+   "highlight": "M-1 2026 第3名（敗者復活・第一輪867分最高）",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%81%A1%E3%82%83%E3%82%93%E3%81%B4%E3%81%8A%E3%82%93%E3%81%9A",
+   "detail": "粉紅服裝、肢體戳頭「ちょんってすなよ」節奏哏與夜場／宴會藝能量；2026年從敗者復活殺進決賽，第一輪以867分拿下全場最高，段子還融入サザン「TSUNAMI」歌詞。",
+   "style": "リズム哏・肢體",
+   "membersDetail": [
+    {
+     "name": "日本一おもしろい大崎",
+     "birth": "1990-03-05",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "大ちゃん",
+     "birth": "1991-01-11",
+     "role": "裝傻（ボケ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "dondecolte",
+   "name": "ドンデコルテ",
+   "nameAlt": "Don Decolte",
+   "region": "jp",
+   "members": "小橋共作、渡辺銀次",
+   "formed": "2019-11（2018以news38試行）",
+   "tags": "東京",
+   "intro": "2025年 M-1 亞軍，人氣急升中。",
+   "highlight": "M-1 2025 亞軍",
+   "sourceUrl": "https://www.weblio.jp/content/%E3%83%89%E3%83%B3%E3%83%87%E3%82%B3%E3%83%AB%E3%83%86",
+   "detail": "正統しゃべくり：渡辺以強勢嗓音如講座般闡述個人理論，小橋冷靜回應。2025年 M-1 亞軍，人氣急升中。",
+   "style": "正統しゃべくり",
+   "membersDetail": [
+    {
+     "name": "小橋共作",
+     "birth": "1989-06-17",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "渡辺銀次",
+     "birth": "1985-08-02",
+     "role": "裝傻（ボケ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "evers",
+   "name": "エバース",
+   "nameAlt": "Evers",
+   "region": "jp",
+   "members": "佐々木隆史、町田和樹",
+   "formed": "2016-04-01",
+   "tags": "東京,吉本興業",
+   "intro": "2025年第一輪最高分進最終決戰的實力派。",
+   "highlight": "M-1 2025 第3名・2025 ABCお笑いグランプリ優勝",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%90%E3%83%BC%E3%82%B9_(%E3%81%8A%E7%AC%91%E3%81%84%E3%82%B3%E3%83%B3%E3%83%93)",
+   "detail": "雜談しゃべくり「雑談ファンタジスタ」：佐々木超現實詭辯裝傻，町田逐一拾起吐槽、被耍得團團轉，日常對話發展成獨特世界觀。2024年 NHK 新人お笑い大賞、2025年 ABC 優勝、2026年上方漫才協会大賞。",
+   "style": "雜談しゃべくり・詭辯",
+   "membersDetail": [
+    {
+     "name": "佐々木隆史",
+     "birth": "1992-11-06",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "町田和樹",
+     "birth": "1992-04-24",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "batteryz",
+   "name": "バッテリィズ",
+   "nameAlt": "Batteryz",
+   "region": "jp",
+   "members": "エース（角拳都）、寺家（寺家剛）",
+   "formed": "2017-10-15",
+   "tags": "大阪,吉本興業",
+   "intro": "2024年 M-1 亞軍，以天然裝傻與吐槽的化學反應爆紅。",
+   "highlight": "M-1 2024 亞軍",
+   "sourceUrl": "https://ja.wikipedia.org/w/index.php?title=%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%82%A3%E3%82%BA&printable=yes",
+   "detail": "しゃべくり以エース不懂日常規則／場所／興趣、寺家冷靜說明推進。角色標籤有爭議：媒體常簡化エース＝裝傻、寺家＝吐槽，另一說形式上相反，不宜強定。2024年 M-1 亞軍。",
+   "style": "しゃべくり・天然反應",
+   "membersDetail": [
+    {
+     "name": "エース（角拳都）",
+     "birth": "1994-11-02",
+     "role": "裝傻（標籤有爭議）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "寺家（寺家剛）",
+     "birth": "1990-08-07",
+     "role": "吐槽（標籤有爭議）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "sayaka",
+   "name": "さや香",
+   "nameAlt": "Sayaka",
+   "region": "jp",
+   "members": "石井誠一、新山士彦",
+   "formed": "2014",
+   "tags": "大阪,吉本興業",
+   "intro": "多次進決賽的實力派，構成與演技兼備。",
+   "highlight": "M-1 2022 亞軍・2023 第3名",
+   "sourceUrl": "https://www.weblio.jp/content/%E3%81%95%E3%82%84%E9%A6%99",
+   "detail": "現為高張力、如吵架般的しゃべくり，早期含歌舞段子，角色仍可無縫互換（2021年夏兩人交換裝傻／吐槽）。M-1 2022亞軍、2023第3名，歌ネタ王決定戦2020冠軍。",
+   "style": "高張力しゃべくり・歌哏",
+   "membersDetail": [
+    {
+     "name": "石井誠一",
+     "birth": "1988-05-28",
+     "role": "現裝傻（原吐槽）",
+     "position": "客席右（上手）",
+     "note": ""
+    },
+    {
+     "name": "新山士彦",
+     "birth": "1991-10-17",
+     "role": "現吐槽（原裝傻）",
+     "position": "客席左（下手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "kamaitachi",
+   "name": "かまいたち",
+   "nameAlt": "Kamaitachi",
+   "region": "jp",
+   "members": "山内健司、濱家隆一",
+   "formed": "2004-05",
+   "tags": "大阪,吉本興業,綜藝台柱",
+   "intro": "M-1 決賽常客，現為日本綜藝界最忙的組合之一；山内也是 M-1 評審。",
+   "highlight": "M-1 2019 亞軍",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1_(%E3%81%8A%E7%AC%91%E3%81%84%E3%82%B3%E3%83%B3%E3%83%93)",
+   "detail": "正統しゃべくり：山内化身狂熱角色詭辯，與濱家言語交鋒，角色可反轉。キングオブコント2017冠軍、M-1 2019亞軍，現為日本綜藝界最忙的組合之一；山内也是 M-1 評審。",
+   "style": "正統しゃべくり",
+   "membersDetail": [
+    {
+     "name": "山内健司",
+     "birth": "1981-01-17",
+     "role": "主裝傻",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "濱家隆一",
+     "birth": "1983-11-06",
+     "role": "主吐槽",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "jarujaru",
+   "name": "ジャルジャル",
+   "nameAlt": "Jaru Jaru",
+   "region": "jp",
+   "members": "後藤淳平、福徳秀介",
+   "formed": "2003-04",
+   "tags": "大阪,吉本興業,コント",
+   "intro": "以大量原創角色與短劇聞名，漫才與コント雙棲。",
+   "highlight": "M-1 決賽常客",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%82%B8%E3%83%A3%E3%83%AB%E3%82%B8%E3%83%A3%E3%83%AB",
+   "detail": "雙裝傻／角色反轉，超現實、重複、節奏、語言聲音與後設；以コント為主場，漫才反刻意用しゃべくり。キングオブコント2020冠軍，M-1 2015、2018第3名。",
+   "style": "ダブルボケ・シュール",
+   "membersDetail": [
+    {
+     "name": "後藤淳平",
+     "birth": "1984-03-20",
+     "role": "裝傻兼吐槽",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "福徳秀介",
+     "birth": "1983-10-05",
+     "role": "裝傻兼吐槽",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "knights",
+   "name": "ナイツ",
+   "nameAlt": "Knights",
+   "region": "jp",
+   "members": "塙宣之、土屋伸之",
+   "formed": "2000-04",
+   "tags": "東京,マセキ,言葉遊び",
+   "intro": "以諧音與言葉遊び漫才著稱；塙宣之現為 M-1 評審。",
+   "highlight": "M-1 2008 第3名",
+   "sourceUrl": "https://www.weblio.jp/content/%E3%83%8A%E3%82%A4%E3%83%84+%28%E3%81%8A%E7%AC%91%E3%81%84%E3%82%B3%E3%83%B3%E3%83%93%29",
+   "detail": "「ヤホー漫才」：聽錯／說錯專有名詞與資訊連鎖，土屋逐一糾正，裝傻密集連發與言葉遊び是招牌。M-1 2008第3名；塙宣之現為 M-1 評審。",
+   "style": "言葉遊び・ボケ連発",
+   "membersDetail": [
+    {
+     "name": "塙宣之",
+     "birth": "1978-03-27",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "土屋伸之",
+     "birth": "1978-10-12",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "audrey",
+   "name": "オードリー",
+   "nameAlt": "Audrey",
+   "region": "jp",
+   "members": "若林正恭、春日俊彰",
+   "formed": "2000-04（2005改名）",
+   "tags": "東京,人力舎",
+   "intro": "若林的內省吐槽配春日的自戀裝傻，之後成為廣播與綜藝傳奇。",
+   "highlight": "M-1 2008 亞軍",
+   "sourceUrl": "https://www.weblio.jp/content/%E3%82%AA%E3%83%89%E3%83%AA%E3%83%BC_%28%E3%81%8A%E7%AC%91%E3%81%84%29",
+   "detail": "「ズレ漫才」：春日無意義／時機錯亂的偽吐槽，若林反吐槽，話題幾乎不前進；角色扭曲但本質是しゃべくり。M-1 2008亞軍，之後成為廣播與綜藝傳奇。",
+   "style": "キャラ・ズレ漫才",
+   "membersDetail": [
+    {
+     "name": "若林正恭",
+     "birth": "1978-09-20",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席左（下手）",
+     "note": "內省吐槽"
+    },
+    {
+     "name": "春日俊彰",
+     "birth": "1979-02-09",
+     "role": "裝傻（ボケ）",
+     "position": "客席右（上手）",
+     "note": "自戀裝傻"
+    }
+   ]
+  },
+  {
+   "slug": "downtown",
+   "name": "ダウンタウン",
+   "nameAlt": "Downtown",
+   "region": "jp",
+   "members": "松本人志、浜田雅功",
+   "formed": "1982（大阪NSC1期）",
+   "tags": "大阪,吉本興業,NSC1期",
+   "intro": "大阪 NSC 1期生，改變日本搞笑語言與綜藝文法的傳奇組合。",
+   "highlight": "日本搞笑界的時代座標",
+   "sourceUrl": "https://geireki-matome.net/",
+   "detail": "小學同班同學結成，大阪 NSC 1期生。以日常對話的「間」、松本的比喻與世界觀、浜田的即時反應改寫日本搞笑；《ダウンタウンのガキの使いやあらへんで!》《水曜日のダウンタウン》等節目定義了現代日本綜藝。松本人志自2024年起活動休止，組合處於半休止狀態，浜田持續主持綜藝。",
+   "style": "しゃべくり・コント・綜藝文法",
+   "membersDetail": [
+    {
+     "name": "松本人志",
+     "birth": "1963-09-08",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": "大阪NSC1期・活動休止中"
+    },
+    {
+     "name": "浜田雅功",
+     "birth": "1963-05-11",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": "大阪NSC1期"
+    }
+   ]
+  },
+  {
+   "slug": "kirin",
+   "name": "麒麟",
+   "nameAlt": "麒麟 Kirin",
+   "region": "jp",
+   "members": "川島明、田村裕",
+   "formed": "1997（大阪NSC20期）",
+   "tags": "大阪,吉本興業,NSC20期",
+   "intro": "川島低音美聲裝傻、田村吐槽，M-1 黃金年代決賽常客。",
+   "highlight": "M-1 三度最終決戰",
+   "sourceUrl": "https://geireki-matome.net/",
+   "detail": "川島明以低沉美聲丟出絕妙裝傻、田村裕吐槽收尾。2004–2006年連續三年進 M-1 最終決戰（2005、2006皆第3），是黃金年代的門神；川島現為晨間節目與綜藝主持核心，田村以貧困童年自傳與談話節目活躍。",
+   "style": "王道しゃべくり・低音裝傻",
+   "membersDetail": [
+    {
+     "name": "川島明",
+     "birth": "1979-02-03",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": "大阪NSC20期・低音美聲"
+    },
+    {
+     "name": "田村裕",
+     "birth": "1979-09-03",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": "大阪NSC20期"
+    }
+   ]
+  },
+  {
+   "slug": "chidori",
+   "name": "千鳥",
+   "nameAlt": "千鳥 Chidori",
+   "region": "jp",
+   "members": "大悟（山本大悟）、ノブ（早川信行）",
+   "formed": "2000（大阪NSC21期）",
+   "tags": "岡山,吉本興業,NSC21期",
+   "intro": "大悟的酒場式裝傻與ノブ的強烈吐槽，從大阪劇場打進全國綜藝核心。",
+   "highlight": "綜藝主持雙核心",
+   "sourceUrl": "https://announcer-news.com/tbs-touzainetagassen2021",
+   "detail": "岡山出身，大悟如酒場醉漢般自由奔放的裝傻，配ノブ「癖がすごい」式的強烈吐槽。從大阪劇場熬成全國綜藝雙核心，《千鳥の鬼レンチャン》《相席食堂》等冠名節目眾多，是「漫才師轉綜藝主持」的現代範本。",
+   "style": "酒場裝傻・強烈吐槽",
+   "membersDetail": [
+    {
+     "name": "大悟（山本大悟）",
+     "birth": "1980-03-25",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": "岡山北木島出身"
+    },
+    {
+     "name": "ノブ（早川信行）",
+     "birth": "1979-12-30",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "hakata",
+   "name": "博多華丸・大吉",
+   "nameAlt": "博多華丸・大吉",
+   "region": "jp",
+   "members": "博多華丸（岡崎光輝）、博多大吉（吉岡廣憲）",
+   "formed": "1990（福岡吉本）",
+   "tags": "福岡,吉本興業,地方起家",
+   "intro": "福岡吉本起家、大齡上京逆襲全國的代表，華丸 R-1 冠軍、大吉自虐談話見長。",
+   "highlight": "🏆 THE MANZAI 2014 冠軍",
+   "sourceUrl": "https://geireki-matome.net/",
+   "detail": "福岡吉本起家，在九州活動多年後上京。華丸以兒玉清模仿拿下 R-1 2006 冠軍成為全國突破口，組合再以 THE MANZAI 2014 滿票奪冠完成逆襲；大吉的自虐與毒舌談話、華丸的模仿與溫和裝傻形成獨特的「大叔漫才」。",
+   "style": "地方起家・慢節奏自虐",
+   "membersDetail": [
+    {
+     "name": "博多華丸（岡崎光輝）",
+     "birth": "1970-04-08",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": "R-1 2006冠軍"
+    },
+    {
+     "name": "博多大吉（吉岡廣憲）",
+     "birth": "1971-03-10",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": "自虐談話"
+    }
+   ]
+  },
+  {
+   "slug": "poison",
+   "name": "POISON GIRL BAND",
+   "nameAlt": "POISON GIRL BAND",
+   "region": "jp",
+   "members": "阿部智則、吉田大吾",
+   "formed": "2000",
+   "tags": "東京,吉本興業,詭辯",
+   "intro": "把無意義小事以嚴密邏輯無限上綱的詭辯漫才代表。",
+   "highlight": "M-1 決賽常客",
+   "sourceUrl": "https://www.wikipedia-is-dead.com/wiki/東京吉本",
+   "detail": "把無意義的小事以嚴密邏輯無限上綱：阿部智則正經八百地闡述荒謬理論，吉田大吾以常識逐一拆解卻越陷越深。M-1 2004、2005、2007 多次進決賽，是「詭辯・世界觀派」的源流之一。",
+   "style": "詭辯・正經胡說八道",
+   "membersDetail": [
+    {
+     "name": "阿部智則",
+     "birth": "",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": "詭辯闡述"
+    },
+    {
+     "name": "吉田大吾",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "plan9",
+   "name": "ザ・プラン9",
+   "nameAlt": "The Plan 9",
+   "region": "jp",
+   "members": "お〜い!久馬、浅越ゴエ、ヤナギブソン、コヴァンサン、きょうくん、爆ノ介",
+   "formed": "2001-04",
+   "tags": "大阪,吉本興業,多人漫才",
+   "intro": "史上唯一以 5 人組殺進 M-1 決賽的多人漫才實驗體，現為 6 人組。",
+   "highlight": "M-1 2006 決賽（5人漫才）",
+   "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%82%B6%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B39",
+   "detail": "2001年4月由久馬、鈴木、浅越結成，歷經三人、五人到現今六人組。2006年以史上唯一的 5 人漫才殺進 M-1 決賽，證明漫才不只雙人形式；浅越ゴエ另拿過 R-1 冠軍，久馬是知名構成作家。",
+   "style": "多人漫才・不条理實驗",
+   "membersDetail": [
+    {
+     "name": "お〜い!久馬",
+     "birth": "",
+     "role": "構成・裝傻",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "浅越ゴエ",
+     "birth": "",
+     "role": "裝傻",
+     "position": "未公開",
+     "note": "R-1冠軍"
+    },
+    {
+     "name": "ヤナギブソン",
+     "birth": "",
+     "role": "吐槽",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "コヴァンサン",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "きょうくん",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    },
+    {
+     "name": "爆ノ介",
+     "birth": "",
+     "role": "未公開",
+     "position": "未公開",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "totaltenbos",
+   "name": "トータルテンボス",
+   "nameAlt": "Total Tenbos",
+   "region": "jp",
+   "members": "大村朋宏、藤田憲右",
+   "formed": "1997",
+   "tags": "東京,吉本興業",
+   "intro": "藤田高速吐槽與大村裝傻的王道攻防，2007年 M-1 亞軍。",
+   "highlight": "M-1 2007 亞軍",
+   "sourceUrl": "https://www.wikipedia-is-dead.com/wiki/東京吉本",
+   "detail": "藤田憲右「半端ねぇ」式的高速吐槽與大村朋宏的裝傻構成教科書級攻防。2007年 M-1 亞軍（敗給敗者復活的サンドウィッチマン），長期以劇場與地方巡演維持高密度演出。",
+   "style": "王道高速攻防",
+   "membersDetail": [
+    {
+     "name": "大村朋宏",
+     "birth": "",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "藤田憲右",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": "高速吐槽"
+    }
+   ]
+  },
+  {
+   "slug": "slimclub",
+   "name": "スリムクラブ",
+   "nameAlt": "Slim Club",
+   "region": "jp",
+   "members": "真栄田賢、内間政成",
+   "formed": "2005",
+   "tags": "沖繩,吉本興業,慢節奏",
+   "intro": "沖繩出身的慢節奏、留白與冷調吐槽代表，2010年 M-1 亞軍。",
+   "highlight": "M-1 2010 亞軍",
+   "sourceUrl": "https://toshisuzuki.com/2015/12/03/geinin-kessei/",
+   "detail": "沖繩出身，以極慢的節奏、大量留白與内間政成低音冷吐槽取勝，與大阪高速漫才形成鮮明對比。2010年 M-1 亞軍，真栄田賢的「いいよ〜」成為國民招牌句。",
+   "style": "慢節奏・冷調・留白",
+   "membersDetail": [
+    {
+     "name": "真栄田賢",
+     "birth": "",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": ""
+    },
+    {
+     "name": "内間政成",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": "低音冷吐槽"
+    }
+   ]
+  },
+  {
+   "slug": "tokyo03",
+   "name": "東京03",
+   "nameAlt": "東京03 Tokyo 03",
+   "region": "jp",
+   "members": "豊本明長、飯塚悟志、角田晃広",
+   "formed": "2003",
+   "tags": "東京,人力舎,コント",
+   "intro": "三人短劇的劇本與演技天花板，キングオブコント 2009 冠軍。",
+   "highlight": "🏆 KOC 2009 冠軍",
+   "sourceUrl": "https://announcer-news.com/tbs-touzainetagassen2021",
+   "detail": "人力舎三人短劇組合：豊本（中裝傻）、飯塚（吐槽兼隊長）、角田（大裝傻）。以精密劇本、角色心理與演技拿下キングオブコント 2009 冠軍，是東京短劇文化的最高峰之一，單獨公演年年巡演。",
+   "style": "三人コント・劇本演技",
+   "membersDetail": [
+    {
+     "name": "豊本明長",
+     "birth": "1975-06-06",
+     "role": "中裝傻",
+     "position": "客席左（下手）",
+     "note": "スクールJCA3期"
+    },
+    {
+     "name": "飯塚悟志",
+     "birth": "1973-05-27",
+     "role": "吐槽・隊長",
+     "position": "中央",
+     "note": "スクールJCA2期"
+    },
+    {
+     "name": "角田晃広",
+     "birth": "1973-12-13",
+     "role": "大裝傻",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "slug": "laland",
+   "name": "ラランド",
+   "nameAlt": "Laland",
+   "region": "jp",
+   "members": "サーヤ、ニシダ",
+   "formed": "2014（大學搞笑社團時期結成，之後職業活動）",
+   "tags": "東京,フリー,素人出身",
+   "intro": "大學搞笑社團出身、素人身分殺進 M-1 準決賽引發話題，之後成為串流時代代表。",
+   "highlight": "M-1 2019 準決賽（素人）",
+   "sourceUrl": "https://note.com/furisode/n/nb8a5456ea0b8",
+   "detail": "大學搞笑社團出身，2019年以素人身分（サーヤ當時為上班族）殺進 M-1 準決賽，成為「最接近決賽的素人」傳說。之後以 YouTube、廣播與串流為主場，ニシダ的自虐與サーヤ的強勢吐槽是串流時代漫才的代表。",
+   "style": "素人出身・串流時代",
+   "membersDetail": [
+    {
+     "name": "サーヤ",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席左（下手）",
+     "note": "強勢吐槽"
+    },
+    {
+     "name": "ニシダ",
+     "birth": "",
+     "role": "裝傻（ボケ）",
+     "position": "客席右（上手）",
+     "note": "自虐裝傻"
+    }
+   ]
+  },
+  {
+   "slug": "ranjatai",
+   "name": "ランジャタイ",
+   "nameAlt": "Ranjatai",
+   "region": "jp",
+   "members": "国崎和也、伊藤幸司",
+   "formed": "2007",
+   "tags": "東京,グレープカンパニー,不条理",
+   "intro": "不條理、怪奇與即興暴走的實驗派代表。",
+   "highlight": "M-1 決賽進出",
+   "sourceUrl": "https://toshisuzuki.com/2015/12/03/geinin-kessei/",
+   "detail": "国崎和也以不可預測的肢體與即興暴走打破漫才規則，伊藤幸司以近乎放棄的吐槽陪跑。2021、2022年進 M-1 決賽，是不條理實驗派在主流賽事的代表。",
+   "style": "不条理・怪奇・即興暴走",
+   "membersDetail": [
+    {
+     "name": "国崎和也",
+     "birth": "",
+     "role": "裝傻（ボケ）",
+     "position": "客席左（下手）",
+     "note": "即興暴走"
+    },
+    {
+     "name": "伊藤幸司",
+     "birth": "",
+     "role": "吐槽（ツッコミ）",
+     "position": "客席右（上手）",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "content": {
+  "ACT_EXTRA": {
+   "dacon": {
+    "agency": "笑太夫漫才集團",
+    "works": [
+     "《好了啦！達康！》全台巡迴",
+     "PBS《SHUFFLE MATCH～短劇大亂鬥！》",
+     "YouTube「達康.come笑Tube」"
+    ],
+    "record": "2025 第7屆走鐘獎最佳戲劇獎（PBS 羽球）",
+    "legacy": "台灣漫才第一組，教學（漫才塾）與企劃（PBS）雙線推動生態。"
+   },
+   "manzai-shaoye": {
+    "agency": "吉本興業（台灣派駐）",
+    "works": [
+     "漫才歐噴麥主持",
+     "月刊少爺 Fight",
+     "Podcast《你聽得懂ㄇ？》"
+    ],
+    "legacy": "把正宗日式漫才帶進台灣的橋樑型組合。"
+   },
+   "caiguan": {
+    "agency": "獨立／企劃型",
+    "works": [
+     "《笑翻整座島》專場",
+     "《菜冠居酒屋》帶狀節目",
+     "《漫才日曜日》"
+    ],
+    "legacy": "高能量無厘頭與後設劇本的代表，帶狀節目培養固定觀眾。"
+   },
+   "yuren": {
+    "agency": "娛人時代劇團",
+    "works": [
+     "《請支援收銀》",
+     "《班會別鬧》系列",
+     "Podcast《娛人的喜劇日常》"
+    ],
+    "legacy": "漫才＋短劇＋即興的多元劇團模式。"
+   },
+   "mianbai": {
+    "agency": "面白大丈夫",
+    "works": [
+     "《職男人生》系列巡演",
+     "Podcast《面白ON AIR》"
+    ],
+    "record": "連續多年 OPENTIX 熱銷榜",
+    "legacy": "台灣漫才商業化的標竿，巡演規模最大。"
+   },
+   "meidi": {
+    "agency": "獨立",
+    "works": [
+     "《TalkTalk 秀台語》奪冠段子",
+     "台語漫才專場"
+    ],
+    "record": "2025 公視台語台《TalkTalk 秀台語》第二季總冠軍",
+    "legacy": "台語漫才的代表，證明母語是笑點資產。"
+   },
+   "smile-danny": {
+    "agency": "二三喜劇",
+    "works": [
+     "二三喜劇俱樂部創辦",
+     "漫才塾企劃參與"
+    ],
+    "legacy": "場地與制度建設者，台灣現場喜劇的基礎設施人物。"
+   },
+   "yubeng": {
+    "agency": "卡米地系譜",
+    "status": "已解散",
+    "works": [
+     "卡米地明星團體時期段子",
+     "達康.come 出身系譜"
+    ],
+    "legacy": "台灣日式漫才的源頭，達康兩人皆出身於此。"
+   },
+   "harusame": {
+    "agency": "你好漫才工作室",
+    "works": [
+     "《黑鳶色的少年》專場",
+     "《春雨の喜劇力開發研究部》"
+    ],
+    "legacy": "劇場底蘊×實驗企劃，Open Mic 形式創新者。"
+   },
+   "baoluo": {
+    "agency": "暴羅WALK（台南立案）",
+    "works": [
+     "搞笑BAR漫才 Open Mic",
+     "台南在地專場"
+    ],
+    "legacy": "南部漫才基地的建立者。"
+   },
+   "gokai": {
+    "agency": "吉本興業（大阪）",
+    "works": [
+     "M-1 2026「壽喜燒」「竹筍」食物哏"
+    ],
+    "record": "M-1 2026 冠軍（第22代）；2025 第6名",
+    "legacy": "王道しゃべくり在參賽破萬組時代的勝利。"
+   },
+   "takuro": {
+    "agency": "吉本興業（大阪）",
+    "works": [
+     "M-1 2025 奪冠段子",
+     "たくろう万博"
+    ],
+    "record": "M-1 2025 冠軍（最終決戰8/9票）",
+    "legacy": "結成10年首進決賽奪冠的堅持物語。"
+   },
+   "reiwa-roman": {
+    "agency": "吉本興業（東京）",
+    "works": [
+     "M-1 2023／2024 奪冠段子",
+     "ABC お笑いグランプリ冠軍"
+    ],
+    "record": "M-1 2023・2024 連霸（史上首組）",
+    "legacy": "構成力與角色漫才的新世代標準。"
+   },
+   "westland": {
+    "agency": "タイタン",
+    "works": [
+     "毒舌抱怨漫才"
+    ],
+    "record": "M-1 2022 冠軍",
+    "legacy": "非吉本毒舌漫才登頂，負能量美學。"
+   },
+   "nishikigoi": {
+    "agency": "ソニー・ミュージックアーティスツ（SMA）",
+    "works": [
+     "「こ～んに～ちは～!!」開場",
+     "職業夢想段子"
+    ],
+    "record": "M-1 2021 冠軍（長谷川50歲）",
+    "legacy": "大器晚成的國民物語。"
+   },
+   "magical-lovely": {
+    "agency": "吉本興業（東京）",
+    "works": [
+     "肢體設定漫才",
+     "野田 R-1 2020 冠軍段子"
+    ],
+    "record": "M-1 2020 冠軍；野田 R-1 2020 冠軍",
+    "legacy": "引發「這算漫才嗎」論戰，擴大漫才定義。"
+   },
+   "milkboy": {
+    "agency": "吉本興業（大阪）",
+    "works": [
+     "「コーンフレーク」",
+     "「もなか」"
+    ],
+    "record": "M-1 2019 冠軍（681分）",
+    "legacy": "系統漫才教科書，國民級段子。"
+   },
+   "shimofuri": {
+    "agency": "吉本興業（大阪）",
+    "works": [
+     "高速吐槽漫才",
+     "粗品 R-1 2019 冠軍"
+    ],
+    "record": "M-1 2018 冠軍；粗品 R-1 2019 冠軍",
+    "legacy": "第7世代旗手，綜藝台柱。"
+   },
+   "torosamon": {
+    "agency": "吉本興業",
+    "works": [
+     "「石焼きイモ」"
+    ],
+    "record": "M-1 2017 冠軍（最後參賽年）",
+    "legacy": "久保田的狂氣與村田的不安，獨一無二的化學反應。"
+   },
+   "ginshari": {
+    "agency": "吉本興業（大阪）",
+    "works": [
+     "言葉遊び漫才",
+     "戲仿歌段子"
+    ],
+    "record": "M-1 2016 冠軍",
+    "legacy": "王道大阪しゃべくり的現代繼承者。"
+   },
+   "trendy": {
+    "agency": "吉本興業（東京）",
+    "works": [
+     "「斎藤さんだぞ」",
+     "ハゲラップ"
+    ],
+    "record": "M-1 2015 冠軍（敗者復活）",
+    "legacy": "自虐漫才的國民招牌。"
+   },
+   "waraimeshi": {
+    "agency": "吉本興業（大阪）",
+    "works": [
+     "「鳥人」",
+     "雙裝傻高速攻防"
+    ],
+    "record": "M-1 2010 冠軍；九度決賽",
+    "legacy": "ダブルボケ的最高峰。"
+   },
+   "punkbooboo": {
+    "agency": "吉本興業（福岡）",
+    "works": [
+     "誤會推進コント漫才"
+    ],
+    "record": "M-1 2009 冠軍（滿票）；THE MANZAI 2011 冠軍",
+    "legacy": "完成度的代名詞。"
+   },
+   "nonstyle": {
+    "agency": "吉本興業（大阪）",
+    "works": [
+     "機關槍裝傻堆疊"
+    ],
+    "record": "M-1 2008 冠軍",
+    "legacy": "高節奏コント漫才的標竿。"
+   },
+   "sandwichman": {
+    "agency": "グレープカンパニー",
+    "works": [
+     "店員客人コント漫才",
+     "「ちょっと何言ってるか分からない」"
+    ],
+    "record": "M-1 2007 冠軍（敗者復活）",
+    "legacy": "敗者復活傳說與國民好感度第一。"
+   },
+   "tutorial": {
+    "agency": "吉本興業（大阪）",
+    "works": [
+     "妄想漫才"
+    ],
+    "record": "M-1 2006 冠軍（滿票）",
+    "legacy": "妄想暴走型裝傻的原型。"
+   },
+   "blackmayo": {
+    "agency": "吉本興業（大阪）",
+    "works": [
+     "煩惱商量對話漫才"
+    ],
+    "record": "M-1 2005 冠軍",
+    "legacy": "負能量漫才的開創者。"
+   },
+   "untouchable": {
+    "agency": "プロダクション人力舎",
+    "works": [
+     "高速即興漫才"
+    ],
+    "record": "M-1 2004 冠軍（首位非吉本）",
+    "legacy": "柴田天才吐槽的傳說。"
+   },
+   "footballhour": {
+    "agency": "吉本興業（大阪）",
+    "works": [
+     "設定漫才・比喻吐槽"
+    ],
+    "record": "M-1 2003 冠軍",
+    "legacy": "精密構築與比喻吐槽的教科書。"
+   },
+   "masudaokada": {
+    "agency": "松竹芸能",
+    "works": [
+     "「閉店ガラガラ」"
+    ],
+    "record": "M-1 2002 冠軍",
+    "legacy": "松竹正統漫才的代表。"
+   },
+   "nakagawake": {
+    "agency": "吉本興業（大阪）",
+    "works": [
+     "兄弟日常觀察漫才",
+     "模仿段子"
+    ],
+    "record": "M-1 2001 初代冠軍",
+    "legacy": "漫才新時代的起點。"
+   },
+   "shinku": {
+    "agency": "プロダクション人力舎",
+    "works": [
+     "超現實コント漫才"
+    ],
+    "record": "M-1 2021–2026 連續6年決賽；2026 亞軍",
+    "legacy": "超現實派在主流賽事的旗手。"
+   },
+   "chanpionz": {
+    "agency": "吉本興業",
+    "works": [
+     "節奏哏・「ちょんってすなよ」"
+    ],
+    "record": "M-1 2026 第3名（敗者復活・第一輪867分）",
+    "legacy": "宴會藝能量打進決賽的證明。"
+   },
+   "dondecolte": {
+    "agency": "吉本興業（東京）",
+    "works": [
+     "理論闡述型しゃべくり"
+    ],
+    "record": "M-1 2025 亞軍",
+    "legacy": "正統しゃべくり的新星。"
+   },
+   "evers": {
+    "agency": "吉本興業（東京）",
+    "works": [
+     "雜談ファンタジスタ"
+    ],
+    "record": "M-1 2025 第3名；ABC 2025 優勝",
+    "legacy": "雜談世界觀的構築者。"
+   },
+   "batteryz": {
+    "agency": "吉本興業（大阪）",
+    "works": [
+     "天然反應しゃべくり"
+    ],
+    "record": "M-1 2024 亞軍",
+    "legacy": "天然裝傻的新世代代表。"
+   },
+   "sayaka": {
+    "agency": "吉本興業（大阪）",
+    "works": [
+     "歌哏段子",
+     "高張力しゃべくり"
+    ],
+    "record": "M-1 2022 亞軍・2023 第3名；歌ネタ王2020冠軍",
+    "legacy": "角色互換的技術派。"
+   },
+   "kamaitachi": {
+    "agency": "吉本興業（大阪）",
+    "works": [
+     "詭辯角色しゃべくり"
+    ],
+    "record": "KOC 2017 冠軍；M-1 2019 亞軍",
+    "legacy": "漫才×短劇雙棲，綜藝最忙組合。"
+   },
+   "jarujaru": {
+    "agency": "吉本興業（大阪）",
+    "works": [
+     "原創角色コント"
+    ],
+    "record": "KOC 2020 冠軍；M-1 第3名（2015、2018）",
+    "legacy": "角色創造力的怪物。"
+   },
+   "knights": {
+    "agency": "マセキ芸能社",
+    "works": [
+     "「ヤホー漫才」言葉遊び"
+    ],
+    "record": "M-1 2008 第3名",
+    "legacy": "言葉遊び漫才的代名詞，塙為 M-1 評審。"
+   },
+   "audrey": {
+    "agency": "プロダクション人力舎",
+    "works": [
+     "ズレ漫才",
+     "廣播《オードリーのオールナイトニッポン》"
+    ],
+    "record": "M-1 2008 亞軍",
+    "legacy": "廣播與談話的傳奇，若林是作家型藝人代表。"
+   },
+   "downtown": {
+    "agency": "吉本興業（大阪NSC1期）",
+    "status": "半休止（松本人志活動休止中）",
+    "works": [
+     "《ダウンタウンのガキの使いやあらへんで!》",
+     "《水曜日のダウンタウン》"
+    ],
+    "record": "NSC大阪1期；日本搞笑界時代座標",
+    "legacy": "改寫日本搞笑語言與綜藝文法。"
+   },
+   "kirin": {
+    "agency": "吉本興業（大阪NSC20期）",
+    "works": [
+     "低音裝傻漫才",
+     "川島明主持・IPPON"
+    ],
+    "record": "M-1 三度最終決戰（2004–2006）",
+    "legacy": "黃金年代門神，川島為言語派主持核心。"
+   },
+   "chidori": {
+    "agency": "吉本興業（大阪NSC21期）",
+    "works": [
+     "《相席食堂》",
+     "《千鳥の鬼レンチャン》"
+    ],
+    "record": "綜藝冠名節目眾多",
+    "legacy": "漫才師轉綜藝主持的現代範本。"
+   },
+   "hakata": {
+    "agency": "吉本興業（福岡）",
+    "works": [
+     "華丸・児玉清模仿",
+     "大吉自虐談話"
+    ],
+    "record": "THE MANZAI 2014 冠軍；華丸 R-1 2006 冠軍",
+    "legacy": "地方起家、大齡逆襲的傳奇。"
+   },
+   "poison": {
+    "agency": "吉本興業（東京）",
+    "works": [
+     "詭辯闡述漫才"
+    ],
+    "record": "M-1 多次決賽（2004、2005、2007）",
+    "legacy": "詭辯世界觀派的源流。"
+   },
+   "plan9": {
+    "agency": "吉本興業（大阪）",
+    "works": [
+     "多人漫才",
+     "浅越ゴエ R-1 冠軍"
+    ],
+    "record": "M-1 2006 決賽（史上唯一5人）",
+    "legacy": "多人漫才的實驗先驅。"
+   },
+   "totaltenbos": {
+    "agency": "吉本興業（東京）",
+    "works": [
+     "高速吐槽攻防"
+    ],
+    "record": "M-1 2007 亞軍",
+    "legacy": "王道攻防的教科書。"
+   },
+   "slimclub": {
+    "agency": "吉本興業（沖繩）",
+    "works": [
+     "「いいよ〜」",
+     "慢節奏冷吐槽"
+    ],
+    "record": "M-1 2010 亞軍",
+    "legacy": "慢節奏留白美學的代表。"
+   },
+   "tokyo03": {
+    "agency": "プロダクション人力舎",
+    "works": [
+     "三人コント單獨公演",
+     "KOC 2009 奪冠段子"
+    ],
+    "record": "キングオブコント 2009 冠軍",
+    "legacy": "東京短劇的劇本與演技天花板。"
+   },
+   "laland": {
+    "agency": "フリー（獨立）",
+    "works": [
+     "YouTube／廣播談話",
+     "M-1 2019 準決賽段子"
+    ],
+    "record": "M-1 2019 準決賽（素人身分）",
+    "legacy": "串流時代漫才的代表。"
+   },
+   "ranjatai": {
+    "agency": "グレープカンパニー",
+    "works": [
+     "不條理即興漫才"
+    ],
+    "record": "M-1 決賽進出（2021、2022）",
+    "legacy": "怪奇實驗派的主流代表。"
+   }
+  },
+  "AGENCIES": [
+   {
+    "id": "yoshimoto",
+    "title": "吉本興業",
+    "sub": "大阪 NSC vs 東京 NSC・絕對上下關係",
+    "body": [
+     "日本最大搞笑帝國，擁有劇場、電視、串流全通路。NSC（吉本綜合藝能學院）分大阪與東京：大阪1期是ダウンタウン，期數決定一輩子的上下關係——同事務所內，入學年差一年就是前後輩，敬語與座位順序終身適用。",
+     "大阪 NSC 以劇場實戰養成漫才師，東京 NSC 則更靠近綜藝與媒體。M-1 冠軍多數出自吉本，但人力舎、タイタン等非吉本冠軍證明體系外也有活路。"
+    ],
+    "facts": [
+     [
+      "養成",
+      "大阪 NSC／東京 NSC"
+     ],
+     [
+      "文化",
+      "期數＝終身上下關係"
+     ],
+     [
+      "資產",
+      "NGK・漫才劇場・電視通路"
+     ],
+     [
+      "代表",
+      "ダウンタウン、中川家、令和ロマン"
+     ]
+    ]
+   },
+   {
+    "id": "jinrikisha",
+    "title": "人力舎（プロダクション人力舎）",
+    "sub": "東京菁英與怪奇派",
+    "body": [
+     "東京老牌事務所，以スクールJCA 養成。旗下アンタッチャブル（首位非吉本 M-1 冠軍）、オードリー、東京03、真空ジェシカ——共通點是「聰明」：劇本構成、冷調吐槽、世界觀構築，怪奇與菁英並存。",
+     "人力舎藝人普遍廣播與談話能力強，若林正恭、飯塚悟志都是作家型藝人。"
+    ],
+    "facts": [
+     [
+      "養成",
+      "スクールJCA"
+     ],
+     [
+      "風格",
+      "菁英・怪奇・作家型"
+     ],
+     [
+      "代表",
+      "アンタッチャブル、東京03、オードリー"
+     ]
+    ]
+   },
+   {
+    "id": "sma",
+    "title": "Sony SMA（ソニー・ミュージックアーティスツ）",
+    "sub": "大齡怪人收容所",
+    "body": [
+     "以收容「其他事務所不要的怪人」聞名：錦鯉（50歲奪冠）、ハリウッドザコシショウ、バイきんぐ等大齡、怪奇、非主流藝人在此找到舞台。SMA 的存在證明日本搞笑界的多樣性——不合主流的人，只要夠好笑就有位置。"
+    ],
+    "facts": [
+     [
+      "風格",
+      "大齡・怪奇・非主流"
+     ],
+     [
+      "代表",
+      "錦鯉、バイきんぐ"
+     ],
+     [
+      "定位",
+      "怪人收容所"
+     ]
+    ]
+   },
+   {
+    "id": "others-agency",
+    "title": "太田製作／渡邊娛樂／Maseki",
+    "sub": "東京三山頭的風格差異",
+    "body": [
+     "太田製作：爆笑問題、有吉弘行等毒舌與談話型藝人，政治諷刺與主持功力見長。渡邊娛樂：以音樂與偶像經紀起家，搞笑部門培養ネプチューン、ハライチ等綜藝型藝人。Maseki（マセキ芸能社）：ナイツ、出川哲朗、ニッチェ（THE W 2025冠軍），以言葉遊び與人情味著稱，2025年拿下事務所首座賞金賽冠軍。"
+    ],
+    "facts": [
+     [
+      "太田",
+      "毒舌・談話・主持"
+     ],
+     [
+      "渡邊",
+      "綜藝型・音樂跨界"
+     ],
+     [
+      "Maseki",
+      "ナイツ、ニッチェ"
+     ]
+    ]
+   }
+  ],
+  "CLASSIC_YEARS": [
+   {
+    "id": "y2005",
+    "title": "2005 黃金世代爆發",
+    "sub": "黑美乃滋封王、笑い飯與麒麟的最終決戰",
+    "body": [
+     "2005年是 M-1 黃金世代的開花年：ブラックマヨネーズ以負能量對話奪冠，笑い飯的雙裝傻、麒麟的低音裝傻同進最終決戰。千鳥、タカアンドトシ等世代同台，之後十年日本綜藝的主力幾乎都在這屆決賽名單裡。必看：黑美乃滋的「煩惱商量」構成、笑い飯的高速攻防。"
+    ],
+    "facts": [
+     [
+      "冠軍",
+      "ブラックマヨネーズ"
+     ],
+     [
+      "最終決戰",
+      "笑い飯、麒麟"
+     ],
+     [
+      "關鍵字",
+      "黃金世代"
+     ]
+    ]
+   },
+   {
+    "id": "y2006",
+    "title": "2006 滿票封王與奇葩異類年",
+    "sub": "Tutorial 7票全拿、素人與5人組同進決賽",
+    "body": [
+     "チュートリアル以妄想漫才拿下史上罕見的滿票（7/7）奪冠；同年純素人組合変ホ長調殺進決賽、ザ・プラン9 以史上唯一5人漫才參賽。主流與異類同台，是 M-1「誰都能挑戰」精神最鮮明的證明。"
+    ],
+    "facts": [
+     [
+      "冠軍",
+      "チュートリアル（滿票）"
+     ],
+     [
+      "異類",
+      "変ホ長調（素人）、プラン9（5人）"
+     ],
+     [
+      "關鍵字",
+      "滿票・異類年"
+     ]
+    ]
+   },
+   {
+    "id": "y2007",
+    "title": "2007 戲劇張力之年",
+    "sub": "敗者復活奪冠的傳說誕生",
+    "body": [
+     "サンドウィッチマン從敗者復活戰殺出，一路打敗トータルテンボス與キングコング奪冠——「敗者復活直接奪冠」從此成為 M-1 最浪漫的劇本，2015年トレンディエンジェル重演。仙台出身、非吉本的兩人，之後成為日本最受歡迎的搞笑藝人。"
+    ],
+    "facts": [
+     [
+      "冠軍",
+      "サンドウィッチマン"
+     ],
+     [
+      "劇本",
+      "敗者復活→奪冠"
+     ],
+     [
+      "關鍵字",
+      "戲劇張力"
+     ]
+    ]
+   },
+   {
+    "id": "y2008",
+    "title": "2008 高速與完成度極致",
+    "sub": "NON STYLE、Audrey、Knights 三種漫才的對決",
+    "body": [
+     "NON STYLE 的機關槍裝傻、オードリー的話題不前進ズレ漫才、ナイツ的言葉遊び——三種完全不同的漫才哲學同進最終決戰，評審選擇了完成度最高的 NON STYLE。這屆是「漫才可以有幾種答案」的最佳教材。"
+    ],
+    "facts": [
+     [
+      "冠軍",
+      "NON STYLE"
+     ],
+     [
+      "最終決戰",
+      "オードリー、ナイツ"
+     ],
+     [
+      "關鍵字",
+      "完成度"
+     ]
+    ]
+   },
+   {
+    "id": "y2019",
+    "title": "2019 史上最高水準",
+    "sub": "Milk Boy 681分的系統漫才教科書",
+    "body": [
+     "ミルクボーイ以「コーンフレーク」拿下681分（700滿分）的史上最高分級表現，かまいたち、ぺこぱ同進最終決戰，決賽整體水準被公認史上最高。系統漫才的資訊累積、肯定又否定的句式，成為後來無數組合模仿的範本。"
+    ],
+    "facts": [
+     [
+      "冠軍",
+      "ミルクボーイ"
+     ],
+     [
+      "得分",
+      "681/700"
+     ],
+     [
+      "關鍵字",
+      "史上最高水準"
+     ]
+    ]
+   },
+   {
+    "id": "y2023",
+    "title": "2023 新世代分水嶺",
+    "sub": "令和浪漫打破第1順位魔咒",
+    "body": [
+     "令和ロマン以第1順位出場奪冠，打破長年「第1順位無法奪冠」的笑神籤魔咒；結成僅5年、高學歷構成派的勝利，宣告 M-1 進入「劇本精密化」的新世代。ヤーレンズ1票差亞軍的遺憾也是名場面。"
+    ],
+    "facts": [
+     [
+      "冠軍",
+      "令和ロマン"
+     ],
+     [
+      "紀錄",
+      "打破第1順位魔咒"
+     ],
+     [
+      "關鍵字",
+      "新世代"
+     ]
+    ]
+   }
+  ],
+  "CONTESTS": [
+   {
+    "id": "m1",
+    "title": "M-1 グランプリ",
+    "sub": "漫才最高殿堂・獎金1,000萬日圓・結成15年內",
+    "body": [
+     "吉本興業與 ABC 電視台主辦，2001年創辦。資格為結成15年以內（原為10年，2015年復活時放寬），プロ・アマ不問、2人以上皆可。段子4分鐘、中央麥克風1支、無道具服裝。夏秋全國予選→準決賽→12月電視直播決賽：9組＋敗者復活1組共10組，第一輪評審打分、前3名進最終決戰再演一組段子投票定冠軍。",
+     "「ラストイヤー（最後一年）」是 M-1 獨有文化：結成第15年的組合迎來最後機會，畢業的悲壯感讓每年決賽都有「最後一舞」的戲劇線。笑神籤抽出場順序，第1順位長年被視為魔咒（評審打分保守），直到2023年令和ロマン打破。獎金25年維持1,000萬日圓，參賽組數卻從1,603暴增至12,663組。"
+    ],
+    "facts": [
+     [
+      "資格",
+      "結成15年內（原10年）"
+     ],
+     [
+      "獎金",
+      "1,000萬日圓"
+     ],
+     [
+      "決賽",
+      "10組（9＋敗者復活1）"
+     ],
+     [
+      "最新王者",
+      "2026 豪快キャプテン"
+     ]
+    ],
+    "sourceUrl": "https://videmoss.com/m1-rekidai/"
+   },
+   {
+    "id": "koc",
+    "title": "キングオブコント KOC",
+    "sub": "短劇之王・獎金1,000萬日圓・無年資限制",
+    "body": [
+     "TBS 主辦的短劇（コント）大賽，2008年創辦。與 M-1 最大差異：可使用道具、服裝、佈景，無結成年資限制，2人以上單位皆可。比的是劇本構成、角色塑造與演技天花板——東京03（2009）、ロバート、バイきんぐ、かまいたち（2017）、ジャルジャル（2020）等王者輩出。",
+     "かまいたち同時是 M-1 亞軍與 KOC 冠軍，是「漫才×短劇雙棲」的代表；2026年王者為ジェラードン。"
+    ],
+    "facts": [
+     [
+      "形式",
+      "コント（道具服裝可）"
+     ],
+     [
+      "獎金",
+      "1,000萬日圓"
+     ],
+     [
+      "資格",
+      "無年資限制"
+     ],
+     [
+      "2026王者",
+      "ジェラードン"
+     ]
+    ],
+    "sourceUrl": "https://owarainavi.info/owarai_champions.html"
+   },
+   {
+    "id": "r1",
+    "title": "R-1 グランプリ",
+    "sub": "單人搞笑・獎金500萬日圓",
+    "body": [
+     "單人藝人（ピン芸人）的最高殿堂，獎金500萬日圓。沒有搭檔可依靠，段子、角色、節奏全靠一人——圈內自嘲「R-1 沒有夢想」，因為單人冠軍的商業爆發力不如漫才組合，但含金量在同行眼中極高。",
+     "野田クリスタル（マヂカルラブリー）2020年同時拿下 M-1 與 R-1 雙冠，粗品、博多華丸、ゆりやんレトリィバァ也都是 R-1 王者；2026年王者為今井らいぱち。"
+    ],
+    "facts": [
+     [
+      "形式",
+      "單人ピン芸"
+     ],
+     [
+      "獎金",
+      "500萬日圓"
+     ],
+     [
+      "傳奇",
+      "野田クリスタル M-1＋R-1雙冠"
+     ],
+     [
+      "2026王者",
+      "今井らいぱち"
+     ]
+    ],
+    "sourceUrl": "https://owarainavi.info/owarai_champions.html"
+   },
+   {
+    "id": "second",
+    "title": "THE SECOND",
+    "sub": "結成16年以上老將復活戰・獎金1,000萬日圓",
+    "body": [
+     "2023年創辦，專為結成16年以上、已超過 M-1 資格的老將而設的漫才淘汰賽。ギャロップ、ガクテンソク、ツートライブ、トット（2026）等長年劇場實力派在此重獲全國舞台，證明漫才師的巔峰可以很長。"
+    ],
+    "facts": [
+     [
+      "資格",
+      "結成16年以上・プロ限定"
+     ],
+     [
+      "獎金",
+      "1,000萬日圓"
+     ],
+     [
+      "2026王者",
+      "トット"
+     ]
+    ]
+   },
+   {
+    "id": "thew",
+    "title": "THE W",
+    "sub": "女性藝人No.1決定戰・獎金1,000萬日圓",
+    "body": [
+     "2017年創辦的女性藝人大賽，漫才、短劇、單人皆可。ゆりやんレトリィバァ、阿佐ヶ谷姉妹、3時のヒロイン、ニッチェ（2025）等王者輩出；2026年宣布停辦一年，女性搞笑的舞台供給成為業界討論焦點。"
+    ],
+    "facts": [
+     [
+      "對象",
+      "女性藝人"
+     ],
+     [
+      "獎金",
+      "1,000萬日圓"
+     ],
+     [
+      "2025王者",
+      "ニッチェ"
+     ],
+     [
+      "2026",
+      "停辦"
+     ]
+    ]
+   },
+   {
+    "id": "themanzai",
+    "title": "THE MANZAI",
+    "sub": "2011–2014・M-1 停辦期的接棒者",
+    "body": [
+     "M-1 停辦期間（2011–2014）由富士電視台主辦的漫才大賽，無獎金、以冠名節目常駐權為獎勵。パンクブーブー、ハマカーン、ウーマンラッシュアワー、博多華丸・大吉四屆王者，華丸在此完成 R-1＋THE MANZAI 雙冠。M-1 復活後功成身退。"
+    ],
+    "facts": [
+     [
+      "期間",
+      "2011–2014"
+     ],
+     [
+      "王者",
+      "パンクブーブー、博多華丸・大吉等"
+     ],
+     [
+      "獎勵",
+      "冠名節目常駐權"
+     ]
+    ]
+   }
+  ],
+  "DICTIONARY": [
+   {
+    "term": "フリ",
+    "reading": "鋪墊",
+    "cat": "舞台結構",
+    "body": "段子的前置設定：建立情境、讓觀眾理解前提。フリ做得好，オチ才有力量；フリ太長觀眾會走神。"
+   },
+   {
+    "term": "オチ",
+    "reading": "收尾包袱",
+    "cat": "舞台結構",
+    "body": "段子或笑點的落點。漫才的オチ不只是最後一句，而是前面所有フリ的回收。"
+   },
+   {
+    "term": "かぶせ／天丼",
+    "reading": "疊梗重複",
+    "cat": "舞台結構",
+    "body": "同一個哏重複出現、每次升級一點。第二次是預期、第三次是背叛預期，笑聲像雪球滾大。"
+   },
+   {
+    "term": "すべる",
+    "reading": "冷場",
+    "cat": "舞台結構",
+    "body": "段子沒被觀眾接受、笑聲沒出來的狀態。藝人自嘲「すべった」是基本功，冷場後的救場本身也能變笑點（スベり笑い）。"
+   },
+   {
+    "term": "ウケる",
+    "reading": "爆笑・受歡迎",
+    "cat": "舞台結構",
+    "body": "段子打中觀眾、全場爆笑。ウケた瞬間的「間」要留給笑聲，搶話會殺死下一個笑點。"
+   },
+   {
+    "term": "スベり笑い",
+    "reading": "尷尬笑",
+    "cat": "舞台結構",
+    "body": "因為太冷場反而好笑的笑。高手會故意製造スベり再回收，變成後設笑點。"
+   },
+   {
+    "term": "ひな壇",
+    "reading": "雛壇席",
+    "cat": "綜藝生態",
+    "body": "綜藝節目中排排坐的藝人席位。雛壇藝人靠插話、反應、ガヤ爭取鏡頭，是日本綜藝的戰場。"
+   },
+   {
+    "term": "ガヤ",
+    "reading": "起鬨插話吐槽",
+    "cat": "綜藝生態",
+    "body": "雛壇藝人在別人說話時插入的吐槽與起鬨。ガヤ的時機與音量是綜藝基本功，太吵會被剪掉。"
+   },
+   {
+    "term": "ピン芸人",
+    "reading": "單人藝人",
+    "cat": "綜藝生態",
+    "body": "不組組合、單人活動的藝人。R-1 是ピン芸人的殿堂，孤獨與自由並存。"
+   },
+   {
+    "term": "相方",
+    "reading": "搭檔",
+    "cat": "綜藝生態",
+    "body": "漫才搭檔。經典內梗是「相方とはプライベートで連絡を取らない」——台上默契無間、私下互不聯絡的反差。"
+   },
+   {
+    "term": "第7世代",
+    "reading": "第七世代",
+    "cat": "綜藝生態",
+    "body": "2010年代後半爆紅的年輕世代（霜降り明星、EXIT、四千頭身等）總稱；從爆紅到自嘲「第7世代已經過氣」，本身成為笑點。"
+   },
+   {
+    "term": "寄席",
+    "reading": "傳統演藝場",
+    "cat": "綜藝生態",
+    "body": "落語、漫才、曲藝輪番上台的傳統演藝場。漫才的根源在寄席，現代劇場文化是其延伸。"
+   },
+   {
+    "term": "営業",
+    "reading": "地方商演",
+    "cat": "綜藝生態",
+    "body": "去地方活動、商場、祭典表演的商演。觀眾不是來看你的、環境惡劣，被藝人稱為「地獄舞台」，也是磨練基本功的地方。"
+   },
+   {
+    "term": "NSC上下関係",
+    "reading": "NSC 期數上下關係",
+    "cat": "綜藝生態",
+    "body": "吉本 NSC 入學期數決定終身前後輩：差一期就是前輩，敬語、座位、結帳順序全依此。ダウンタウン是大阪1期，永遠的大前輩。"
+   },
+   {
+    "term": "ボケ／ツッコミ",
+    "reading": "裝傻／吐槽",
+    "cat": "舞台結構",
+    "body": "漫才的兩大角色：ボケ說荒謬的話、ツッコミ即時糾正反應。角色可互換、可雙裝傻，但「誰負責讓觀眾理解笑點」永遠要有人擔。"
+   },
+   {
+    "term": "ネタ",
+    "reading": "段子",
+    "cat": "舞台結構",
+    "body": "藝人的段子作品。鐵板ネタ是招牌段子，新ネタ在劇場與 Open Mic 反覆測試打磨。"
+   }
+  ],
+  "JP_ECOSYSTEM": [
+   {
+    "id": "osaka",
+    "title": "大阪派（關西・吉本大本營）",
+    "sub": "純對話、強氣勢、密集劇場",
+    "body": [
+     "大阪是漫才的故鄉：吉本興業大本營、難波大花月（NGK）、よしもと漫才劇場等劇場密集，年輕藝人在劇場裡一天演多場、用笑聲密度磨段子。風格強調純對話しゃべくり、強烈氣勢、快節奏與高爆笑密度——中川家、麒麟、銀シャリ、霜降り明星、豪快キャプテン都是這條血脈。",
+     "大阪觀眾以嚴格著稱：不好笑就真的不笑。這種環境養出的藝人，段子的「完成度」與臨場反應普遍極高，M-1 冠軍過半出自大阪體系。"
+    ],
+    "facts": [
+     [
+      "代表劇場",
+      "難波大花月 NGK、漫才劇場"
+     ],
+     [
+      "風格",
+      "しゃべくり・高速・高密度"
+     ],
+     [
+      "代表組合",
+      "中川家、麒麟、銀シャリ"
+     ],
+     [
+      "養成",
+      "大阪 NSC"
+     ]
+    ],
+    "sourceUrl": "https://ja.wikipedia.org/wiki/%E6%BC%AB%E6%89%8D"
+   },
+   {
+    "id": "tokyo",
+    "title": "東京派（多元事務所＋短劇文化）",
+    "sub": "世界觀、冷調吐槽、角色魅力",
+    "body": [
+     "東京是事務所百家爭鳴之地：吉本東京、人力舎、太田製作、渡邊娛樂、Maseki、Sony（SMA）各有山頭。東京擅長精巧短劇（コント）、世界觀構築、冷調吐槽與角色魅力——東京03 的劇本、オードリー的ズレ、真空ジェシカ的超現實、令和ロマン的構成力都是東京式智慧。",
+     "東京的優勢是電視與串流資源：綜藝、廣播、YouTube 的主戰場在此，藝人的「人設經營」與段子同等重要。"
+    ],
+    "facts": [
+     [
+      "事務所",
+      "人力舎・太田・渡邊・Maseki・SMA"
+     ],
+     [
+      "風格",
+      "コント・世界觀・冷吐槽"
+     ],
+     [
+      "代表組合",
+      "東京03、オードリー、令和ロマン"
+     ],
+     [
+      "主戰場",
+      "電視・串流・廣播"
+     ]
+    ],
+    "sourceUrl": "https://ja.wikipedia.org/wiki/%E6%BC%AB%E6%89%8D"
+   },
+   {
+    "id": "fukuoka",
+    "title": "地方起家傳奇（福岡吉本）",
+    "sub": "博多華丸・大吉的大齡逆襲",
+    "body": [
+     "博多華丸・大吉 1990年在福岡結成，在九州活動多年才上京。華丸以兒玉清模仿拿下 R-1 2006 冠軍打開全國知名度，組合再奪 THE MANZAI 2014 冠軍——40歲後才站上巔峰，證明地方分社不是次等路線，而是另一種養成：先在地方把「被觀眾喜愛」練到極致。",
+     "福岡吉本也孕育パンクブーブー等 M-1 冠軍，地方劇場的觀眾黏著度，是東京速食綜藝難以複製的資產。"
+    ],
+    "facts": [
+     [
+      "代表",
+      "博多華丸・大吉"
+     ],
+     [
+      "突破口",
+      "R-1 2006 華丸冠軍"
+     ],
+     [
+      "巔峰",
+      "THE MANZAI 2014 冠軍"
+     ],
+     [
+      "啟示",
+      "地方養成・大齡逆襲"
+     ]
+    ],
+    "sourceUrl": "https://geireki-matome.net/"
+   }
+  ],
+  "M1_RECORDS": [
+   {
+    "title": "純素人殺進決賽（2006 変ホ長調）",
+    "body": "大學生素人組合変ホ長調殺進 M-1 決賽，證明賽事「プロ・アマ不問」不是口號。之後素人天花板被ラランド（2019準決賽）再次挑戰。"
+   },
+   {
+    "title": "史上唯一5人漫才（2006 ザ・プラン9）",
+    "body": "漫才不只雙人：プラン9 以5人組進決賽，多人同時裝傻吐槽的混亂美學至今無人複製。"
+   },
+   {
+    "title": "滿票封王（2006 Tutorial／2009 Punk Boo Boo）",
+    "body": "最終決戰7位評審全票的絕對王者，代表該年段子無可爭議的完成度。"
+   },
+   {
+    "title": "敗者復活直接奪冠（2007 Sandwichman／2015 Trendy Angel）",
+    "body": "準決賽落敗、敗者復活戰復活、決賽奪冠——M-1 最浪漫的劇本，兩度上演。"
+   },
+   {
+    "title": "首位非吉本冠軍（2004 Untouchable・人力舎）",
+    "body": "打破吉本壟斷，之後タイタン（ウエストランド）、SMA（錦鯉）等非吉本冠軍陸續出現。"
+   },
+   {
+    "title": "「這算漫才嗎」論戰（2020 Magical Lovely）",
+    "body": "野田的肢體設定漫才奪冠引發全國大辯論：漫才的定義被重新劃定，之後實驗派獲得更大空間。"
+   },
+   {
+    "title": "連霸與再參賽（2023–2024 令和ロマン）",
+    "body": "史上首次連霸，冠軍不再「畢業」，賽事競爭強度再升級。"
+   },
+   {
+    "title": "參賽組數暴增（2001年1,603組→2026年12,663組）",
+    "body": "25年間參賽組數成長近8倍，獎金卻維持1,000萬日圓不變——「夢想的價格」討論年年上演，但報名數證明榮譽大於獎金。"
+   }
+  ],
+  "M1_TIMELINE": [
+   [
+    2026,
+    22,
+    "豪快キャプテン",
+    "真空ジェシカ",
+    "ちゃんぴおんず",
+    "史上最多12,663組；敗者復活ちゃんぴおんず第一輪867分最高、最終0票，豪快以食物哏6票逆轉。"
+   ],
+   [
+    2025,
+    21,
+    "たくろう",
+    "ドンデコルテ",
+    "エバース",
+    "神仙打架之年：結成10年的たくろう首進決賽就以8/9票壓倒奪冠，參賽破1萬組。"
+   ],
+   [
+    2024,
+    20,
+    "令和ロマン",
+    "バッテリィズ",
+    "真空ジェシカ",
+    "令和ロマン完成史上首次連霸，證明「冠軍再參賽」時代來臨。"
+   ],
+   [
+    2023,
+    19,
+    "令和ロマン",
+    "ヤーレンズ",
+    "さや香",
+    "新世代分水嶺：第1順位魔咒被打破，結成5年的令和ロマン以構成力封王。"
+   ],
+   [
+    2022,
+    18,
+    "ウエストランド",
+    "さや香",
+    "ロングコートダディ",
+    "毒舌漫才登頂：井口的抱怨與偏見哏把「負能量」變成冠軍武器。"
+   ],
+   [
+    2021,
+    17,
+    "錦鯉",
+    "オズワルド",
+    "インディアンス",
+    "50歲長谷川大器晚成，最年長冠軍的淚與笑。"
+   ],
+   [
+    2020,
+    16,
+    "マヂカルラブリー",
+    "おいでやすこが",
+    "見取り図",
+    "肢體設定漫才奪冠引發「這算漫才嗎」全國論戰，野田同年 R-1 雙冠。"
+   ],
+   [
+    2019,
+    15,
+    "ミルクボーイ",
+    "かまいたち",
+    "ぺこぱ",
+    "史上最高水準之年：ミルクボーイ681分（700滿分）系統漫才教科書。"
+   ],
+   [
+    2018,
+    14,
+    "霜降り明星",
+    "和牛",
+    "ジャルジャル",
+    "最年輕級冠軍誕生，和牛連續三年亞軍的悲情線。"
+   ],
+   [
+    2017,
+    13,
+    "とろサーモン",
+    "和牛",
+    "ミキ",
+    "最後參賽年的とろサーモン登頂，戲劇張力拉滿。"
+   ],
+   [
+    2016,
+    12,
+    "銀シャリ",
+    "和牛",
+    "スーパーマラドーナ",
+    "王道大阪しゃべくり的勝利，言葉遊び的極致。"
+   ],
+   [
+    2015,
+    11,
+    "トレンディエンジェル",
+    "銀シャリ",
+    "ジャルジャル",
+    "停辦4年後復活首屆，敗者復活的禿頭自虐奪冠。"
+   ],
+   [
+    2010,
+    10,
+    "笑い飯",
+    "スリムクラブ",
+    "パンクブーブー",
+    "停辦前最後一屆，九度決賽的笑い飯終於封王，慢節奏スリムクラブ亞軍。"
+   ],
+   [
+    2009,
+    9,
+    "パンクブーブー",
+    "笑い飯",
+    "NON STYLE",
+    "パンクブーブー滿票（7/7）奪冠的完成度之年。"
+   ],
+   [
+    2008,
+    8,
+    "NON STYLE",
+    "オードリー",
+    "ナイツ",
+    "高速與完成度極致：NON STYLE、オードリー、ナイツ三種完全不同的漫才同台。"
+   ],
+   [
+    2007,
+    7,
+    "サンドウィッチマン",
+    "トータルテンボス",
+    "キングコング",
+    "戲劇張力之年：敗者復活的サンドウィッチマン一路奪冠的傳說。"
+   ],
+   [
+    2006,
+    6,
+    "チュートリアル",
+    "フットボールアワー",
+    "麒麟",
+    "チュートリアル滿票封王；素人変ホ長調與5人組ザ・プラン9同年進決賽的奇葩異類年。"
+   ],
+   [
+    2005,
+    5,
+    "ブラックマヨネーズ",
+    "笑い飯",
+    "麒麟",
+    "黃金世代爆發：黑美乃滋、笑い飯、麒麟、千鳥世代全面開花。"
+   ],
+   [
+    2004,
+    4,
+    "アンタッチャブル",
+    "南海キャンディーズ",
+    "麒麟",
+    "史上首位非吉本冠軍（人力舎），柴田天才吐槽封神。"
+   ],
+   [
+    2003,
+    3,
+    "フットボールアワー",
+    "笑い飯",
+    "アンタッチャブル",
+    "後藤的比喻吐槽與岩尾的哀愁裝傻，精密構築的勝利。"
+   ],
+   [
+    2002,
+    2,
+    "ますだおかだ",
+    "フットボールアワー",
+    "笑い飯",
+    "松竹芸能的正統漫才奪冠，「閉店ガラガラ」深入人心。"
+   ],
+   [
+    2001,
+    1,
+    "中川家",
+    "ハリガネロック",
+    "アメリカザリガニ",
+    "初代冠軍親兄弟中川家，1,603組參賽開啟漫才新時代。"
+   ]
+  ],
+  "PROGRAMS": [
+   {
+    "id": "suidou",
+    "title": "水曜日のダウンタウン（水曜日的 Downtown）",
+    "sub": "TBS・製作人藤井健太郎",
+    "body": [
+     "以「説」驗證為核心：提出一個荒謬的說法（「○○説」），用極致認真的實驗去驗證，惡趣味與人性觀察並存。藤井健太郎的企劃不妥協、不容情，「名探偵津田」等長篇企劃把綜藝做成懸疑劇。適合喜歡「認真胡鬧」與人性實驗的觀眾。"
+    ],
+    "facts": [
+     [
+      "平台",
+      "TBS 地上波"
+     ],
+     [
+      "核心",
+      "藤井健太郎（企劃・演出）"
+     ],
+     [
+      "玩法",
+      "説驗證・ドッキリ"
+     ],
+     [
+      "適合",
+      "惡趣味・人性觀察派"
+     ]
+    ]
+   },
+   {
+    "id": "datsuryoku",
+    "title": "全力！脱力タイムズ（全力！脫力新聞）",
+    "sub": "富士電視台・荒謬嚴肅新聞惡搞",
+    "body": [
+     "以正經新聞節目的形式播報荒謬內容，搞笑藝人擔任評論員被迫即興吐槽、逐漸崩潰。看點是「嚴肅形式×荒謬內容」的落差，以及藝人在無法預測的企劃中展現的即時反應力。適合喜歡冷面笑匠與即興吐槽的觀眾。"
+    ],
+    "facts": [
+     [
+      "平台",
+      "富士電視台"
+     ],
+     [
+      "玩法",
+      "新聞形式惡搞・即興吐槽"
+     ],
+     [
+      "適合",
+      "冷面・即興派"
+     ]
+    ]
+   },
+   {
+    "id": "ippon",
+    "title": "IPPON グランプリ",
+    "sub": "富士電視台・大喜利最高峰",
+    "body": [
+     "日本最高水準的大喜利（看圖／題目即興寫笑點）對決：藝人在限時內寫出答案，由評審給「IPPON」判定。比的是瞬間的言語センス與構成力，バカリズム、麒麟川島等言語派藝人的主場。適合喜歡文字遊戲與機智反應的觀眾。"
+    ],
+    "facts": [
+     [
+      "平台",
+      "富士電視台"
+     ],
+     [
+      "玩法",
+      "大喜利淘汰賽"
+     ],
+     [
+      "適合",
+      "言語・機智派"
+     ]
+    ]
+   },
+   {
+    "id": "dream",
+    "title": "ドリーム東西ネタ合戦",
+    "sub": "TBS・元旦全明星東西軍",
+    "body": [
+     "元旦播出的全明星段子合戰：東軍（東京）與西軍（大阪）派出最強組合，以各自的鐵板段子正面對決。是每年一次「漫才オールスター」——想快速認識日本頂尖組合的段子風格，看這一集就夠。"
+    ],
+    "facts": [
+     [
+      "平台",
+      "TBS 元旦特番"
+     ],
+     [
+      "玩法",
+      "東西軍段子對決"
+     ],
+     [
+      "適合",
+      "入門全明星派"
+     ]
+    ]
+   },
+   {
+    "id": "talksurvivor",
+    "title": "トークサバイバー！（終極倖存者）",
+    "sub": "Netflix・佐久間宣行製作",
+    "body": [
+     "戲劇結合即興談話淘汰賽：藝人被放進戲劇情境中即興對話，談話不有趣就被「淘汰」。佐久間宣行把電視綜藝的談話力與串流的戲劇規模結合，2026年推出第4季。適合喜歡即興談話與淘汰張力的觀眾。"
+    ],
+    "facts": [
+     [
+      "平台",
+      "Netflix"
+     ],
+     [
+      "核心",
+      "佐久間宣行"
+     ],
+     [
+      "玩法",
+      "戲劇×即興談話淘汰"
+     ],
+     [
+      "適合",
+      "談話・淘汰賽派"
+     ]
+    ]
+   },
+   {
+    "id": "kissordie",
+    "title": "キスorダイ（接吻生死戰）／LIGHTHOUSE",
+    "sub": "Netflix・串流時代的藝人實驗",
+    "body": [
+     "《キスorダイ》以極端情境考驗藝人的即興與覺悟；《LIGHTHOUSE》則是星野源×若林正恭的深度對談，把搞笑藝人的內省面攤開來談。兩者代表串流的兩極：一個把尺度推到地上波不可能，一個把談話做到電視不允許的長度與深度。"
+    ],
+    "facts": [
+     [
+      "平台",
+      "Netflix"
+     ],
+     [
+      "LIGHTHOUSE",
+      "星野源×若林正恭"
+     ],
+     [
+      "適合",
+      "極端企劃／深度對談派"
+     ]
+    ]
+   },
+   {
+    "id": "honeytrap",
+    "title": "HONEY TRAP（ハニートラップ）",
+    "sub": "Netflix・藤井健太郎執導、麒麟川島明主持",
+    "body": [
+     "藤井健太郎走出 TBS 與 Netflix 合作的實境整人秀：6位藝人的ドッキリ同時進行的群像劇，R-18 尺度是地上波絕對做不到的。川島明在棚內解說推進。爭議與話題並存，是「演出家で選ぶ時代」（用製作人選節目）的代表作。"
+    ],
+    "facts": [
+     [
+      "平台",
+      "Netflix"
+     ],
+     [
+      "核心",
+      "藤井健太郎・川島明"
+     ],
+     [
+      "玩法",
+      "實境ドッキリ群像劇"
+     ],
+     [
+      "適合",
+      "ドッキリ・人性派"
+     ]
+    ]
+   },
+   {
+    "id": "streaming-trend",
+    "title": "有吉弘行之助攻／Picture Log 與串流趨勢",
+    "sub": "大咖藝人轉戰串流的時代",
+    "body": [
+     "有吉弘行、松本人志（Picture Log）等地上波大咖紛紛在 Netflix、ABEMA 推出原創企劃：串流提供電視沒有的尺度、長度與全球觀眾，藝人也從「被節目使用」變成「自己做節目」。對觀眾來說，日本搞笑的入口已從電視表轉移到串流首頁——但段子與談話的基本功，仍是所有企劃的地基。"
+    ],
+    "facts": [
+     [
+      "平台",
+      "Netflix／ABEMA"
+     ],
+     [
+      "趨勢",
+      "大咖自製・尺度解放"
+     ],
+     [
+      "適合",
+      "追製作人與大咖派"
+     ]
+    ]
+   }
+  ],
+  "STYLES7": [
+   {
+    "id": "shabekuri",
+    "name": "王道しゃべくり",
+    "jpName": "純對話高速吐槽",
+    "definition": "無道具、無情境設定，兩人站在麥克風前只靠對話。漫才的原點與最高殿堂形式。",
+    "mechanism": "裝傻丟出日常中的歪理，吐槽以比喻、糾正、升級回擊；笑點密度來自對話速度與比喻精度，フリ與オチ在一句話內完成。",
+    "rhythm": "快節奏、間極短，笑聲未落下一句已到；吐槽的「切れ」決定上限。",
+    "jp": [
+     "nakagawake",
+     "footballhour",
+     "shimofuri",
+     "ginshari",
+     "gokai",
+     "kirin",
+     "totaltenbos"
+    ],
+    "tw": [
+     "dacon",
+     "taiqu",
+     "manzai-shaoye"
+    ]
+   },
+   {
+    "id": "conte",
+    "name": "コント漫才",
+    "jpName": "情境進入・角色演繹",
+    "definition": "快速切入店員與客人、員工與上司等情境演角色，站位不變、通常無服裝道具，切換稱「コントイン」。",
+    "mechanism": "情境本身提供フリ，角色的異常行為推進故事；觀眾在「知道這是演的」與「被角色說服」之間獲得笑點。",
+    "rhythm": "中速推進、場景切換明快，角色的口癖與反應成為節奏錨點。",
+    "jp": [
+     "tutorial",
+     "sandwichman",
+     "reiwa-roman",
+     "takuro",
+     "punkbooboo",
+     "tokyo03"
+    ],
+    "tw": [
+     "zhixin",
+     "yuren",
+     "mianbai",
+     "harusame"
+    ]
+   },
+   {
+    "id": "kiben",
+    "name": "詭辯・世界觀派",
+    "jpName": "正經胡說八道",
+    "definition": "邏輯嚴密卻徹底荒謬，或把無意義小事無限上綱成完整世界觀。",
+    "mechanism": "裝傻以學者般的嚴謹闡述歪理，吐槽逐一拆解卻被系統吞沒；資訊累積與句式重複（系統漫才）讓笑點複利成長。",
+    "rhythm": "表面冷靜、內在加速；重複句式形成催眠般的節奏，オチ在系統崩壞瞬間爆發。",
+    "jp": [
+     "milkboy",
+     "poison",
+     "shinku",
+     "waraimeshi",
+     "evers",
+     "knights"
+    ],
+    "tw": [
+     "caiguan",
+     "manzai-shaoye",
+     "meidi"
+    ]
+   },
+   {
+    "id": "jigyakku",
+    "name": "自嘲・反差・狂氣妄想派",
+    "jpName": "人設推到極致",
+    "definition": "把外貌自嘲、偏執狂氣或強烈人設反差推到極致，演者本人就是段子。",
+    "mechanism": "觀眾先認識「這個人」，笑點來自人設的必然反應；自虐降低防禦、狂氣突破常識，吐槽負責把暴走拉回現實邊界。",
+    "rhythm": "爆發型：平靜鋪陳後突然暴走，落差越大笑聲越大。",
+    "jp": [
+     "blackmayo",
+     "trendy",
+     "nishikigoi",
+     "westland",
+     "chidori"
+    ],
+    "tw": [
+     "naozhenda",
+     "wuye",
+     "ganxing",
+     "jiadian"
+    ]
+   },
+   {
+    "id": "futori",
+    "name": "不條理・怪奇・實驗派",
+    "jpName": "打破漫才規則",
+    "definition": "打破傳統漫才規則：動作誇張、邏輯跳躍、多人結構、後設玩弄形式本身。",
+    "mechanism": "笑點來自「完全猜不到下一步」與形式自覺；吐槽甚至缺席，觀眾自己成為吐槽者。2020年 Magical Lovely 奪冠後獲得主流承認。",
+    "rhythm": "不可預測的間與暴走交替，冷場與爆笑只差一線。",
+    "jp": [
+     "magical-lovely",
+     "plan9",
+     "ranjatai",
+     "jarujaru",
+     "shinku"
+    ],
+    "tw": [
+     "xiandian",
+     "haimeizhangda",
+     "ganxing",
+     "baoxiu"
+    ]
+   },
+   {
+    "id": "slow",
+    "name": "慢節奏・冷調・負能量派",
+    "jpName": "留白與冷吐槽",
+    "definition": "反其道而行：靠留白、低音、慢拍或精準冷吐槽取勝，不跟觀眾搶笑聲。",
+    "mechanism": "把間拉長製造期待，冷吐槽一句定生死；負能量與內省讓笑點帶著共鳴與哀愁，笑完會想一下。",
+    "rhythm": "慢、穩、留白多；笑聲是滲出來的，不是轟出來的。",
+    "jp": [
+     "slimclub",
+     "audrey",
+     "hakata",
+     "blackmayo"
+    ],
+    "tw": [
+     "taiqu",
+     "danvzi",
+     "bairimeng"
+    ]
+   },
+   {
+    "id": "taiwan-local",
+    "name": "台灣在地語境與即興互動派",
+    "jpName": "國台語・時事・觀眾互動",
+    "definition": "結合台灣文化、多語切換（國台語、日語混搭）、時事梗與現場觀眾互動的在地流派。",
+    "mechanism": "笑點來自共同記憶：台語諧音、生活場景、時事共鳴；即興互動讓每場演出不可複製，觀眾從旁觀者變共犯。",
+    "rhythm": "依現場反應調整，互動段落即興加速，專場段子則精密排練。",
+    "jp": [
+     "manzai-shaoye"
+    ],
+    "tw": [
+     "meidi",
+     "zhenhuihui",
+     "baoluo",
+     "dacon",
+     "yuren",
+     "xuezhang",
+     "lundun"
+    ]
+   }
+  ],
+  "TW_EVENTS": [
+   {
+    "id": "campus",
+    "title": "高校／大學漫才舞台與新血養成",
+    "sub": "校園社團・漫才塾・Open Mic 的人才管線",
+    "body": [
+     "查證結論：2026-12-30 以「高校漫才大賽／大學漫才對抗賽」聯網搜尋，未找到單一全國官方賽事品牌或歷屆冠軍名單，因此本卡不捏造起源與歷屆亮點；現有校園舞台名稱為大學喜劇社團演出、達康.come「漫才塾仔／對決！漫才塾！」、各場地 Open Mic 新人名額，參賽方式即向各主辦報名、段子約5–10分鐘。台灣目前沒有單一全國官方「高校漫才大賽」品牌，校園漫才主要透過三條管線運作：一是大學喜劇／漫才社團與校園演出（如四角關係等學生組合），二是達康.come 主持的「漫才塾」教學體系（《漫才塾仔》《對決！漫才塾！》讓學員與職業組合同台），三是各場地 Open Mic 的新人名額。",
+     "這套管線的邏輯與日本 NSC 不同：台灣沒有大型養成學校，靠的是「寫段子→Open Mic 測試→被前輩看見→進專場嘉賓→自己售票」的實戰階梯。學生組合的優勢是題材新鮮、校園梗精準；挑戰是畢業後能否持續。觀賞看點正是這種未完成感——你可能在 Open Mic 看到三年後專場完售的組合。"
+    ],
+    "facts": [
+     [
+      "人才管線",
+      "社團→漫才塾→Open Mic→專場"
+     ],
+     [
+      "代表企劃",
+      "漫才塾仔、對決！漫才塾！"
+     ],
+     [
+      "學生組合例",
+      "四角關係、家點鴨力"
+     ],
+     [
+      "參與方式",
+      "各場地 Open Mic 報名"
+     ]
+    ],
+    "sourceUrl": "https://zh.wikipedia.org/wiki/%E9%81%94%E5%BA%B7.come"
+   },
+   {
+    "id": "improv",
+    "title": "即席漫才／即興對決",
+    "sub": "抽題、限時、打散重組——考驗的是反應與默契",
+    "body": [
+     "即席漫才的玩法：現場抽題或抽關鍵詞、限時創作、甚至把既有組合打散隨機重新組隊。PBS 的《SHUFFLE MATCH～短劇大亂鬥！》正是極致版——台灣頂尖漫才師被拆散重組，2025年影片《羽球》奪下第7屆走鐘獎最佳戲劇獎，2026年初續作在城市舞台三天四場全數完售。",
+     "考驗的能力與寫好的段子完全不同：聽力（接住對方的球）、即時構成、角色切換與救場。觀賞看點是「職業選手被逼出真功夫」——平常靠劇本的組合，在即席場合會暴露或證明自己的底子。"
+    ],
+    "facts": [
+     [
+      "代表企劃",
+      "PBS SHUFFLE MATCH"
+     ],
+     [
+      "榮譽",
+      "2025 走鐘獎最佳戲劇獎"
+     ],
+     [
+      "考驗",
+      "接球・構成・救場"
+     ],
+     [
+      "觀賞看點",
+      "打散重組的化學反應"
+     ]
+    ],
+    "sourceUrl": "https://zh.wikipedia.org/wiki/%E9%81%94%E5%BA%B7.come"
+   },
+   {
+    "id": "pbs",
+    "title": "PBS《集まれ！Play Boy Station！》",
+    "sub": "達康.come × 漫才少爺 × 哈姆的綜藝型現場企劃",
+    "body": [
+     "達康.come 為了追求突破、並出於對日本綜藝氛圍的憧憬，集結漫才少爺與福狸男孩的哈姆，共同打造即興與遊戲類節目企劃 PBS（Play Boy Station），2022年11月7日在卡米地舉辦首場售票演出；2023年聶小聶加入擔任製作人。",
+     "PBS 是台灣漫才從「段子演出」走向「綜藝企劃」的關鍵實驗：遊戲、即興、短劇大亂鬥、讚美大會（Praise Battle）等形式，把劇場觀眾變成節目觀眾，也把現場片段變成 YouTube 流量。參與方式以售票演出為主，關注達康.come 與 PBS 官方公告。"
+    ],
+    "facts": [
+     [
+      "首演",
+      "2022/11/7 卡米地"
+     ],
+     [
+      "核心成員",
+      "達康.come、漫才少爺、哈姆"
+     ],
+     [
+      "製作人",
+      "聶小聶（2023加入）"
+     ],
+     [
+      "代表作",
+      "SHUFFLE MATCH、Praise Battle"
+     ]
+    ],
+    "sourceUrl": "https://zh.wikipedia.org/wiki/%E9%81%94%E5%BA%B7.come"
+   },
+   {
+    "id": "solo-show",
+    "title": "台灣專場文化：售票、巡演與跨團聯演",
+    "sub": "從 Open Mic 到完售劇場的商業模式",
+    "body": [
+     "台灣漫才的商業模式以「專場」為核心：組合累積段子後在卡米地等場地售票演出，成功者進階到全台巡演與大型劇場。面白大丈夫《職男人生》系列連續多年登上 OPENTIX 熱銷榜、巡演嘉義台中新竹；達康.come《好了啦！達康！》全台巡迴；菜冠雙頭、漫才少爺以月刊型帶狀節目（菜冠居酒屋、月刊少爺 Fight）培養固定觀眾。",
+     "跨團聯演是另一個特色：專場常邀請其他組合擔任嘉賓（如中友藝術季面白大丈夫邀春雨、福狸男孩、暴羅WALK），形成互相拉抬的生態系。對觀眾來說，專場是看「完成品」，Open Mic 是看「實驗室」，兩者互補。"
+    ],
+    "facts": [
+     [
+      "代表專場",
+      "職男人生、好了啦！達康！"
+     ],
+     [
+      "帶狀節目",
+      "菜冠居酒屋、月刊少爺"
+     ],
+     [
+      "聯演模式",
+      "專場＋跨團嘉賓"
+     ],
+     [
+      "購票平台",
+      "OPENTIX／KKTIX／Accupass"
+     ]
+    ],
+    "sourceUrl": "https://tw-manzai.vercel.app/"
+   }
+  ],
+  "VENUES": [
+   {
+    "id": "comedyplus",
+    "title": "Comedy Plus 卡米地＋",
+    "sub": "台北・中山區復興北路480號（捷運中山國中站步行約7分鐘）",
+    "body": [
+     "2007年成立，是台灣第一家以喜劇為主軸的展演場地，累積超過6,000場演出與25萬人次觀眾；2022年升級為卡米地＋，擁有大小兩廳，是全台最大喜劇俱樂部。魚蹦興業、達康.come、漫才少爺的系譜都在這裡長大，漫才歐噴麥、月刊少爺、菜冠居酒屋、春雨實驗企劃常駐於此。",
+     "觀眾體驗：劇場式座位、飲料爆米花、週二至週日固定有表演。新手上台：每月漫才歐噴麥（主持漫才少爺）開放報名，老手練新段子、新手挑戰同台，報名方式以 KKTIX 售票頁公告為準；場地另提供租用（每時段4小時起）供專場與工作坊。"
+    ],
+    "facts": [
+     [
+      "成立",
+      "2007（2022升級卡米地＋）"
+     ],
+     [
+      "規模",
+      "大小兩廳・全台最大喜劇俱樂部"
+     ],
+     [
+      "漫才常駐",
+      "漫才歐噴麥、月刊少爺、菜冠居酒屋"
+     ],
+     [
+      "購票",
+      "KKTIX／現場"
+     ]
+    ],
+    "sourceUrl": "https://comedy.com.tw/comedy_plus/"
+   },
+   {
+    "id": "23comedy",
+    "title": "23 Comedy 二三喜劇",
+    "sub": "台北・中山區林森北路286號B1",
+    "body": [
+     "由博恩、微笑丹尼、Sam Yarborough 與精釀品牌 23號啤酒聯手打造，是台灣首家同時有中英文表演的喜劇酒吧。隔週週日固定舉辦漫才 Open Mic，主持人是達康.come——能在這裡被達康即時吐槽點評，是新人最珍貴的實戰課。",
+     "氛圍是酒吧式近距離：邊喝精釀邊看段子，觀眾反應直接、笑聲密度高。新手報名以官方社群公告為準，通常需提前登記組別與段子長度。"
+    ],
+    "facts": [
+     [
+      "特色",
+      "中英雙語喜劇酒吧"
+     ],
+     [
+      "漫才 Open Mic",
+      "隔週週日・達康.come 主持"
+     ],
+     [
+      "創辦",
+      "博恩、微笑丹尼、Sam Yarborough"
+     ],
+     [
+      "購票",
+      "官方售票頁／現場"
+     ]
+    ],
+    "sourceUrl": "https://tw-manzai.vercel.app/"
+   },
+   {
+    "id": "fakers",
+    "title": "飛客劇樂部 Fakers Club",
+    "sub": "台北・中山區南京東路三段109巷16號B1",
+    "body": [
+     "藏身南京東路巷弄咖啡廳地下室，是台北第一家專門為喜劇新人打造的「新手村俱樂部」，也是全國唯二定期中英文雙語喜劇場地之一。漫才、落語、相聲、即興、音樂喜劇都歡迎新人登台實驗。",
+     "漫才 Open Mic 報名規則具代表性：雙人漫才優先錄取、網路報名限額約8組、上台7–10分鐘、報名成功者當天提前找主持人報到並提供介紹詞；組數不足可能延期。最適合第一次寫段子的人累積舞台時數。"
+    ],
+    "facts": [
+     [
+      "定位",
+      "新人友善・新手村"
+     ],
+     [
+      "形式",
+      "漫才／落語／相聲／即興"
+     ],
+     [
+      "上台長度",
+      "約7–10分鐘"
+     ],
+     [
+      "報名",
+      "官方社群報名文留言"
+     ]
+    ],
+    "sourceUrl": "https://tw-manzai.vercel.app/"
+   },
+   {
+    "id": "lejun",
+    "title": "樂君亭",
+    "sub": "桃園中壢・興平路56號",
+    "body": [
+     "2023年由阿君和凱婷創立，是桃園第一間喜劇基地，也是台灣第一間以日式喜劇為核心的場館。每週五固定舉辦不限主題 Open Mic，漫才、落語、短劇通通歡迎，同時也是桌遊店與展演空間。",
+     "對桃園在地觀眾與學生族群最友善：啊吼啊吼等組合常出沒於此。新手想上台，週五 Open Mic 是北台灣門檻最低的固定舞台之一，報名以官方公告為準。"
+    ],
+    "facts": [
+     [
+      "成立",
+      "2023"
+     ],
+     [
+      "特色",
+      "日式喜劇核心・桌遊店複合"
+     ],
+     [
+      "Open Mic",
+      "每週五固定"
+     ],
+     [
+      "購票",
+      "現場／官方公告"
+     ]
+    ],
+    "sourceUrl": "https://tw-manzai.vercel.app/"
+   },
+   {
+    "id": "laughhouse",
+    "title": "來福好事 LAUGH HOUSE",
+    "sub": "台中・西屯區西安街277巷2號（群島藝術園區）",
+    "body": [
+     "進駐台中群島藝術園區，是中台灣喜劇人的根據地，每週舉辦 Open Mic 與售票演出。台中出身的現點現做、倫敦古印度等中部組合，讓中台灣不再只是巡演的其中一站，而有自己的養成土壤。",
+     "園區氛圍文青、適合第一次看現場喜劇的觀眾；新手報名與購票以官方社群與售票平台公告為準。"
+    ],
+    "facts": [
+     [
+      "城市",
+      "台中"
+     ],
+     [
+      "定位",
+      "中台灣喜劇根據地"
+     ],
+     [
+      "頻率",
+      "每週 Open Mic"
+     ],
+     [
+      "購票",
+      "售票平台／現場"
+     ]
+    ],
+    "sourceUrl": "https://tw-manzai.vercel.app/"
+   },
+   {
+    "id": "seety",
+    "title": "Seety 新城視展演空間",
+    "sub": "台南",
+    "body": [
+     "與台南在地組合暴羅WALK 合辦「搞笑BAR漫才」Open Mic，每月定期演出，是南台灣漫才基地。2027年1月場次票價 NT$450 含飲料、演出約80分鐘，證明南部漫才已有穩定付費觀眾。",
+     "酒吧式展演空間、距離近、台南在地梗濃度高；部分場次含成人內容，購票前請留意公告。新手上台以主辦公告報名為準。"
+    ],
+    "facts": [
+     [
+      "城市",
+      "台南"
+     ],
+     [
+      "常駐",
+      "搞笑BAR漫才（暴羅WALK主持）"
+     ],
+     [
+      "頻率",
+      "每月定期"
+     ],
+     [
+      "票價參考",
+      "約 NT$450 含飲料"
+     ]
+    ],
+    "sourceUrl": "https://tw-manzai.vercel.app/"
+   },
+   {
+    "id": "takaobay",
+    "title": "喜劇開港 Takaocomedybay",
+    "sub": "高雄・鹽埕區五福四路117號（鸚鵡螺餐酒館五福店）",
+    "body": [
+     "高雄在地喜劇品牌，固定舉辦漫才與單口 Open Mic 及大型售票演出（拼盤秀、專場）。週五 Open Mic 規則明確：20:00–22:00、每位表演者5分鐘、留言報名取前8位、近一個月有表演者優先保證名額，費用約100元、表演者半價。",
+     "是高雄學長學妹等在地組合的母港，也是南部觀眾入門現場喜劇的第一站；報名與購票以官方臉書公告為準。"
+    ],
+    "facts": [
+     [
+      "城市",
+      "高雄鹽埕"
+     ],
+     [
+      "Open Mic",
+      "週五 20:00・每人5分鐘"
+     ],
+     [
+      "報名",
+      "官方貼文留言取前8位"
+     ],
+     [
+      "費用參考",
+      "約 NT$100（表演者半價）"
+     ]
+    ],
+    "sourceUrl": "https://tw-manzai.vercel.app/"
+   }
+  ]
+ }
+};
+const C = DATA.content, ACTS = DATA.acts;
+const STYLES7 = C.STYLES7, ACT_EXTRA = C.ACT_EXTRA;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+let favs = new Set(store.get("manzai-favs", []));
+let perfStatus = store.get("manzai-perf-status", {});
+let myPerfs = store.get("manzai-my-perfs", []);
+
+function ageLabel(birth){
+  if(!birth) return "年齡未公開";
+  const [y, mo = 1, d = 1] = birth.split("-").map(Number);
+  const now = new Date(); let age = now.getFullYear() - y;
+  if(now.getMonth() + 1 < mo || (now.getMonth() + 1 === mo && now.getDate() < d)) age -= 1;
+  return `${y}/${mo}/${d} 生・${age} 歲`;
+}
+function formedYear(act){ const m = act.formed.match(/(19|20)\d{2}/); return m ? Number(m[0]) : null; }
+function agencyOf(act){
+  const extra = ACT_EXTRA[act.slug] && ACT_EXTRA[act.slug].agency;
+  if(extra) return extra;
+  const hay = act.tags + " " + act.detail;
+  for(const k of ["看我笑話工作室","你好漫才工作室","笑點工作室","吉本興業","人力舎","マセキ","タイタン","松竹芸能","グレープカンパニー"])
+    if(hay.includes(k)) return k;
+  return act.region === "tw" ? "獨立／未公開所屬" : "未公開所屬";
+}
+function statusOf(act){ return (ACT_EXTRA[act.slug] && ACT_EXTRA[act.slug].status) || "活躍中"; }
+function hasAward(act){
+  return /冠軍|優勝|亞軍|第3|決賽|獲獎|熱銷|總冠軍/.test(act.highlight + " " + ((ACT_EXTRA[act.slug]||{}).record || ""));
+}
+function stylesOf(act){
+  const ids = new Set();
+  for(const s of STYLES7) if(s.jp.includes(act.slug) || s.tw.includes(act.slug)) ids.add(s.id);
+  const hay = `${act.style} ${act.tags} ${act.detail}`;
+  const rules = [["shabekuri",/しゃべくり|王道|對話/],["conte",/コント|短劇|情境|職場|設定/],
+    ["kiben",/詭辯|系統|世界觀|言葉|諧音/],["jigyakku",/自虐|自嘲|毒舌|狂|反差|妄想/],
+    ["futori",/不条理|超現實|荒謬|怪奇|實驗|無厘頭|肢體/],["slow",/慢|冷|留白|負能量|內省/],
+    ["taiwan-local",/台語|台南|高雄|在地|即興|音樂|饒舌/]];
+  for(const [id, re] of rules) if(re.test(hay)) ids.add(id);
+  if(act.region === "jp") ids.delete("taiwan-local");
+  if(ids.size === 0) ids.add(act.region === "tw" ? "taiwan-local" : "shabekuri");
+  return [...ids];
+}
+function worksOf(act){
+  const extra = (ACT_EXTRA[act.slug] || {}).works;
+  if(extra && extra.length >= 2) return extra;
+  const found = [...act.detail.matchAll(/《([^》]{2,30})》/g)].map(m => `《${m[1]}》`);
+  const works = [...new Set([...(extra || []), ...found])];
+  if(act.highlight) works.push(act.highlight.replace(/^🏆\s*/, ""));
+  if(works.length < 2) works.push(`${act.style || "現場"}代表段子（專場／Open Mic 演出）`);
+  return works.slice(0, 4);
+}
+function recommendOf(act){
+  const ids = stylesOf(act);
+  if(ids.includes("taiwan-local") && act.region === "tw") return "想從台灣在地語境、台語與生活共鳴入門的觀眾；第一次看現場漫才也適合。";
+  if(ids.includes("futori")) return "喜歡荒謬、猜不到下一步、能接受冷場與爆笑一線之隔的觀眾。";
+  if(ids.includes("slow")) return "喜歡冷面、留白與笑完會想一下的觀眾，不追求高密度轟炸。";
+  if(ids.includes("kiben")) return "喜歡邏輯機關、文字遊戲與「正經胡說八道」的觀眾。";
+  if(ids.includes("conte")) return "喜歡角色與情境故事、像看短劇一樣看漫才的觀眾。";
+  return "想體驗漫才最經典的對話節奏與吐槽精度的觀眾，入門首選。";
+}
+const styleName = id => (STYLES7.find(s => s.id === id) || {}).name || id;
+const actBySlug = slug => ACTS.find(a => a.slug === slug);
+
+/* ---------- 圖鑑 ---------- */
+const galleryState = {
+  tw: { q:"", styles:new Set(), agencies:new Set(), decades:new Set(), statuses:new Set(), award:false, favOnly:false },
+  jp: { q:"", styles:new Set(), agencies:new Set(), decades:new Set(), statuses:new Set(), award:false, favOnly:false }
+};
+function chip(label, pressed, attrs, gold){
+  return `<button type="button" class="chip${gold ? " gold" : ""}" aria-pressed="${pressed}" ${attrs}>${esc(label)}</button>`;
+}
+function galleryHTML(region){
+  const label = region === "tw" ? "台灣" : "日本";
+  const acts = ACTS.filter(a => a.region === region);
+  const st = galleryState[region];
+  const agencies = [...new Set(acts.map(agencyOf))].sort();
+  const filtered = acts.filter(a => {
+    if(st.favOnly && !favs.has(a.slug)) return false;
+    if(st.award && !hasAward(a)) return false;
+    if(st.agencies.size && !st.agencies.has(agencyOf(a))) return false;
+    if(st.statuses.size && !st.statuses.has(statusOf(a))) return false;
+    if(st.decades.size){ const y = formedYear(a); if(!y || !st.decades.has(Math.floor(y/10)*10)) return false; }
+    if(st.styles.size && ![...st.styles].some(id => stylesOf(a).includes(id))) return false;
+    const q = st.q.trim().toLowerCase(); if(!q) return true;
+    const hay = [a.name, a.nameAlt, a.members, a.tags, a.intro, a.highlight, a.detail, agencyOf(a),
+      ...worksOf(a), ...a.membersDetail.map(m => m.name)].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+  const styleChips = STYLES7.filter(s => region === "tw" || s.id !== "taiwan-local")
+    .map(s => chip(s.name, st.styles.has(s.id), `data-g="${region}" data-k="styles" data-v="${s.id}"`)).join("");
+  const agencyChips = agencies.map(a => chip(a, st.agencies.has(a), `data-g="${region}" data-k="agencies" data-v="${esc(a)}"`)).join("");
+  const decadeChips = [1980,1990,2000,2010,2020].map(d => chip(d + "年代", st.decades.has(d), `data-g="${region}" data-k="decades" data-v="${d}"`)).join("");
+  const statusChips = ["活躍中","半休止（松本人志活動休止中）","已解散"].map(s =>
+    chip(s.startsWith("半休止") ? "半休止" : s, st.statuses.has(s), `data-g="${region}" data-k="statuses" data-v="${esc(s)}"`)).join("");
+  const cards = filtered.map(a => {
+    const initial = a.name.replace(/[^A-Za-z\u4e00-\u9fff\u3040-\u30ff]/g, "").slice(0, 2) || "漫";
+    const fav = favs.has(a.slug);
+    return `<article class="card act-card">
+      <button type="button" class="fav${fav ? " on" : ""}" data-fav="${a.slug}" aria-pressed="${fav}" aria-label="${fav ? "取消收藏" : "收藏"} ${esc(a.name)}">${fav ? "★" : "☆"}</button>
+      <button type="button" class="act-main" data-open-act="${a.slug}" aria-label="查看 ${esc(a.name)} 詳細介紹">
+        <span class="act-top"><span class="avatar ${a.region}" aria-hidden="true">${esc(initial)}</span>
+        <span><span class="act-name">${esc(a.name)}</span>
+        <span class="act-meta">${a.formed ? esc(a.formed) + " 結成" : "結成年未公開"}・${esc(statusOf(a))}${a.nameAlt ? "・" + esc(a.nameAlt) : ""}</span></span></span>
+        <span class="tags">${stylesOf(a).map(id => `<li>${esc(styleName(id))}</li>`).join("")}</span>
+        ${a.highlight ? `<span class="hl" style="display:block">${esc(a.highlight)}</span>` : ""}
+        <span class="intro" style="display:-webkit-box">${esc(a.intro)}</span>
+        <span class="more" style="display:block">看完整百科 →</span>
+      </button></article>`;
+  }).join("");
+  return `<input class="search" data-search="${region}" aria-label="搜尋${label}組合、成員、代表作或事務所"
+      placeholder="搜尋${label}團名、成員、代表作、事務所…" value="${esc(st.q)}">
+    <div class="chips" role="group" aria-label="${label}風格流派篩選">${styleChips}</div>
+    <div class="chips" role="group" aria-label="${label}事務所複選篩選"><span class="lab">事務所（複選）</span>${agencyChips}</div>
+    <div class="chips" role="group" aria-label="${label}成立年代複選篩選"><span class="lab">成立年代（複選）</span>${decadeChips}</div>
+    <div class="chips" role="group" aria-label="${label}目前狀態複選篩選"><span class="lab">狀態（複選）</span>${statusChips}
+      ${chip("🏆 只看獲獎／決賽", st.award, `data-g="${region}" data-k="award"`, true)}
+      ${chip("★ 只看我的收藏", st.favOnly, `data-g="${region}" data-k="favOnly"`, true)}</div>
+    <p class="count">${label}共 ${acts.length} 組，篩選後 ${filtered.length} 組</p>
+    ${filtered.length === 0 ? `<p class="empty">${st.favOnly ? "還沒有收藏，點卡片右上角的星星收藏喜歡的組合。" : "找不到符合的組合，放寬篩選或換個關鍵字。"}</p>`
+      : `<div class="grid" style="margin-top:12px">${cards}</div>`}`;
+}
+function infoCards(list){
+  return `<div class="grid">${list.map(c => `<button type="button" class="card" data-open-info="${c.id}" aria-label="查看 ${esc(c.title)} 詳細介紹">
+    <h4>${esc(c.title)}</h4><p class="sub2">${esc(c.sub)}</p><p class="body">${esc(c.body[0] || "")}</p>
+    <p class="more">展開完整百科 →</p></button>`).join("")}</div>`;
+}
+const ALL_INFO = [...C.TW_EVENTS, ...C.VENUES, ...C.JP_ECOSYSTEM, ...C.AGENCIES, ...C.CONTESTS, ...C.CLASSIC_YEARS, ...C.PROGRAMS];
+
+/* ---------- 頁面狀態 ---------- */
+let spoiler = false, styleTab = STYLES7[0].id, dictQuery = "", openTerm = null, perfFilter = "all", showAdd = false, formError = "";
+
+function dictHTML(){
+  const list = C.DICTIONARY.filter(d => !dictQuery.trim() ||
+    `${d.term} ${d.reading} ${d.body}`.toLowerCase().includes(dictQuery.trim().toLowerCase()));
+  if(!list.length) return `<p class="empty">詞典裡找不到這個詞，換個關鍵字試試。</p>`;
+  return `<div class="grid" style="gap:8px;margin-top:12px">${list.map(d => `<div class="dict-item">
+    <button type="button" data-term="${esc(d.term)}" aria-expanded="${openTerm === d.term}" aria-label="${openTerm === d.term ? "收起" : "展開"}詞彙 ${esc(d.term)}">
+      <span><span class="term">${esc(d.term)}</span> <span class="reading">${esc(d.reading)}</span></span>
+      <span class="cat">${esc(d.cat)}</span></button>
+    ${openTerm === d.term ? `<p class="def">${esc(d.body)}</p>` : ""}</div>`).join("")}</div>`;
+}
+function stylesHTML(){
+  const s = STYLES7.find(x => x.id === styleTab) || STYLES7[0];
+  const rep = (label, slugs) => `<div class="rep"><b>${label}</b><div class="chips">${
+    slugs.map(slug => { const a = actBySlug(slug); return a ?
+      `<button type="button" data-open-act="${slug}" aria-label="查看 ${esc(a.name)} 詳細介紹">${esc(a.name)}</button>` : ""; }).join("")
+  }</div></div>`;
+  return `<div class="chips" role="group" aria-label="風格流派切換" style="margin-top:0">${
+    STYLES7.map((x, i) => `<button type="button" class="chip" style="font-size:14px;padding:8px 14px;${styleTab === x.id ? "background:var(--accent);color:var(--on-accent);border-color:var(--accent)" : ""}"
+      aria-pressed="${styleTab === x.id}" data-style-tab="${x.id}">${i + 1}. ${esc(x.name)}</button>`).join("")}</div>
+  <article class="style-panel"><h3>${esc(s.name)} <span>${esc(s.jpName)}</span></h3>
+    <p><strong>流派定義：</strong>${esc(s.definition)}</p>
+    <p><strong>笑點運作機制：</strong>${esc(s.mechanism)}</p>
+    <p><strong>節奏與表演特徵：</strong>${esc(s.rhythm)}</p>
+    ${rep("🇯🇵 日本代表", s.jp)}${rep("🇹🇼 台灣代表", s.tw)}</article>`;
+}
+function perfCard(p, today){
+  const [, m = "?", d = "?"] = p.date.split("-");
+  const past = p.date < today, status = perfStatus[p.slug];
+  const badge = p.ticketUrl
+    ? `<span class="badge on">${p.note && p.note.includes("已售完") ? "已開賣（已售完，以售票頁為準）" : "已開賣／可報名"}</span>`
+    : `<span class="badge">尚未開賣／售票連結未公布</span>`;
+  const link = p.ticketUrl
+    ? `<a class="buy" href="${esc(p.ticketUrl)}" target="_blank" rel="noreferrer" aria-label="前往原始售票頁 ${esc(p.title)}">原始售票／報名頁 ↗</a>`
+    : p.sourceUrl ? `<a href="${esc(p.sourceUrl)}" target="_blank" rel="noreferrer" aria-label="前往官方公告／來源頁 ${esc(p.title)}（售票連結未公布）">官方公告／來源頁 ↗</a>` : "";
+  return `<li class="${past ? "past" : ""}">
+    <div class="datebox"><span class="m">${Number(m)}月</span><span class="d">${Number(d)}</span></div>
+    <div style="min-width:0;flex:1">
+      <h4>${esc(p.title)}${past ? `<span class="dim" style="font-size:12px;margin-left:8px">已結束</span>` : ""}</h4>
+      ${p.act ? `<p class="cast">參演：${esc(p.act)}</p>` : ""}${badge}
+      <p class="meta">${esc([p.dateLabel, p.timeLabel].filter(Boolean).join(" "))}${p.venue ? "・" + esc((p.city ? p.city + " " : "") + p.venue) : ""}</p>
+      ${p.price ? `<p class="meta">🎟 ${esc(p.price)}</p>` : ""}
+      ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
+      <div class="actions">
+        <button type="button" class="want" data-perf-status="want" data-slug="${esc(p.slug)}" aria-pressed="${status === "want"}" aria-label="標記想看 ${esc(p.title)}">${status === "want" ? "♥ 想看" : "♡ 想看"}</button>
+        <button type="button" class="seen" data-perf-status="seen" data-slug="${esc(p.slug)}" aria-pressed="${status === "seen"}" aria-label="標記看過 ${esc(p.title)}">${status === "seen" ? "✓ 看過" : "看過"}</button>
+        ${link}
+        ${p.mine ? `<button type="button" data-del-perf="${esc(p.slug)}" aria-label="刪除自己新增的演出 ${esc(p.title)}">刪除</button>` : ""}
+      </div></div></li>`;
+}
+function showsHTML(){
+  const today = new Date().toISOString().slice(0, 10);
+  const soonLimit = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+  const all = [...PERFORMANCES, ...myPerfs].sort((a, b) => a.date < b.date ? -1 : 1);
+  const perfs = all.filter(p => {
+    if(perfFilter === "want" || perfFilter === "seen") return perfStatus[p.slug] === perfFilter;
+    if(perfFilter === "soon") return p.date >= today && p.date <= soonLimit;
+    return true;
+  });
+  const fetched = new Date(SNAPSHOT.fetchedAt).toLocaleString("zh-TW",
+    { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+  const snapDate = new Date(SNAPSHOT.fetchedAt).toLocaleDateString("zh-TW",
+    { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit" }).replace(/\//g, "-");
+  const groups = [["🎟 已開賣／可報名", perfs.filter(p => p.ticketUrl)],
+                  ["⏳ 尚未開賣／售票連結未公布", perfs.filter(p => !p.ticketUrl)]];
+  return `<div class="snap">
+      <p>🕘 資料快照：${snapDate}，獨立版不會自動更新</p>
+      <p class="log">上次真實抓取：${fetched}（台灣時間）・新增 ${SNAPSHOT.added} 場・移除過期 ${SNAPSHOT.removed} 場<br>
+      更新日誌：${esc(SNAPSHOT.message)}。售票狀態以各原始售票頁即時資訊為準。</p>
+    </div>
+    <div class="chips" role="group" aria-label="演出篩選" style="margin-top:16px">${
+      [["all","全部"],["soon","未來30天"],["want","想看"],["seen","看過"]].map(([v, l]) =>
+        `<button type="button" class="chip" style="font-size:14px;padding:8px 14px;${perfFilter === v ? "background:var(--accent);color:var(--on-accent);border-color:var(--accent)" : ""}"
+          aria-pressed="${perfFilter === v}" data-perf-filter="${v}">${l}</button>`).join("")}</div>
+    ${perfs.length === 0 ? `<p class="empty">這個篩選下還沒有演出。</p>` : ""}
+    ${groups.map(([label, list]) => list.length ? `<h3 class="sub" style="font-size:18px;margin-top:20px">${label}（${list.length} 場）</h3>
+      ${label.startsWith("⏳") ? `<p style="font-size:14px;color:var(--dim);margin:4px 0 0">以下場次尚無原始售票／報名連結，僅附主辦官方公告或來源頁，不與已開賣場次混排計數。</p>` : ""}
+      <ul class="perf">${list.map(p => perfCard(p, today)).join("")}</ul>` : "").join("")}
+    <button type="button" class="addbtn" data-toggle-add aria-expanded="${showAdd}">${showAdd ? "收起" : "＋ 自己新增一場演出（存在這台裝置）"}</button>
+    ${showAdd ? `<form class="add" id="add-form">
+      <label>演出名稱 *<input name="title" aria-label="演出名稱" placeholder="例：達康.come 專場"></label>
+      <div class="cols">
+        <label>日期 *<input name="date" type="date" aria-label="演出日期"></label>
+        <label>演出者<input name="act" aria-label="演出者"></label>
+        <label>場地<input name="venue" aria-label="場地"></label>
+        <label>城市<input name="city" aria-label="城市"></label>
+      </div>
+      <label>售票連結<input name="ticketUrl" aria-label="售票連結" placeholder="https://…"></label>
+      ${formError ? `<p class="err" role="alert">${esc(formError)}</p>` : ""}
+      <button type="submit" class="submit">新增演出</button></form>` : ""}
+    <p class="foot">演出日期與售票狀態以各原始售票頁即時資訊為準；標示「待公布」者尚未公布。</p>`;
+}
+
+function render(){
+  const twCount = ACTS.filter(a => a.region === "tw").length;
+  document.getElementById("app").innerHTML = `
+  <section id="taiwan">
+    <div class="sec-head"><span class="no">壹</span><h2>🇹🇼 台灣漫才</h2>
+      <p>團體圖鑑 ${twCount} 組、在地賽事生態、全台 7 大場地。台灣演出資訊在頁面最下方。</p></div>
+    <p>台灣漫才由魚蹦興業系譜、達康.come、漫才少爺等先行者帶起，面白大丈夫、菜冠雙頭把劇場與網路都做大；台語漫才（妹迪 IN TAIWAN）、女子組合、學生組合不斷冒出來。沒有 NSC 式養成學校，靠的是 Open Mic 實戰階梯。</p>
+    <h3 class="sub">台灣漫才團體圖鑑</h3>
+    <div id="gallery-tw">${galleryHTML("tw")}</div>
+    <h3 class="sub">台灣賽事、活動與專場生態</h3>${infoCards(C.TW_EVENTS)}
+    <h3 class="sub">全台 7 大場地與 Open Mic 實戰指南</h3>${infoCards(C.VENUES)}
+    <p class="src">場地資料來源：<a href="https://tw-manzai.vercel.app/" target="_blank" rel="noreferrer">台灣漫才地圖</a>、各場地官方頁。容納人數未公開者不推測，以官方公告為準。</p>
+  </section>
+  <section id="japan">
+    <div class="sec-head"><span class="no">貳</span><h2>🇯🇵 日本漫才與搞笑界</h2>
+      <p>純深度百科：生態勢力、賞金賽、節目、詞典與組合圖鑑。本區不含演出與售票資訊。</p></div>
+    <h3 class="sub">生態與勢力地圖：地域文化大對決</h3>${infoCards(C.JP_ECOSYSTEM)}
+    <h3 class="sub">事務所勢力圖鑑</h3>${infoCards(C.AGENCIES)}
+    <h3 class="sub">賞金賽完全百科</h3>
+    <div class="champ"><p class="k">M-1 最新王者・2026/12/20 決賽</p><p class="v">🏆 豪快キャプテン</p>
+      <p class="d">從史上最多 12,663 組參賽者中勝出，第一輪 858 分第 3 名晉級，最終決戰 6/9 票逆轉奪冠。亞軍真空ジェシカ連續 6 年進決賽，敗者復活的ちゃんぴおんず第一輪最高分（867 分）卻在最終決戰 0 票——M-1 就是這麼殘酷。</p></div>
+    <div style="margin-top:12px">${infoCards(C.CONTESTS)}</div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:32px">
+      <h3 class="sub" style="margin:0">M-1 2001–2026 歷屆完整時間軸</h3>
+      <button type="button" class="chip${spoiler ? " gold" : ""}" style="font-size:14px;padding:8px 16px" aria-pressed="${spoiler}" data-spoiler>${spoiler ? "🙈 防劇透：排名已隱藏" : "👀 防劇透開關"}</button>
+    </div>
+    <ol class="timeline">${C.M1_TIMELINE.map(([year, round, champ, second, third, note]) => `
+      <li class="${year >= 2025 ? "new" : ""}"><span class="yr">${year}・第${round}屆</span>
+      ${spoiler ? `<strong>🏆 ？？？（防劇透隱藏中）</strong>` :
+        `<strong>🏆 ${esc(champ)}</strong> <span class="dim">／亞軍 ${esc(second)}／季軍 ${esc(third)}</span>`}
+      <p class="note">${spoiler ? "該屆看點已隱藏，關閉防劇透後顯示。" : esc(note)}</p></li>`).join("")}</ol>
+    <p class="src">2011–2014 年停辦。資料來源：<a href="https://videmoss.com/m1-rekidai/" target="_blank" rel="noreferrer">歴代王者一覧</a>、<a href="https://eigachannel.jp/drama/264184/" target="_blank" rel="noreferrer">映画チャンネル</a></p>
+    <h3 class="sub">公認經典大年專題</h3>${infoCards(C.CLASSIC_YEARS)}
+    <h3 class="sub">M-1 史上傳奇與奇葩紀錄</h3>
+    <ul class="records">${C.M1_RECORDS.map(r => `<li><strong>${esc(r.title)}</strong><p>${esc(r.body)}</p></li>`).join("")}</ul>
+    <h3 class="sub">必看日本搞笑綜藝與串流節目指南</h3>${infoCards(C.PROGRAMS)}
+    <h3 class="sub">行話與內梗詞典</h3>
+    <input class="search" id="dict-search" aria-label="搜尋詞典" placeholder="搜尋詞彙…（例：冷場、雛壇、相方）" value="${esc(dictQuery)}">
+    <div id="dict">${dictHTML()}</div>
+    <h3 class="sub">日本搞笑藝人／組合圖鑑</h3>
+    <div id="gallery-jp">${galleryHTML("jp")}</div>
+  </section>
+  <section id="styles">
+    <div class="sec-head"><span class="no">參</span><h2>漫才風格分類圖鑑</h2>
+      <p>七大流派互動分流：定義、笑點機制、節奏特徵，台灣與日本代表分開列，點組合名直達詳細頁。</p></div>
+    <div id="styles-box">${stylesHTML()}</div>
+  </section>
+  <section id="shows">
+    <div class="sec-head"><span class="no">肆</span><h2>🇹🇼 台灣漫才演出資訊</h2>
+      <p>嚴格僅收錄台灣演出（專場、聯演、Open Mic）。</p></div>
+    <div id="shows-box">${showsHTML()}</div>
+  </section>`;
+}
+function refreshGallery(region){
+  const el = document.getElementById("gallery-" + region);
+  const active = document.activeElement;
+  const wasSearch = active && active.dataset && active.dataset.search === region;
+  const pos = wasSearch ? active.selectionStart : null;
+  el.innerHTML = galleryHTML(region);
+  if(wasSearch){ const inp = el.querySelector("[data-search]"); inp.focus(); inp.setSelectionRange(pos, pos); }
+}
+function refreshShows(){ document.getElementById("shows-box").innerHTML = showsHTML(); }
+
+/* ---------- 彈窗 ---------- */
+const modal = document.getElementById("modal"), sheet = document.getElementById("sheet");
+function openModal(html, label){
+  sheet.innerHTML = html; modal.hidden = false; modal.setAttribute("aria-label", label);
+  document.body.style.overflow = "hidden"; sheet.scrollTop = 0;
+  const c = sheet.querySelector(".close"); if(c) c.focus();
+}
+function closeModal(){ modal.hidden = true; document.body.style.overflow = ""; }
+modal.addEventListener("click", e => { if(e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
+function openInfo(id){
+  const c = ALL_INFO.find(x => x.id === id); if(!c) return;
+  openModal(`<div class="head"><div><p class="kicker">${esc(c.sub)}</p><h3>${esc(c.title)}</h3></div>
+    <button type="button" class="close" data-close aria-label="關閉">✕</button></div>
+    <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    ${c.body.map(p => `<p>${esc(p)}</p>`).join("")}
+    ${c.sourceUrl ? `<p><a href="${esc(c.sourceUrl)}" target="_blank" rel="noreferrer"><strong>資料來源 ↗</strong></a></p>` : ""}`,
+    c.title + " 詳細介紹");
+}
+function openAct(slug){
+  const a = actBySlug(slug); if(!a) return;
+  const extra = ACT_EXTRA[slug] || {};
+  const styleObjs = stylesOf(a).map(id => STYLES7.find(s => s.id === id)).filter(Boolean);
+  const fav = favs.has(slug);
+  const facts = [["成立年份", a.formed || "未公開"], ["目前狀態", statusOf(a)],
+    [a.region === "tw" ? "所屬劇團／公司" : "所屬事務所", agencyOf(a)],
+    ["風格", a.style || "見下方流派標籤"]];
+  openModal(`<div class="head"><div>
+      <p class="kicker" style="color:var(--dim)">${a.region === "tw" ? "🇹🇼 台灣組合" : "🇯🇵 日本組合"}${a.nameAlt ? "・" + esc(a.nameAlt) : ""}</p>
+      <h3>${esc(a.name)}</h3></div>
+    <button type="button" class="close" data-close aria-label="關閉">✕</button></div>
+    <dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    <div class="chips" style="margin-top:12px">
+      <button type="button" class="favbtn${fav ? " on" : ""}" data-fav="${slug}" aria-pressed="${fav}" aria-label="${fav ? "取消收藏" : "收藏"} ${esc(a.name)}">${fav ? "★ 已收藏" : "☆ 收藏"}</button>
+      ${styleObjs.map(s => `<span class="badge" style="margin:0">${esc(s.name)}</span>`).join("")}</div>
+    ${a.highlight ? `<p style="color:var(--gold);font-weight:700">${esc(a.highlight)}</p>` : ""}
+    <h4>深度風格解析</h4><p>${esc(a.detail)}</p>
+    ${styleObjs.map(s => `<p style="font-size:14px" class="dim"><strong style="color:var(--text)">${esc(s.name)}：</strong>${esc(s.mechanism)}節奏上${esc(s.rhythm)}</p>`).join("")}
+    <p class="callout"><strong>推薦入門觀眾：</strong>${esc(recommendOf(a))}</p>
+    <h4>成員檔案</h4>
+    ${a.membersDetail.length === 0
+      ? `<p style="font-size:14px" class="dim">成員資料未公開${a.members ? `（已知成員：${esc(a.members)}）` : ""}，不推測年齡與角色。</p>`
+      : a.membersDetail.map(m => `<div class="member"><p class="nm">${esc(m.name)}</p>
+          <p><span class="role">${esc(m.role)}</span><span class="dim">・${esc(ageLabel(m.birth))}・站位：${esc(m.position)}</span></p>
+          ${m.note ? `<p class="dim">特色：${esc(m.note)}</p>` : ""}</div>`).join("")}
+    <p style="font-size:12px" class="dim">站位為客席視角（下手＝左、上手＝右）；年齡依公開生日推算，未公開者標示未公開、不推測。NSC 期數見成員特色欄（如有）。</p>
+    <h4>代表作與專場</h4><ul class="works">${worksOf(a).map(w => `<li>${esc(w)}</li>`).join("")}</ul>
+    <h4>${a.region === "jp" ? "賞金賽戰績與定位" : "榮譽與定位"}</h4>
+    <p>${esc(extra.record || a.highlight || "尚無大型賽事冠軍／決賽紀錄，以劇場與 Open Mic 實戰累積中。")}</p>
+    ${extra.legacy ? `<p><strong>搞笑史定位：</strong>${esc(extra.legacy)}</p>` : ""}
+    <p style="font-size:14px" class="dim"><strong style="color:var(--text)">2026 年近況判讀：</strong>${
+      statusOf(a) === "活躍中"
+        ? `目前狀態為活躍中，最新動態以${a.region === "tw" ? "官方社群、售票頁與本頁下方台灣演出區塊" : "電視、串流、YouTube 與劇場官方公告"}為準；本圖鑑不捏造未查證的行程。`
+        : `目前狀態為${esc(statusOf(a))}，復出或後續動態以官方公告為準。`}</p>
+    ${a.tags ? `<ul class="tags" style="margin-top:16px">${a.tags.split(",").map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+    ${a.sourceUrl ? `<p><a href="${esc(a.sourceUrl)}" target="_blank" rel="noreferrer"><strong>資料來源 ↗</strong></a></p>` : ""}`,
+    a.name + " 詳細介紹");
+}
+
+/* ---------- 事件 ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-close],[data-fav],[data-open-act],[data-open-info],[data-g],[data-spoiler],[data-style-tab],[data-term],[data-perf-filter],[data-perf-status],[data-toggle-add],[data-del-perf]");
+  if(!t) return;
+  if(t.hasAttribute("data-close")){ closeModal(); return; }
+  if(t.dataset.fav){
+    const slug = t.dataset.fav;
+    favs.has(slug) ? favs.delete(slug) : favs.add(slug);
+    store.set("manzai-favs", [...favs]);
+    refreshGallery("tw"); refreshGallery("jp");
+    if(!modal.hidden) openAct(slug);
+    return;
+  }
+  if(t.dataset.openAct){ openAct(t.dataset.openAct); return; }
+  if(t.dataset.openInfo){ openInfo(t.dataset.openInfo); return; }
+  if(t.dataset.g){
+    const st = galleryState[t.dataset.g], k = t.dataset.k;
+    if(k === "award" || k === "favOnly") st[k] = !st[k];
+    else { const v = k === "decades" ? Number(t.dataset.v) : t.dataset.v;
+      st[k].has(v) ? st[k].delete(v) : st[k].add(v); }
+    refreshGallery(t.dataset.g); return;
+  }
+  if(t.hasAttribute("data-spoiler")){ spoiler = !spoiler; render(); return; }
+  if(t.dataset.styleTab){ styleTab = t.dataset.styleTab;
+    document.getElementById("styles-box").innerHTML = stylesHTML(); return; }
+  if(t.dataset.term){ openTerm = openTerm === t.dataset.term ? null : t.dataset.term;
+    document.getElementById("dict").innerHTML = dictHTML(); return; }
+  if(t.dataset.perfFilter){ perfFilter = t.dataset.perfFilter; refreshShows(); return; }
+  if(t.dataset.perfStatus){
+    const slug = t.dataset.slug, s = t.dataset.perfStatus;
+    if(perfStatus[slug] === s) delete perfStatus[slug]; else perfStatus[slug] = s;
+    store.set("manzai-perf-status", perfStatus); refreshShows(); return;
+  }
+  if(t.hasAttribute("data-toggle-add")){ showAdd = !showAdd; formError = ""; refreshShows(); return; }
+  if(t.dataset.delPerf){
+    myPerfs = myPerfs.filter(p => p.slug !== t.dataset.delPerf);
+    store.set("manzai-my-perfs", myPerfs); refreshShows(); return;
+  }
+});
+document.addEventListener("input", e => {
+  if(e.target.dataset && e.target.dataset.search){
+    galleryState[e.target.dataset.search].q = e.target.value;
+    refreshGallery(e.target.dataset.search);
+  } else if(e.target.id === "dict-search"){
+    dictQuery = e.target.value;
+    document.getElementById("dict").innerHTML = dictHTML();
+  }
+});
+document.addEventListener("submit", e => {
+  if(e.target.id !== "add-form") return;
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const title = String(f.get("title") || "").trim(), date = String(f.get("date") || "");
+  if(!title){ formError = "請填演出名稱。"; refreshShows(); return; }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ formError = "請選演出日期。"; refreshShows(); return; }
+  const [, m, d] = date.split("-");
+  myPerfs.push({ slug: "mine-" + Date.now(), title, act: String(f.get("act") || ""), date,
+    dateLabel: `${date.replace(/-/g, "/")}`, timeLabel: "", venue: String(f.get("venue") || ""),
+    city: String(f.get("city") || ""), price: "", ticketUrl: String(f.get("ticketUrl") || "").trim(),
+    sourceUrl: "", note: "自己新增的演出（存在這台裝置的瀏覽器）。", mine: true });
+  store.set("manzai-my-perfs", myPerfs);
+  showAdd = false; formError = ""; perfFilter = "all"; refreshShows();
+});
+render();
+
+</script>
+</body>
+</html>
