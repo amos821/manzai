@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漫才遊樂場 Manzai Arcade｜台灣漫才小遊戲</title>
+<meta name="description" content="漫才遊樂場：0.5秒精準吐槽、IPPON大喜利挑戰、台灣漫才王者模擬器、每日一猜台灣漫才版Wordle。四款台灣在地漫才小遊戲。">
+<style>
+:root{--red:#7a0e14;--red2:#a31621;--gold:#ffd400;--gold2:#ffb300;--black:#0d0d0f;--panel:#17171c;--panel2:#1f1f27;--text:#fff8e6;--dim:#cbbf9e;--line:#3a2f18;--green:#2e9e4f;--ice:#7fd4ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;background:radial-gradient(ellipse 90% 55% at 50% -5%,rgba(255,212,0,.20),transparent 60%),repeating-linear-gradient(90deg,#4a060b 0 46px,#5d0a10 46px 92px,#4a060b 92px 138px);color:var(--text);min-height:100vh}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px 16px 72px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 0}
+.btn{appearance:none;border:2px solid var(--gold);background:#000;color:var(--gold);font-weight:800;padding:9px 16px;border-radius:999px;cursor:pointer;font-size:15px;font-family:inherit}
+.btn:hover{background:var(--gold);color:#000}
+.btn.primary{background:var(--gold);color:#000}
+.btn.primary:hover{background:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{text-align:center;padding:26px 10px 8px;position:relative}
+.hero .spot{font-size:44px;line-height:1}
+.hero h1{margin:6px 0 2px;font-size:clamp(34px,7vw,58px);letter-spacing:.06em;color:var(--gold);text-shadow:0 3px 0 #7a4d00,0 8px 28px rgba(0,0,0,.75)}
+.hero .en{letter-spacing:.42em;font-size:13px;color:var(--dim);font-weight:700}
+.hero p{color:#ffe9b0;max-width:640px;margin:14px auto 0;line-height:1.7}
+.profile{background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:20px 0}
+.profile h2{margin:0 0 8px;font-size:17px;color:var(--gold)}
+.profile .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;font-size:14px}
+.profile .cell{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.profile .cell b{display:block;font-size:20px;color:#fff}
+.badges{margin-top:10px;font-size:14px;line-height:2}
+.badge{display:inline-block;background:linear-gradient(180deg,#ffe45c,#ffb300);color:#231a00;font-weight:800;border-radius:999px;padding:2px 11px;margin:2px 4px 2px 0;font-size:13px}
+.badge.locked{background:#2a2a30;color:#8a8578}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px;margin-top:8px}
+.card{background:linear-gradient(180deg,var(--panel2),#101014);border:2px solid var(--line);border-radius:18px;padding:20px 16px;cursor:pointer;text-align:left;color:var(--text);font-family:inherit;transition:transform .12s,border-color .12s}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.card .icon{font-size:38px}
+.card h3{margin:8px 0 6px;font-size:20px;color:var(--gold)}
+.card p{margin:0;color:var(--dim);line-height:1.65;font-size:14px}
+.card .best{margin-top:10px;font-size:13px;color:#ffe9b0}
+.stage{background:rgba(8,8,10,.88);border:2px solid var(--line);border-radius:20px;padding:20px;margin-top:14px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.stage h2{margin:0 0 4px;color:var(--gold);font-size:clamp(22px,4.5vw,32px)}
+.stage .sub{color:var(--dim);margin:0 0 16px;line-height:1.65}
+.hidden{display:none!important}
+.meterwrap{background:#26262e;border:1px solid var(--line);border-radius:999px;height:24px;overflow:hidden;position:relative}
+.meter{height:100%;width:50%;background:linear-gradient(90deg,#ff5a00,var(--gold));transition:width .35s}
+.meterlabel{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin:6px 2px 12px}
+.combo{font-size:20px;font-weight:900;color:var(--gold)}
+.combo .flame{filter:drop-shadow(0 0 6px #ff7b00)}
+.duostage{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
+@media(max-width:620px){.duostage{grid-template-columns:104px 1fr}}
+.bokebox{text-align:center}
+.bokebox .who{font-size:13px;color:var(--dim);margin-top:4px}
+.bubble{background:#fff8e6;color:#1c1607;border-radius:16px;padding:16px 18px;font-size:clamp(17px,3.4vw,22px);line-height:1.65;min-height:96px;position:relative;font-weight:700}
+.bubble:before{content:"";position:absolute;left:-11px;top:34px;border:7px solid transparent;border-right-color:#fff8e6;border-left:0}
+.bubble.punch{background:var(--gold)}
+.bubble.ice{background:#dff4ff}
+.timing{margin:16px 0 6px}
+.timing .track{height:26px;border-radius:8px;overflow:hidden;display:flex;border:2px solid #000}
+.timing .zone{height:100%}
+.zone.early{background:#8a8f98}.zone.perfect{background:#ffe45c}.zone.good{background:#ff9f1a}.zone.late{background:#3d6e8f}
+.timing .needlewrap{position:relative;height:0}
+.timing .needle{position:absolute;top:-30px;width:5px;height:34px;background:#fff;border:1px solid #000;border-radius:3px;left:0}
+.timing .labels{display:flex;font-size:12px;color:var(--dim);margin-top:4px}
+.timing .labels span{text-align:center}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{appearance:none;text-align:left;font-family:inherit;font-size:17px;font-weight:800;line-height:1.5;padding:14px 16px;border-radius:14px;border:2px solid var(--gold);background:#191920;color:var(--text);cursor:pointer}
+.opt:hover{background:#2a2410}
+.opt .key{display:inline-block;background:var(--gold);color:#000;border-radius:6px;padding:0 8px;margin-right:9px;font-size:14px}
+.opt.correct{background:#14532d;border-color:#4ade80}
+.opt.wrong{background:#4a0d12;border-color:#f87171}
+.bigword{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:60;text-align:center;padding:20px}
+.bigword span{font-size:clamp(52px,13vw,128px);font-weight:900;color:var(--gold);text-shadow:0 4px 0 #7a4d00,0 0 44px rgba(255,180,0,.85);animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.4) rotate(-6deg);opacity:0}60%{transform:scale(1.12) rotate(2deg);opacity:1}100%{transform:scale(1)}}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translate(0)}20%{transform:translate(-8px,4px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-6px,-3px)}80%{transform:translate(6px,3px)}}
+.feedback{font-size:18px;font-weight:800;min-height:30px;margin-top:14px;line-height:1.6}
+.feedback.good{color:#7CFC9A}.feedback.bad{color:#ff9a9a}.feedback.ice{color:var(--ice)}
+.result{background:linear-gradient(180deg,#241a02,#12100a);border:2px solid var(--gold);border-radius:18px;padding:22px;text-align:center;margin-top:18px}
+.result h3{color:var(--gold);font-size:26px;margin:0 0 8px}
+.result .score{font-size:52px;font-weight:900;color:#fff;line-height:1.1}
+.result p{color:#ffe9b0;line-height:1.75}
+.result textarea{width:100%;min-height:110px;background:#000;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:14px;line-height:1.7}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.row.center{justify-content:center}
+input[type=text],textarea.ans,select{font-family:inherit}
+.ans{width:100%;min-height:96px;background:#000;color:#fff;border:2px solid var(--gold);border-radius:14px;padding:14px;font-size:19px;line-height:1.6}
+.bulbs{display:flex;gap:8px;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.bulb{width:34px;height:34px;border-radius:50%;background:#2b2b31;border:2px solid #55565e;transition:all .18s}
+.bulb.on{background:radial-gradient(circle at 35% 35%,#fffbe0,var(--gold) 60%,#c98a00);border-color:#ffe45c;box-shadow:0 0 22px rgba(255,212,0,.95)}
+.judges{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px}
+.judge{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.judge b{color:var(--gold)}
+.judge .pts{font-size:24px;font-weight:900;color:#fff}
+.judge p{color:var(--dim);font-size:14px;line-height:1.65;margin:6px 0 0}
+.qbox{background:#000;border:2px solid var(--gold);border-radius:16px;padding:20px;font-size:clamp(19px,4vw,26px);font-weight:900;line-height:1.65;text-align:center}
+.qbox svg{max-width:340px;width:100%;height:auto;display:block;margin:0 auto 10px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.choice{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;color:var(--text);font-family:inherit;text-align:left}
+.choice:hover,.choice.sel{border-color:var(--gold);background:#241d08}
+.choice b{color:var(--gold);font-size:18px}
+.choice p{color:var(--dim);line-height:1.65;margin:6px 0 0;font-size:14px}
+.statbar{display:grid;grid-template-columns:74px 1fr 34px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.statbar .bar{background:#2b2b31;border-radius:999px;height:14px;overflow:hidden}
+.statbar .fill{height:100%;background:linear-gradient(90deg,#ff5a00,var(--gold))}
+.kuji{font-size:clamp(64px,16vw,120px);font-weight:900;color:var(--gold);text-align:center;text-shadow:0 4px 0 #7a4d00;min-height:150px;display:flex;align-items:center;justify-content:center}
+.flipcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-top:14px}
+.flip{background:linear-gradient(180deg,#3d0509,#1a0205);border:2px solid var(--gold);border-radius:14px;padding:14px 8px;text-align:center;min-height:104px}
+.flip .name{font-size:13px;color:var(--dim)}
+.flip .num{font-size:38px;font-weight:900;color:#fff}
+.flip.reveal{animation:pop .45s ease-out}
+table.rank{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+table.rank td,table.rank th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.rank tr.me{background:#2a2103;font-weight:900;color:var(--gold)}
+.tiles{display:grid;gap:10px;margin-top:16px}
+.guessrow{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.guessrow .gname{font-size:20px;font-weight:900;margin-bottom:8px}
+.feat{display:flex;flex-wrap:wrap;gap:8px}
+.feat span{border-radius:9px;padding:6px 11px;font-size:14px;font-weight:800;background:#33333b;color:#ddd}
+.feat span.g{background:var(--green);color:#fff}
+.feat span.y{background:#c9a100;color:#000}
+.datalistwrap{display:flex;gap:10px;flex-wrap:wrap}
+.datalistwrap input{flex:1;min-width:220px;background:#000;color:#fff;border:2px solid var(--gold);border-radius:12px;padding:13px 15px;font-size:18px}
+.switch{display:inline-flex;border:2px solid var(--gold);border-radius:999px;overflow:hidden}
+.switch button{appearance:none;border:0;background:#000;color:var(--gold);font-family:inherit;font-weight:800;padding:9px 16px;cursor:pointer;font-size:15px}
+.switch button.on{background:var(--gold);color:#000}
+.hall{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px}
+.hall li{line-height:1.8}
+footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px;line-height:1.8}
+@media(max-width:620px){.stage{padding:16px 13px}.bulb{width:26px;height:26px}.opt{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="btn" href="index.html" style="text-decoration:none">← 回漫才百科</a>
+    <button class="btn" id="soundBtn" type="button">🔊 音效開啟</button>
+  </div>
+  <header class="hero">
+    <div class="spot">🎙️</div>
+    <h1>漫才遊樂場</h1>
+    <div class="en">MANZAI ARCADE</div>
+    <p>深紅布幕拉開，聚光燈打下來——這裡是台灣漫才迷的遊樂場。精準吐槽、大喜利、王者模擬、每日一猜，四款遊戲全部台灣在地梗，笑到冷場算我的。</p>
+  </header>
+  <section class="profile" id="profileBox"></section>
+  <nav class="menu" id="menu"></nav>
+  <main id="gameRoot"></main>
+  <footer>漫才遊樂場 Manzai Arcade｜非官方粉絲遊戲，段子與題庫皆為原創台灣在地內容<br><a href="index.html">回漫才百科看圖鑑與演出資訊</a></footer>
+</div>
+<div class="bigword hidden" id="bigword"><span></span></div>
+<script>
+"use strict";
+/* ============ 工具與玩家檔案 ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+function seedRand(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^h>>>16)>>>0)/4294967296;};}
+const BADGES=["初登台","神吐槽","冷場倖存者","IPPON達成","大喜利職人","漫才王者","素人奇蹟","諧音梗之神","每日一猜達人","連勝玩家"];
+let P;
+try{P=JSON.parse(localStorage.getItem("manzaiArcade")||"null")||{};}catch(e){P={};}
+P.best=P.best||{};P.badges=P.badges||[];P.hall=P.hall||[];P.streak=P.streak||0;P.lastDay=P.lastDay||"";P.sound=P.sound!==false;P.wordle=P.wordle||{};
+function save(){try{localStorage.setItem("manzaiArcade",JSON.stringify(P));}catch(e){}}
+function touchStreak(){const t=todayStr();if(P.lastDay===t)return;const y=new Date(Date.now()-864e5);const ys=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");P.streak=(P.lastDay===ys)?P.streak+1:1;P.lastDay=t;if(P.streak>=3)unlock("連勝玩家");save();}
+function unlock(b){if(!P.badges.includes(b)){P.badges.push(b);save();renderProfile();return true;}return false;}
+function setBest(game,score){if(score>(P.best[game]||0)){P.best[game]=score;save();renderProfile();}}
+function renderProfile(){
+  $("#profileBox").innerHTML="<h2>🎭 玩家檔案</h2><div class='grid'>"
+  +"<div class='cell'>精準吐槽最高分<b>"+(P.best.g1||0)+"</b></div>"
+  +"<div class='cell'>大喜利最高分<b>"+(P.best.g2||0)+" / 10</b></div>"
+  +"<div class='cell'>王者模擬器最佳名次<b>"+(P.best.g3?("第 "+P.best.g3+" 名"):"—")+"</b></div>"
+  +"<div class='cell'>連續遊玩天數<b>"+P.streak+" 天</b></div></div>"
+  +"<div class='badges'>🏅 台灣搞笑稱號徽章："+BADGES.map(b=>"<span class='badge"+(P.badges.includes(b)?"":" locked")+"'>"+(P.badges.includes(b)?"":"🔒 ")+b+"</span>").join("")+"</div>";
+}
+/* ============ Web Audio 合成音效 ============ */
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC;}
+function tone(f,dur,type,vol,when,slide){if(!P.sound)return;const c=ac();if(!c)return;const t=c.currentTime+(when||0);const o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,slide),t+dur);g.gain.setValueAtTime(vol||.18,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.02);}
+function noise(dur,vol,when,fc){if(!P.sound)return;const c=ac();if(!c)return;const t=c.currentTime+(when||0);const len=Math.floor(c.sampleRate*dur);const buf=c.createBuffer(1,len,c.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);const src=c.createBufferSource();src.buffer=buf;const f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=fc||1200;const g=c.createGain();g.gain.setValueAtTime(vol||.25,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);src.connect(f).connect(g).connect(c.destination);src.start(t);}
+const SFX={
+  slap(){noise(.09,.5,0,2600);tone(180,.09,"square",.22,0,60);},
+  laugh(){for(let i=0;i<7;i++){noise(.16,.20,i*.13,900+Math.random()*700);tone(320+Math.random()*260,.12,"sawtooth",.045,i*.13,180);}noise(.8,.14,.2,1400);},
+  cheer(){noise(1.1,.30,0,1600);[523,659,784,1047].forEach((f,i)=>tone(f,.5,"triangle",.14,i*.11));},
+  cold(){tone(880,.28,"sawtooth",.10,0,620);tone(880,.34,"sawtooth",.10,.38,560);noise(1.2,.06,.1,420);},
+  drumroll(dur){dur=dur||1.4;const n=Math.floor(dur*22);for(let i=0;i<n;i++)noise(.05,.10+ .22*(i/n),i*(dur/n),300);},
+  ding(i){tone(660*Math.pow(1.122,i||0),.35,"sine",.20);tone(1320*Math.pow(1.122,i||0),.25,"sine",.07);},
+  bell(){[1568,2093,2637].forEach((f,i)=>tone(f,1.1,"sine",.16,i*.07));},
+  combo(n){const base=[523,587,659,784,880,1047,1175,1319];tone(base[Math.min(n,7)],.22,"triangle",.18);},
+  buzz(){tone(140,.35,"square",.16,0,90);}
+};
+function updateSoundBtn(){$("#soundBtn").textContent=P.sound?"🔊 音效開啟":"🔇 靜音";}
+$("#soundBtn").addEventListener("click",()=>{P.sound=!P.sound;save();updateSoundBtn();if(P.sound)SFX.ding(4);});
+function bigWord(text,ms){const b=$("#bigword");b.querySelector("span").textContent=text;b.classList.remove("hidden");const s=b.querySelector("span");s.style.animation="none";void s.offsetWidth;s.style.animation="";setTimeout(()=>b.classList.add("hidden"),ms||1100);}
+function resultCard(title,scoreText,desc,shareText){
+  return "<div class='result'><h3>🏆 "+esc(title)+" 戰績卡</h3><div class='score'>"+esc(scoreText)+"</div><p>"+desc+"</p>"
+  +"<textarea readonly id='shareText'>"+esc(shareText)+"</textarea>"
+  +"<div class='row center'><button class='btn primary' type='button' id='copyBtn'>📋 一鍵複製戰績（貼 Threads／IG）</button>"
+  +"<button class='btn' type='button' onclick='showMenu()'>回遊戲選單</button></div></div>";
+}
+function bindCopy(){const b=$("#copyBtn");if(!b)return;b.addEventListener("click",()=>{const t=$("#shareText");t.select();const done=()=>{b.textContent="✅ 已複製！去貼上分享吧";};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(done).catch(()=>{document.execCommand("copy");done();});else{document.execCommand("copy");done();}});}
+/* ============ 選單 ============ */
+const GAMES=[
+ {id:"g1",icon:"🎙️",name:"0.5秒精準吐槽！",desc:"裝傻鋪梗、你來吐槽。抓住黃金時機一巴掌打下去，太早太晚都冷場。四套台灣在地腳本等你挑戰。",best:()=>P.best.g1?("最高分 "+P.best.g1):"尚未挑戰"},
+ {id:"g2",icon:"💡",name:"IPPON大喜利挑戰",desc:"黑底黃燈泡、五位台灣評審。寫出神回覆，逐盞亮燈，湊滿10分就是 IPPON！！",best:()=>P.best.g2?("最高分 "+P.best.g2+" / 10"):"尚未挑戰"},
+ {id:"g3",icon:"👑",name:"台灣漫才王者模擬器",desc:"組隊、出道、抽笑神籤、決賽四回合策略戰。從 Open Mic 一路殺進最終決戰，封王還是結冰？",best:()=>P.best.g3?("最佳名次 第 "+P.best.g3+" 名"):"尚未挑戰"},
+ {id:"g4",icon:"🔤",name:"每日一猜：台灣漫才版",desc:"每天一組神秘漫才組合，六次機會猜出來。台日混合模式給高手加菜。",best:()=>P.wordle&&P.wordle.wins?("已猜中 "+P.wordle.wins+" 次"):"尚未挑戰"}
+];
+function showMenu(){
+  $("#gameRoot").innerHTML="";
+  $("#menu").innerHTML=GAMES.map(g=>"<button class='card' type='button' data-game='"+g.id+"'><div class='icon'>"+g.icon+"</div><h3>"+g.name+"</h3><p>"+g.desc+"</p><div class='best'>⭐ "+g.best()+"</div></button>").join("");
+  document.querySelectorAll("[data-game]").forEach(el=>el.addEventListener("click",()=>{touchStreak();unlock("初登台");({g1:startG1,g2:startG2,g3:startG3,g4:startG4})[el.dataset.game]();window.scrollTo({top:$("#gameRoot").offsetTop-10,behavior:"smooth"});}));
+  renderProfile();
+}
+function stageHead(title,sub){return "<section class='stage'><h2>"+title+"</h2><p class='sub'>"+sub+"</p><div id='stageBody'></div></section>";}
+
+/* ============ 遊戲一：0.5秒精準吐槽 ============ */
+const SCRIPTS=[
+{title:"台灣早餐店阿姨的神秘記憶力",diff:"入門",time:2000,rounds:[
+ {setup:["我跟你說，我家巷口那間早餐店的阿姨，記憶力超強。","我三個月沒去，她一看到我就說——"],punch:"「帥哥！你上次那個蛋餅還沒付錢！」",opts:[{t:"那是記憶力強嗎？那是討債系統好嗎！",q:2},{t:"好喔，阿姨記性真好。",q:1},{t:"蛋餅加起司多少錢？",q:0}],react:"三個月前的帳都記得，她根本是行走的雲端發票。"},
+ {setup:["而且阿姨叫每個人都叫帥哥美女。","我阿公八十歲去買，她也喊——"],punch:"「帥哥！你的豆漿要溫的齁！」",opts:[{t:"阿公那天回家，拐杖都走出風來了。",q:2},{t:"太誇張了吧。",q:1},{t:"豆漿要加糖嗎？",q:0}],react:"阿姨一句帥哥，勝過十帖補藥。"},
+ {setup:["她還會預測我的點餐。我還沒開口，她就說——"],punch:"「今天失戀齁？蘿蔔糕加兩顆蛋，心比較不會空。」",opts:[{t:"她是早餐店阿姨還是命理老師啦！",q:2},{t:"好喔，好準。",q:1},{t:"蘿蔔糕要加醬油膏。",q:0}],react:"我什麼都沒說，她連我昨天被已讀不回都知道。"},
+ {setup:["有一次我帶女朋友去，阿姨看了一眼就說——"],punch:"「這位跟上次那位不一樣喔，帥哥你換口味了。」",opts:[{t:"阿姨！有些記憶力是要用在對的地方的！",q:2},{t:"哈哈，好尷尬喔。",q:1},{t:"上次那位是誰？",q:0}],react:"那天之後，我再也不敢帶任何人去那間早餐店。"},
+ {setup:["後來我學乖了，戴口罩、戴帽子、換外套。","阿姨盯著我三秒，說——"],punch:"「帥哥，你換外套了喔，上次那件比較好看。」",opts:[{t:"她是裝了人臉辨識是不是！",q:2},{t:"好喔，被認出來了。",q:1},{t:"外套哪裡買的？",q:0}],react:"我懷疑她眼睛裡有掃描器，嗶一聲就讀取完畢。"},
+ {setup:["最扯的是，她連我公司的事都知道。","我只是說今天比較忙，她回——"],punch:"「你主管昨天又在群組罵人齁？來，奶茶大杯的，壓壓驚。」",opts:[{t:"她是不是在我手機裡裝了竊聽器啊！",q:2},{t:"太誇張了吧，真的。",q:1},{t:"奶茶要去冰。",q:0}],react:"早餐店阿姨的情報網，比公司人資還靈通。"},
+ {setup:["所以我現在每天準時報到，不敢缺席。","為什麼？因為阿姨說——"],punch:"「你一天沒來，我就以為你被裁員了，會幫你留一份員工餐。」",opts:[{t:"這哪是早餐店，這是我的第二個家啊！",q:2},{t:"好喔，好溫馨。",q:1},{t:"員工餐多少錢？",q:0}],react:"全台灣最強的不是記憶力，是阿姨的人情味啦。"}
+]},
+{title:"手搖飲微糖去冰的終極哲學",diff:"進階",time:2000,rounds:[
+ {setup:["我研究手搖飲十年了，得出一個結論。","微糖去冰，其實是一種人生態度。"],punch:"「不全糖，是我對世界最後的溫柔；去冰，是我不想讓感情稀釋。」",opts:[{t:"你只是怕胖，講得跟哲學家一樣！",q:2},{t:"好喔，好有道理。",q:1},{t:"那我要半糖少冰。",q:0}],react:"一杯飲料被你講成論文，店員都想幫你裱框。"},
+ {setup:["而且糖度是有階級的。全糖是暴發戶，半糖是中產階級。"],punch:"「微糖，是低調的貴族；無糖，是已經看破紅塵的出家人。」",opts:[{t:"那我點無糖，是不是要先剃度？",q:2},{t:"太誇張了吧。",q:1},{t:"貴族都喝什麼茶？",q:0}],react:"照你這樣分，飲料店櫃檯根本是社會階級的縮影。"},
+ {setup:["我還發現，冰塊量跟一個人的安全感有關。","正常冰的人，內心都很堅強。"],punch:"「去冰的人，是曾經被生活稀釋過的人。」",opts:[{t:"你再講下去，店員要幫你掛號身心科了！",q:2},{t:"好喔，好深刻。",q:1},{t:"冰塊可以另外裝嗎？",q:0}],react:"一杯去冰，你讀出了人家的一生。"},
+ {setup:["最厲害的是珍珠。珍珠不是配料，珍珠是——"],punch:"「人生路上的每一顆絆腳石，你要嘛咬碎它，要嘛被它噎到。」",opts:[{t:"所以我每次喝珍奶，都是在修行是不是！",q:2},{t:"哈哈，好喔。",q:1},{t:"珍珠要煮多久？",q:0}],react:"難怪我喝完珍奶，整個人都頓悟了。"},
+ {setup:["我昨天點飲料，店員問我要不要加料，我沉思了三分鐘。"],punch:"「加椰果，是對童年的致敬；加布丁，是對未來的投資。」",opts:[{t:"你沉思三分鐘，後面排隊的人想投資你一拳！",q:2},{t:"太誇張了吧，真的。",q:1},{t:"布丁加多少錢？",q:0}],react:"尖峰時間在櫃檯悟道，是會被全店詛咒的。"},
+ {setup:["後來店員直接幫我決定了，她說——"],punch:"「先生，你的微糖去冰加珍珠，好了。哲學的部分，下次再聊。」",opts:[{t:"連店員都學會吐槽你了，你看你多煩！",q:2},{t:"好喔，店員好厲害。",q:1},{t:"哲學下次聊什麼？",q:0}],react:"全台灣的店員，都被你訓練成吐槽役了。"},
+ {setup:["所以我決定出書，書名就叫——"],punch:"《微糖去冰：一個台灣人的靈魂重量》",opts:[{t:"書名不錯，但內容是不是只有飲料單？",q:2},{t:"好喔，我會買。",q:1},{t:"書要去哪裡買？",q:0}],react:"台灣人的靈魂重量，大概就是七百毫升，微糖去冰。"}
+]},
+{title:"過年親戚拷問攻防戰",diff:"台灣日常",time:2000,rounds:[
+ {setup:["過年回鄉下，我做了萬全準備。","我先發制人，一進門就問我阿姨——"],punch:"「阿姨，你今年年終領多少？」",opts:[{t:"你這是先下手為強，還是先找死？",q:2},{t:"好喔，好勇敢。",q:1},{t:"阿姨年終很多嗎？",q:0}],react:"結果阿姨愣住三秒，全場安靜，我贏了第一回合。"},
+ {setup:["我叔叔問我薪水多少，我回答他——"],punch:"「叔叔，我的薪水跟你的頭髮一樣，越來越少，但我不提，你也別提。」",opts:[{t:"這招叫互相傷害，過年限定版！",q:2},{t:"太誇張了吧。",q:1},{t:"叔叔頭髮怎麼了？",q:0}],react:"叔叔摸了摸頭，默默去廚房幫忙洗碗了。"},
+ {setup:["我姑姑問我什麼時候結婚，我說——"],punch:"「姑姑，我的姻緣跟你的減肥計畫一樣，喊了很多年，還在路上。」",opts:[{t:"你這張嘴，過年是來結仇的吧！",q:2},{t:"哈哈，好喔。",q:1},{t:"姑姑減肥成功了嗎？",q:0}],react:"姑姑笑著笑著，把雞腿夾給了別人。"},
+ {setup:["我表哥炫耀他買房了，問我什麼時候買，我回——"],punch:"「哥，我買的是夢想，坪數無限大，還不用繳房貸。」",opts:[{t:"夢想不能住人啊，你清醒一點！",q:2},{t:"好喔，好勵志。",q:1},{t:"夢想一坪多少錢？",q:0}],react:"表哥點點頭，說他房貸還剩二十八年。"},
+ {setup:["我阿嬤最厲害，她不問薪水不問對象，她直接說——"],punch:"「乖孫，你瘦了，來，這個紅包你拿去買點好吃的。」",opts:[{t:"阿嬤才是全場唯一的 MVP！",q:2},{t:"好喔，阿嬤真好。",q:1},{t:"紅包裡面多少錢？",q:0}],react:"全世界的拷問，都敵不過阿嬤的一句你瘦了。"},
+ {setup:["吃完年夜飯，我表妹問我工作累不累，我差點哭出來。"],punch:"「終於有人問我累不累，不是問我賺多少了。」",opts:[{t:"這句才是過年最想聽到的話啊！",q:2},{t:"好喔，好感動。",q:1},{t:"你工作累嗎？",q:0}],react:"那一刻我決定，明年紅包包大包一點給表妹。"},
+ {setup:["所以我今年的過年心得只有一句話——"],punch:"「親戚的拷問是免費的，阿嬤的紅包是無價的。」",opts:[{t:"總結得好，明年繼續回鄉下戰鬥！",q:2},{t:"好喔，好有道理。",q:1},{t:"明年什麼時候過年？",q:0}],react:"過年嘛，吵吵鬧鬧才是台灣人的年味啦。"}
+]},
+{title:"台北通勤地獄：捷運讓座與機車待轉",diff:"魔鬼難度",time:1500,rounds:[
+ {setup:["台北通勤是一種修行。捷運上我看到一個空位，我衝過去——"],punch:"結果旁邊阿伯用包包佔位，說「我兒子下一站上車」。",opts:[{t:"你兒子下一站，你包包先坐捷運喔！",q:2},{t:"好喔，讓給他。",q:1},{t:"下一站是哪一站？",q:0}],react:"包包都有座位，我沒有，這就是台北。"},
+ {setup:["我好不容易坐下，閉上眼睛，旁邊的人拍我——"],punch:"「先生，你坐到我的外套了。」外套還沒上車欸！",opts:[{t:"外套是自己刷悠遊卡進來的嗎！",q:2},{t:"太誇張了吧。",q:1},{t:"外套什麼顏色？",q:0}],react:"台北捷運，連外套都有自己的通勤人生。"},
+ {setup:["下捷運騎機車，待轉區擠得像沙丁魚。","綠燈一亮——"],punch:"五十台機車同時起步，像在拍玩命關頭台北篇。",opts:[{t:"待轉區根本是機車界的起跑線！",q:2},{t:"好喔，好壯觀。",q:1},{t:"玩命關頭幾集了？",q:0}],react:"每天早上，我都在參加一場沒有獎品的比賽。"},
+ {setup:["我騎到一半下大雨，穿雨衣的時間剛好雨停了。","我把雨衣脫掉——"],punch:"雨又開始下了，台北的天氣在跟我玩躲貓貓。",opts:[{t:"台北的雨有裝感應器，專挑你脫雨衣的時候下！",q:2},{t:"哈哈，好倒楣喔。",q:1},{t:"雨衣哪裡買的？",q:0}],react:"我懷疑雲上面有人在看我，拿著水桶等時機。"},
+ {setup:["停紅燈的時候，旁邊的外送員跟我點頭。","那種點頭是——"],punch:"「兄弟，我懂你，我們都在跟時間賽跑。」",opts:[{t:"機車騎士的點頭，是台北最溫暖的語言！",q:2},{t:"好喔，好溫馨。",q:1},{t:"外送員送什麼餐？",q:0}],react:"不用說話，一個點頭就懂，這是通勤者的默契。"},
+ {setup:["我到公司樓下，發現悠遊卡沒帶，手機也沒電。","我站在閘門前——"],punch:"像一個被文明遺棄的原始人。",opts:[{t:"現代人的安全感，全部寄託在一張卡上！",q:2},{t:"太誇張了吧。",q:1},{t:"原始人住哪裡？",q:0}],react:"那一刻我懂了，什麼叫一卡在手，希望無窮。"},
+ {setup:["下班回家，我媽問我今天累不累，我說——"],punch:"「媽，我不是去上班，我是每天去台北參加鐵人三項。」",opts:[{t:"捷運、機車、走路，剛好三項，沒毛病！",q:2},{t:"好喔，好辛苦。",q:1},{t:"鐵人三項要報名嗎？",q:0}],react:"台北通勤族，個個都是沒有獎牌的運動員。"},
+ {setup:["但明天早上，我還是會準時出門。為什麼？"],punch:"「因為早餐店阿姨會喊我帥哥，這是我的動力。」",opts:[{t:"繞了一大圈，原來阿姨才是台北的太陽！",q:2},{t:"好喔，好感動。",q:1},{t:"阿姨幾點開門？",q:0}],react:"通勤再累，一句帥哥就滿血復活，這就是台灣。"}
+]}
+];
+function bokeSVG(expr){
+  const mouth=expr==="proud"?"M70 108 Q100 128 130 108":expr==="panic"?"M78 118 Q100 102 122 118":"M78 112 Q100 118 122 112";
+  const eyes=expr==="panic"?"<circle cx='72' cy='78' r='10' fill='#fff'/><circle cx='128' cy='78' r='10' fill='#fff'/><circle cx='72' cy='78' r='4' fill='#111'/><circle cx='128' cy='78' r='4' fill='#111'/>"
+    :expr==="proud"?"<path d='M56 80 Q72 66 88 80' stroke='#111' stroke-width='6' fill='none' stroke-linecap='round'/><path d='M112 80 Q128 66 144 80' stroke='#111' stroke-width='6' fill='none' stroke-linecap='round'/>"
+    :"<circle cx='72' cy='78' r='6' fill='#111'/><circle cx='128' cy='78' r='6' fill='#111'/>";
+  const sweat=expr==="panic"?"<path d='M162 52 q10 16 0 24 q-10 -8 0 -24' fill='#7fd4ff'/>":"";
+  return "<svg viewBox='0 0 200 210' width='100%' role='img' aria-label='裝傻角色'>"
+  +"<rect x='94' y='150' width='12' height='52' fill='#333'/><circle cx='100' cy='146' r='15' fill='#111'/><rect x='96' y='126' width='8' height='12' fill='#ffd400'/>"
+  +"<path d='M38 210 Q44 158 100 154 Q156 158 162 210 Z' fill='#a31621'/>"
+  +"<circle cx='100' cy='88' r='58' fill='#ffd9b3'/>"
+  +"<path d='M42 82 Q48 24 100 24 Q152 24 158 82 Q130 48 100 52 Q70 48 42 82' fill='#222'/>"
+  +eyes+"<path d='"+mouth+"' stroke='#111' stroke-width='6' fill='none' stroke-linecap='round'/>"
+  +"<circle cx='52' cy='102' r='10' fill='#ffb3a0' opacity='.8'/><circle cx='148' cy='102' r='10' fill='#ffb3a0' opacity='.8'/>"+sweat+"</svg>";
+}
+let G1=null;
+function startG1(){
+  $("#gameRoot").innerHTML=stageHead("🎙️ 0.5秒精準吐槽！","裝傻一句一句鋪梗，包袱句出現的瞬間，黃金吐槽條開始倒數——在 PERFECT 區按下神級吐槽，爆笑量表直接衝頂。太早按會被罵，超時全場結冰。可用鍵盤 1／2／3。");
+  $("#stageBody").innerHTML="<div class='choices'>"+SCRIPTS.map((s,i)=>"<button class='choice' type='button' data-script='"+i+"'><b>"+esc(s.title)+"</b><p>難度："+s.diff+"｜"+s.rounds.length+" 個吐槽回合｜吐槽條 "+(s.time/1000)+" 秒</p></button>").join("")+"</div>";
+  document.querySelectorAll("[data-script]").forEach(el=>el.addEventListener("click",()=>playScript(+el.dataset.script)));
+}
+function playScript(idx){
+  const s=SCRIPTS[idx];
+  G1={s,round:0,score:0,combo:0,maxCombo:0,meter:50,phase:"setup",timer:null,raf:null,startAt:0,opts:[]};
+  $("#stageBody").innerHTML=
+   "<div class='meterwrap'><div class='meter' id='meter'></div></div>"
+  +"<div class='meterlabel'><span>😶 現場爆笑量表 <b id='meterNum'>50%</b></span><span class='combo' id='comboBox'>COMBO 0</span><span id='roundBox'></span></div>"
+  +"<div class='duostage'><div class='bokebox'><div id='bokeFace'>"+bokeSVG("normal")+"</div><div class='who'>🤪 裝傻擔當</div></div>"
+  +"<div><div class='bubble' id='bubble'>準備好了嗎？</div><div id='playArea'></div></div></div>"
+  +"<div class='feedback' id='feedback'></div>";
+  nextRound();
+}
+function g1UI(){
+  $("#meter").style.width=G1.meter+"%";$("#meterNum").textContent=Math.round(G1.meter)+"%";
+  $("#comboBox").innerHTML="COMBO "+G1.combo+(G1.combo>=3?" <span class='flame'>🔥🔥</span>":G1.combo>=1?" <span class='flame'>🔥</span>":"");
+  $("#roundBox").textContent="第 "+Math.min(G1.round+1,G1.s.rounds.length)+" / "+G1.s.rounds.length+" 回合｜分數 "+G1.score;
+}
+function nextRound(){
+  if(G1.round>=G1.s.rounds.length)return finishG1();
+  const r=G1.s.rounds[G1.round];G1.phase="setup";g1UI();
+  $("#bokeFace").innerHTML=bokeSVG("normal");
+  const bubble=$("#bubble");bubble.className="bubble";
+  let i=0;bubble.textContent=r.setup[0];
+  $("#playArea").innerHTML="<div class='row'><button class='btn primary' type='button' id='nextLine'>▶ 繼續聽他鋪梗</button></div>";
+  $("#feedback").textContent="";$("#feedback").className="feedback";
+  $("#nextLine").addEventListener("click",()=>{
+    i++;
+    if(i<r.setup.length){bubble.textContent=r.setup[i];$("#bokeFace").innerHTML=bokeSVG("proud");SFX.ding(1);}
+    else punchMoment(r);
+  });
+}
+function punchMoment(r){
+  G1.phase="punch";G1.opts=shuffle(r.opts);
+  const bubble=$("#bubble");bubble.className="bubble punch";bubble.textContent=r.punch;
+  $("#bokeFace").innerHTML=bokeSVG("proud");
+  const total=G1.s.time;
+  $("#playArea").innerHTML=
+   "<div class='timing'><div class='track'><div class='zone early' style='width:18%'></div><div class='zone perfect' style='width:34%'></div><div class='zone good' style='width:28%'></div><div class='zone late' style='width:20%'></div></div>"
+  +"<div class='needlewrap'><div class='needle' id='needle'></div></div>"
+  +"<div class='labels'><span style='width:18%'>太早</span><span style='width:34%'>⭐ PERFECT</span><span style='width:28%'>GOOD</span><span style='width:20%'>冷場區</span></div></div>"
+  +"<div class='opts'>"+G1.opts.map((o,i)=>"<button class='opt' type='button' data-opt='"+i+"'><span class='key'>"+(i+1)+"</span>"+esc(o.t)+"</button>").join("")+"</div>";
+  document.querySelectorAll("[data-opt]").forEach(el=>el.addEventListener("click",()=>answerG1(+el.dataset.opt)));
+  G1.startAt=performance.now();
+  const step=now=>{
+    if(!G1||G1.phase!=="punch")return;
+    const p=(now-G1.startAt)/total;
+    const needle=$("#needle");if(needle)needle.style.left="calc("+(Math.min(p,1)*100)+"% - 2px)";
+    if(p>=1){timeoutG1();return;}
+    G1.raf=requestAnimationFrame(step);
+  };
+  G1.raf=requestAnimationFrame(step);
+}
+function zoneOf(){const p=(performance.now()-G1.startAt)/G1.s.time;return p<.18?"early":p<.52?"perfect":p<.80?"good":"late";}
+function endRound(feedback,cls,react){
+  G1.phase="done";if(G1.raf)cancelAnimationFrame(G1.raf);g1UI();
+  const fb=$("#feedback");fb.className="feedback "+cls;fb.innerHTML=feedback+(react?"<br><span style='color:var(--dim);font-size:15px'>裝傻："+esc(react)+"</span>":"");
+  $("#playArea").innerHTML="<div class='row'><button class='btn primary' type='button' id='nextRoundBtn'>"+(G1.round+1>=G1.s.rounds.length?"看最終戰績 🏆":"下一回合 ▶")+"</button></div>";
+  $("#nextRoundBtn").addEventListener("click",()=>{G1.round++;nextRound();});
+}
+function answerG1(i){
+  if(!G1||G1.phase!=="punch")return;
+  const r=G1.s.rounds[G1.round],o=G1.opts[i],zone=zoneOf();
+  document.querySelectorAll("[data-opt]").forEach((el,j)=>{el.disabled=true;if(G1.opts[j].q===2)el.classList.add("correct");else if(j===i&&o.q===0)el.classList.add("wrong");});
+  if(zone==="early"){
+    G1.score=Math.max(0,G1.score-50);G1.combo=0;G1.meter=Math.max(0,G1.meter-8);
+    $("#bokeFace").innerHTML=bokeSVG("panic");SFX.buzz();
+    endRound("⏰ 急什麼！人家還沒鋪完！（-50 分，Combo 中斷）","bad",r.react);return;
+  }
+  if(o.q===0){
+    G1.combo=0;G1.meter=Math.max(0,G1.meter-18);G1.score=Math.max(0,G1.score-30);
+    $("#bubble").className="bubble ice";$("#bokeFace").innerHTML=bokeSVG("panic");SFX.cold();
+    endRound("🥶 完全接錯話！現場空氣凝結了……（-30 分，Combo 中斷）","ice",r.react);return;
+  }
+  if(o.q===1){
+    const pts=zone==="perfect"?80:50;G1.score+=pts;G1.meter=Math.min(100,G1.meter+4);
+    SFX.ding(2);
+    endRound("😐 敷衍吐槽，觀眾禮貌性笑了一下。（+"+pts+" 分，Combo 保持）","",r.react);return;
+  }
+  const perfect=zone==="perfect";
+  G1.combo++;G1.maxCombo=Math.max(G1.maxCombo,G1.combo);
+  const pts=(perfect?300:180)+G1.combo*40;G1.score+=pts;
+  G1.meter=Math.min(100,G1.meter+(perfect?22:13));
+  SFX.slap();setTimeout(()=>SFX.laugh(),90);SFX.combo(G1.combo);
+  if(perfect){bigWord(pick(["啪！！","這什麼鬼啦！","是在哈囉！"]),1000);const st=$(".stage");st.classList.remove("shake");void st.offsetWidth;st.classList.add("shake");}
+  $("#bokeFace").innerHTML=bokeSVG("panic");
+  endRound((perfect?"⭐ PERFECT！黃金壓線神吐槽！":"👍 GOOD！精準打臉！")+"（+"+pts+" 分，Combo "+G1.combo+"）","good",r.react);
+}
+function timeoutG1(){
+  if(!G1||G1.phase!=="punch")return;
+  const r=G1.s.rounds[G1.round];
+  G1.combo=0;G1.meter=Math.max(0,G1.meter-20);
+  $("#bubble").className="bubble ice";$("#bokeFace").innerHTML=bokeSVG("panic");SFX.cold();
+  document.querySelectorAll("[data-opt]").forEach(el=>el.disabled=true);
+  endRound("🐦‍⬛ 超時未按……現場結冰了，烏鴉都飛過去了。（Combo 中斷）","ice",r.react);
+}
+document.addEventListener("keydown",e=>{
+  if(G1&&G1.phase==="punch"&&["1","2","3"].includes(e.key))answerG1(+e.key-1);
+});
+function finishG1(){
+  const s=G1.s;setBest("g1",G1.score);
+  let rank,badge=null;
+  if(G1.score>=1800){rank="神級吐槽王";badge="神吐槽";}
+  else if(G1.score>=1200)rank="精準吐槽職人";
+  else if(G1.score>=700)rank="及格吐槽役";
+  else{rank="冷場倖存者";badge="冷場倖存者";}
+  const got=badge&&unlock(badge);
+  SFX.cheer();
+  $("#stageBody").innerHTML=resultCard("0.5秒精準吐槽",G1.score+" 分",
+    "腳本《"+esc(s.title)+"》完成！最高 Combo <b>"+G1.maxCombo+"</b>，最終爆笑量表 <b>"+Math.round(G1.meter)+"%</b>，稱號：<b>"+rank+"</b>"+(got?"<br>🏅 解鎖徽章「"+badge+"」！":""),
+    "🎙️【漫才遊樂場】0.5秒精準吐槽\n腳本：《"+s.title+"》\n分數："+G1.score+" 分｜最高 Combo："+G1.maxCombo+"\n稱號："+rank+"\n你也來試試你的吐槽速度！");
+  bindCopy();G1=null;
+}
+
+/* ============ 遊戲二：IPPON大喜利挑戰 ============ */
+function svgScene(kind){
+  const head="<svg viewBox='0 0 340 190' role='img' aria-label='看圖說故事'>";
+  if(kind==="store")return head+"<rect width='340' height='190' fill='#0d2b1d'/><rect x='30' y='40' width='280' height='120' fill='#fff'/><rect x='30' y='40' width='280' height='26' fill='#009a44'/><text x='170' y='59' text-anchor='middle' font-size='17' font-weight='bold' fill='#fff'>超商</text><circle cx='110' cy='105' r='20' fill='#ffd9b3'/><rect x='88' y='124' width='44' height='36' fill='#009a44'/><circle cx='235' cy='105' r='20' fill='#ffd9b3'/><rect x='213' y='124' width='44' height='36' fill='#345'/><rect x='60' y='150' width='220' height='12' fill='#8a5a2b'/><text x='170' y='184' text-anchor='middle' font-size='15' fill='#ffd400'>櫃檯前，店員正對客人做一件怪事…</text></svg>";
+  if(kind==="scooter")return head+"<rect width='340' height='190' fill='#1b2436'/><rect y='150' width='340' height='40' fill='#333'/><circle cx='105' cy='150' r='26' fill='none' stroke='#ffd400' stroke-width='7'/><circle cx='240' cy='150' r='26' fill='none' stroke='#ffd400' stroke-width='7'/><path d='M105 150 L160 92 L225 92 L240 150 M160 92 L140 150' stroke='#ff5a00' stroke-width='9' fill='none'/><circle cx='168' cy='58' r='19' fill='#ffd9b3'/><path d='M168 77 L160 92 M168 84 L205 78' stroke='#fff' stroke-width='8'/><rect x='196' y='58' width='46' height='42' rx='6' fill='#00a651'/><text x='170' y='184' text-anchor='middle' font-size='15' fill='#ffd400'>這台機車後座載的東西不太對勁…</text></svg>";
+  if(kind==="grandma")return head+"<rect width='340' height='190' fill='#3a1020'/><circle cx='170' cy='74' r='38' fill='#ffd9b3'/><path d='M132 66 Q140 28 170 28 Q200 28 208 66 Q188 44 170 46 Q152 44 132 66' fill='#ddd'/><circle cx='154' cy='74' r='5' fill='#111'/><circle cx='186' cy='74' r='5' fill='#111'/><path d='M152 96 Q170 108 188 96' stroke='#111' stroke-width='5' fill='none'/><path d='M104 190 Q116 128 170 124 Q224 128 236 190Z' fill='#a31621'/><rect x='238' y='104' width='58' height='40' rx='9' fill='#fff'/><path d='M238 124 L218 116 L240 138Z' fill='#fff'/><text x='267' y='130' text-anchor='middle' font-size='19' fill='#111'>？？？</text><text x='170' y='184' text-anchor='middle' font-size='15' fill='#ffd400'>阿嬤對著手機說了什麼，全家都安靜了？</text></svg>";
+  return head+"<rect width='340' height='190' fill='#241a02'/><rect x='45' y='34' width='250' height='58' rx='10' fill='#ffd400'/><text x='170' y='72' text-anchor='middle' font-size='24' font-weight='bold' fill='#111'>夜市攤販招牌</text><rect x='70' y='104' width='200' height='10' fill='#8a5a2b'/><circle cx='110' cy='134' r='17' fill='#ffd9b3'/><rect x='90' y='150' width='40' height='34' fill='#a31621'/><circle cx='232' cy='134' r='17' fill='#ffd9b3'/><rect x='212' y='150' width='40' height='34' fill='#345'/><text x='170' y='184' text-anchor='middle' font-size='15' fill='#ffd400'>招牌上寫了什麼，客人看完轉頭就走？</text></svg>";
+}
+const OOGIRI=[
+ {q:"這間台灣超商店員已經進化到太誇張了，他剛剛在櫃檯幫客人做了什麼？"},
+ {q:"老闆在颱風天早上 7 點傳來的 LINE 訊息，寫了什麼會讓全公司瞬間理智斷線？"},
+ {q:"這間夜市攤販絕對活不過這個月，老闆在招牌上寫了什麼標語？"},
+ {q:"台灣早餐店阿姨叫你「帥哥」的真正意思，其實是什麼？"},
+ {q:"捷運車廂廣播突然改成真心話版本，會播出什麼？"},
+ {q:"我阿嬤學會用智慧型手機後，第一件事做了什麼？"},
+ {q:"這台機車的待轉區，擠到出現了什麼奇景？"},
+ {q:"手搖飲店員聽到「微糖去冰加珍珠半糖少冰」時，內心在想什麼？"},
+ {q:"過年親戚問「薪水多少」時，最強的反擊回答是什麼？"},
+ {q:"台灣人說「改天約吃飯」，翻譯成真心話是什麼？"},
+ {q:"這間公司尾牙的頭獎，爛到讓全場沉默，是什麼獎品？"},
+ {q:"颱風假宣布後，台灣人第一個衝去的地方是哪裡？為什麼？"},
+ {q:"房東說「這間套房採光很好」，實際上是什麼意思？"},
+ {q:"我媽說「我隨便煮煮」，結果端上桌的是什麼？"},
+ {q:"這位外送員的備註欄，寫了什麼讓客人不敢開門？"},
+ {q:"台灣小吃攤老闆說「這是最後一碗了」，為什麼你不能相信？"},
+ {q:"主管說「這個案子很簡單」，接下來會發生什麼事？"},
+ {q:"這張悠遊卡的餘額，低到什麼程度會讓人站在閘門前沉思人生？"},
+ {q:"夜市遊戲攤老闆的招牌寫著「保證中獎」，小字寫了什麼？"},
+ {q:"台灣人排隊時最怕聽到前面的人說哪一句話？"},
+ {q:"這間健身房的教練，推銷手法誇張到什麼地步？"},
+ {q:"我爸第一次用外送 App，訂了什麼驚人的東西？"},
+ {q:"這所大學的教授點名方式，狠到學生不敢翹課，是什麼方式？"},
+ {q:"台灣的夏天熱到什麼程度，連蚊子都放棄了？"},
+ {q:"這間火鍋店的「吃到飽」，隱藏規則是什麼？"},
+ {q:"阿公去超商買咖啡，店員問「要不要寄杯」，阿公回了什麼？"},
+ {q:"這位計程車司機的車上，貼了什麼告示讓乘客不敢說話？"},
+ {q:"台灣人說「快到了」，實際上還要多久？請用一句話形容。"},
+ {q:"這間診所的叫號系統，進化到什麼誇張的程度？"},
+ {q:"我同事說他「在路上了」，定位顯示他在哪裡？"},
+ {q:"【看圖說故事】超商店員正在櫃檯幫客人做一件怪事，他在做什麼？",svg:"store"},
+ {q:"【看圖說故事】這台機車後座載的東西不太對勁，載了什麼？",svg:"scooter"},
+ {q:"【看圖說故事】阿嬤對著手機說了什麼，全家瞬間安靜？",svg:"grandma"},
+ {q:"【看圖說故事】夜市攤販招牌上寫了什麼，客人看完轉頭就走？",svg:"sign"}
+];
+const JUDGES=[
+ {name:"毒舌劇場老前輩",desc:"看重節奏俐落與反轉力道",hi:["節奏俐落，包袱落地有聲，這才是職業的。","漂亮！最後三個字直接翻盤，我給滿分。","嗯，這個轉折，老夫三十年沒看過幾次。"],mid:["還可以，但鋪陳拖了一點，砍掉一半更好。","有想法，可惜力道差一口氣。","中規中矩，劇場觀眾會點頭，不會尖叫。"],lo:["這是什麼？我在卡米地後台聽過更強的咳嗽聲。","冷。比劇場冷氣還冷。","回去 Open Mic 再磨三個月。"]},
+ {name:"邏輯詭辯文青",desc:"偏愛正經胡說八道與獨特視角",hi:["正經胡說八道的極致，邏輯自洽到令人髮指。","這個視角，我想寫進我的碩士論文。","荒謬中帶著真理，這就是喜劇的本質。"],mid:["觀點有趣，但論證還差一塊拼圖。","有文學性，笑點稍微躲起來了。","嗯，值得在咖啡廳討論一小時。"],lo:["這是文字的排列組合，不是創作。","我讀了三遍，還是找不到笑點的座標。","邏輯呢？被颱風吹走了嗎？"]},
+ {name:"PTT／Threads 鄉民王",desc:"喜歡極短、一針見血的神回覆",hi:["推爆。這句可以截圖傳三天。","短、狠、準，鄉民要的就是這個。","這回覆我給你置頂，版主都攔不住。"],mid:["有梗，但太長了，鄉民滑過去了。","還行啦，給你一個推。","差一點就神回覆了，可惜。"],lo:["這是在湊字數嗎？","噓。下一位。","我阿嬤傳的長輩圖都比這好笑。"]},
+ {name:"重口味綜藝咖",desc:"吃誇張畫面感與情緒張力",hi:["畫面直接在我腦袋裡炸開，太有綜藝感了！","這個誇張度，收視率直接破表！","我笑到假髮都歪了，滿分！"],mid:["畫面有，但情緒還沒拉滿，再瘋一點！","不錯不錯，差一個爆點。","綜藝感六成，繼續加油。"],lo:["太平了，平到我以為在看新聞。","這笑點需要我自己腦補嗎？","冷場到製作人想切廣告。"]},
+ {name:"台灣諧音梗狂魔",desc:"對諧音、雙關、台語梗無條件加分",hi:["諧音！雙關！台語！三位一體，我哭了。","這個梗的諧音純度，高達百分之九十九。","好笑到我決定原諒所有冷笑話。"],mid:["有諧音的味道，但還不夠濃。","差一個台語尾音就完美了。","嗯，梗是好梗，諧音再加強。"],lo:["沒有諧音的答案，是沒有靈魂的。","這句話裡，我找不到任何雙關，失望。","你是不是忘了台灣人的浪漫？"]}
+];
+const PUN_WORDS=["阿嬤", "阿公", "阿姨", "帥哥", "美女", "珍珠", "微糖", "去冰", "待轉", "悠遊卡", "超商", "夜市", "颱風", "紅包", "雞排", "鹹酥雞", "滷肉飯", "蚵仔", "黑輪", "芭樂", "芒果", "冬瓜", "芋頭", "地瓜", "蛋餅", "豆漿", "碗粿", "肉圓", "臭豆腐", "珍奶", "手搖", "寄杯", "發票", "中獎", "尾牙", "年終", "房貸", "薪水", "老闆", "主管", "加班", "特休", "掛號", "捷運", "機車", "外送", "蝦皮", "全聯", "好市多", "已讀", "貼圖", "長輩圖", "早安", "平安", "媽祖", "土地公", "拜拜", "擲筊", "齁", "啦", "喔", "耶", "嘛", "咧", "嘸", "袂", "食", "睏", "來去", "讚", "水啦", "有影", "是在哈囉", "傻眼", "母湯", "凍未條", "靠腰", "夭壽", "笑死", "崩潰", "社畜", "邊緣人", "盤子", "月光族", "媽寶", "玻璃心", "雞婆", "吃瓜", "鄉民", "截圖", "翻車", "炎上", "敷衍", "都可以", "沒差", "不然咧", "啊不然", "說真的", "老實說", "講白了", "其實", "根本", "有夠", "超", "爆", "狂", "神", "絕妙", "精準", "到位", "嘟嘟好", "水噹噹", "辦桌", "流水席", "喜酒", "入厝", "開張", "大吉", "生意興隆", "財源廣進", "排隊", "預約", "訂位", "包廂", "民宿", "溫泉", "泡湯", "按摩", "推拿", "刮痧", "洗頭", "剪髮", "美甲", "雙眼皮", "近視", "老花", "眼鏡", "墨鏡", "放大鏡", "哈哈鏡", "後照鏡"];
+const VIVID_WORDS=["衝", "爆", "炸", "摔", "飛", "噴", "灑", "倒", "翻", "滾", "爬", "跳", "跑", "追", "打", "踢", "咬", "吃", "喝", "吞", "吐", "哭", "笑", "叫", "喊", "吼", "罵", "吵", "鬧", "瘋", "狂", "傻", "呆", "愣", "驚", "嚇", "怕", "抖", "熱", "冷", "燙", "冰", "濕", "黏", "滑", "油", "香", "臭", "酸", "甜", "苦", "辣", "鹹", "鮮", "碎", "破", "裂", "斷", "折", "彎", "扭", "轉", "纏", "綁", "鎖", "推", "拉", "拖", "扯", "撕", "剪", "切", "砍", "挖", "鑽", "刺", "戳", "敲", "撞", "摸", "抓", "握", "捏", "揉", "擦", "塗", "畫", "寫", "唱", "裝傻", "吐槽", "冷場", "爆笑", "歡呼", "掌聲", "尖叫", "安可", "鞠躬", "揮手", "點頭", "搖頭", "聳肩", "攤手", "扶額", "掩面", "瞪眼", "鬼臉", "臭臉", "哭臉", "笑臉", "囧臉"];
+let G2=null;
+function startG2(){
+  $("#gameRoot").innerHTML=stageHead("💡 IPPON大喜利挑戰","五位台灣評審，每人最多 2 分，總分 10 分逐盞亮燈。寫出你的神回覆——太長鄉民王不愛、沒諧音狂魔不給分、亂打字直接 0 分。湊滿 10 分，IPPON！！");
+  $("#stageBody").innerHTML="<div class='choices'>"
+  +"<button class='choice' type='button' id='dailyBtn'><b>📅 每日挑戰</b><p>依今天日期固定 3 道題，全台灣玩家今天都答同一組。答完結算總分。</p></button>"
+  +"<button class='choice' type='button' id='freeBtn'><b>♾️ 無限練習</b><p>"+OOGIRI.length+" 道台灣在地題庫隨機出題，含看圖說故事，練到 IPPON 為止。</p></button></div>"
+  +(P.hall.length?"<div class='hall'><h3 style='color:var(--gold);margin:0 0 6px'>🏛️ 個人神回覆殿堂（IPPON 作品）</h3><ul>"+P.hall.map(h=>"<li><b>"+esc(h.q)+"</b><br>「"+esc(h.a)+"」</li>").join("")+"</ul></div>":"");
+  $("#dailyBtn").addEventListener("click",()=>{
+    const rnd=seedRand("oogiri-"+todayStr());const idxs=new Set();
+    while(idxs.size<3)idxs.add(Math.floor(rnd()*OOGIRI.length));
+    G2={mode:"daily",qs:[...idxs].map(i=>OOGIRI[i]),i:0,total:0,best:0};
+    askOogiri();
+  });
+  $("#freeBtn").addEventListener("click",()=>{G2={mode:"free",qs:null,i:0,total:0,best:0};askOogiri();});
+}
+function askOogiri(){
+  const q=G2.mode==="daily"?G2.qs[G2.i]:pick(OOGIRI);
+  G2.cur=q;
+  $("#stageBody").innerHTML=
+   "<p style='color:var(--dim)'>"+(G2.mode==="daily"?("每日挑戰 第 "+(G2.i+1)+" / 3 題｜目前總分 "+G2.total):"無限練習｜本局最佳 "+G2.best+" 分")+"</p>"
+  +"<div class='qbox'>"+(q.svg?svgScene(q.svg):"")+esc(q.q)+"</div>"
+  +"<div class='bulbs'>"+Array.from({length:10},()=>"<div class='bulb'></div>").join("")+"</div>"
+  +"<textarea class='ans' id='ansBox' maxlength='120' placeholder='寫下你的神回覆…（短、狠、有畫面、有諧音，評審最愛）'></textarea>"
+  +"<div class='row'><button class='btn primary' type='button' id='submitAns'>送出，評審亮燈！💡</button><button class='btn' type='button' onclick='startG2()'>換模式</button></div>"
+  +"<div id='judgeArea'></div>";
+  $("#ansBox").focus();
+  $("#submitAns").addEventListener("click",judgeOogiri);
+}
+function scoreAnswer(ans){
+  const a=ans.trim();
+  if(a.length<2)return{bad:"空白或太短"};
+  const compact=a.replace(/\s/g,"");
+  if(/^(.)\1+$/.test(compact))return{bad:"重複字元"};
+  const uniq=new Set(compact).size;
+  if(compact.length>=8&&uniq/compact.length<0.35)return{bad:"重複灌水"};
+  if(/^[a-zA-Z0-9]+$/.test(compact)&&compact.length>6)return{bad:"亂打英文數字"};
+  let base=3.2;
+  const len=compact.length;
+  if(len>=6&&len<=26)base+=1.6;else if(len>26&&len<=45)base+=0.8;else if(len>60)base-=1.2;
+  if(/[，。！？、…—：；]/.test(a))base+=0.7;
+  if(/(結果|沒想到|原來|竟然|居然|其實|但是|可是|不過|反而|最後|突然)/.test(a))base+=0.9;
+  const vivid=VIVID_WORDS.filter(w=>a.includes(w)).length;
+  base+=Math.min(1.6,vivid*0.4);
+  const puns=PUN_WORDS.filter(w=>a.includes(w)).length;
+  base+=Math.min(1.2,puns*0.3);
+  if(/\d/.test(a))base+=0.3;
+  if(/[「」『』]/.test(a))base+=0.4;
+  const per=[
+    base/5+(len<=30?0.35:-0.3)+(/[!！]$/.test(a)?0.2:0),
+    base/5+(/(其實|原來|根本|所謂|本質|意義|人生|世界|宇宙|哲學)/.test(a)?0.55:0)+(len>=14?0.15:0),
+    base/5+(len<=16?0.7:len<=24?0.25:-0.55),
+    base/5+Math.min(0.7,vivid*0.22)+(/[！!]/.test(a)?0.25:0),
+    base/5+Math.min(0.95,puns*0.32)
+  ];
+  const pts=per.map(v=>Math.max(0,Math.min(2,Math.round(v))));
+  return{pts,total:pts.reduce((x,y)=>x+y,0)};
+}
+function judgeOogiri(){
+  const ans=$("#ansBox").value;
+  const res=scoreAnswer(ans);
+  $("#submitAns").disabled=true;$("#ansBox").disabled=true;
+  let pts,total;
+  if(res.bad){pts=[0,0,0,0,0];total=0;}
+  else{pts=res.pts;total=res.total;}
+  G2.best=Math.max(G2.best,total);setBest("g2",total);
+  if(G2.mode==="daily")G2.total+=total;
+  const bulbs=document.querySelectorAll(".bulb");
+  let lit=0;
+  const iv=setInterval(()=>{
+    if(lit<total){bulbs[lit].classList.add("on");SFX.ding(lit);lit++;}
+    else{clearInterval(iv);showJudges(ans,pts,total,res.bad);}
+  },260);
+  if(total===0){clearInterval(iv);SFX.cold();showJudges(ans,pts,total,res.bad);}
+}
+function showJudges(ans,pts,total,bad){
+  const area=$("#judgeArea");
+  let html="<div class='judges'>"+JUDGES.map((j,i)=>{
+    const tier=bad?"lo":pts[i]>=2?"hi":pts[i]===1?"mid":"lo";
+    const comment=bad&&i===2?"這是在湊字數嗎？":pick(j[tier]);
+    return "<div class='judge'><b>"+j.name+"</b><div class='pts'>"+pts[i]+" 分</div><p>"+esc(comment)+"</p></div>";
+  }).join("")+"</div>";
+  if(bad)html+="<p class='feedback bad'>🚫 評審一致認定："+esc(bad)+"，0 分。認真寫一句台灣味的神回覆吧！</p>";
+  else if(total===10){
+    bigWord("IPPON!!",1800);SFX.bell();setTimeout(()=>SFX.cheer(),250);
+    unlock("IPPON達成");
+    if(!P.hall.some(h=>h.a===ans.trim())){P.hall.unshift({q:G2.cur.q,a:ans.trim()});P.hall=P.hall.slice(0,20);save();}
+    html+="<p class='feedback good'>🎉 IPPON！！滿分 10 分！這句已收入你的神回覆殿堂。</p>";
+  }
+  else if(total>=8){SFX.cheer();html+="<p class='feedback good'>🔥 "+total+" 分！差一點就 IPPON，評審都在點頭了。</p>";}
+  else if(total>=5){SFX.laugh();html+="<p class='feedback'>😄 "+total+" 分，有笑點，再磨一下包袱位置。</p>";}
+  else{SFX.cold();html+="<p class='feedback ice'>🥶 "+total+" 分，現場有點涼。試試更短、更狠、加諧音。</p>";}
+  if(total>=8)unlock("大喜利職人");
+  if(G2.mode==="daily"){
+    const last=G2.i>=2;
+    html+="<div class='row'><button class='btn primary' type='button' id='nextQ'>"+(last?"看每日挑戰戰績 🏆":"下一題 ▶")+"</button></div>";
+    area.innerHTML=html;
+    $("#nextQ").addEventListener("click",()=>{
+      if(!last){G2.i++;askOogiri();}
+      else{
+        $("#stageBody").innerHTML=resultCard("IPPON大喜利・每日挑戰",G2.total+" / 30 分",
+          "今天三題答完，單題最佳 <b>"+G2.best+" 分</b>。"+(G2.total>=24?"這水準可以去電視台報名了！":G2.total>=15?"穩穩的，離 IPPON 就差臨門一腳。":"明天題目換新，再來雪恥！"),
+          "💡【漫才遊樂場】IPPON大喜利每日挑戰\n日期："+todayStr()+"\n總分："+G2.total+" / 30（單題最佳 "+G2.best+" 分）\n你今天答得出 IPPON 嗎？");
+        bindCopy();
+      }
+    });
+  }else{
+    html+="<div class='row'><button class='btn primary' type='button' id='nextQ'>下一題 ▶</button><button class='btn' type='button' id='shareG2'>📋 複製本局戰績</button></div>";
+    area.innerHTML=html;
+    $("#nextQ").addEventListener("click",askOogiri);
+    $("#shareG2").addEventListener("click",e=>{
+      const txt="💡【漫才遊樂場】IPPON大喜利挑戰\n題目："+G2.cur.q+"\n我的神回覆：「"+ans.trim()+"」\n得分："+total+" / 10"+(total===10?" IPPON!!":"");
+      if(navigator.clipboard)navigator.clipboard.writeText(txt);
+      e.target.textContent="✅ 已複製！";
+    });
+  }
+}
+
+/* ============ 遊戲三：台灣漫才王者模擬器 ============ */
+const BACKGROUNDS=[
+ {name:"喜劇俱樂部 Open Mic 磨練派",desc:"在卡米地、二三的 Open Mic 被冷場千錘百鍊。臨場救場＋2、抗冷場能力高。",mod:{臨場:2,抗冷場:2}},
+ {name:"高校／大學漫才大賽冠軍派",desc:"學生大賽一路奪冠，結構工整、年輕觀眾緣極佳。結構力＋2、親和＋2。",mod:{結構:2,親和:2}},
+ {name:"傳統劇團／劇場轉戰派",desc:"劇場出身，演技與情境代入無敵，但語速偏慢。演技＋3、臨場－1。",mod:{演技:3,臨場:-1}},
+ {name:"純素人上班族雙人組",desc:"白天上班、晚上練段子，初始屬性低，但爆冷奪冠可觸發隱藏奇蹟稱號。",mod:{結構:-1,演技:-1,親和:1},amateur:true}
+];
+const STYLES=[
+ {name:"台語雙聲道王道",desc:"國台語自由切換，中南部觀眾直接暴動。親和＋2，諧音戰術加成。",mod:{親和:2},synergy:"pun"},
+ {name:"日系高速轉化",desc:"高速吐槽轟炸、節奏密不透風。臨場＋2，高速戰術加成。",mod:{臨場:2},synergy:"speed"},
+ {name:"台灣日常觀察",desc:"早餐店、捷運、親戚拷問，全是生活共鳴。結構＋2，生活鋪墊加成。",mod:{結構:2},synergy:"life"},
+ {name:"腦洞詭辯",desc:"正經胡說八道，邏輯越歪觀眾越愛。演技＋2，詭辯戰術加成。",mod:{演技:2},synergy:"absurd"},
+ {name:"即興互動派",desc:"跟觀眾玩成一片，現場越亂越嗨。抗冷場＋2，互動戰術加成。",mod:{抗冷場:2},synergy:"interact"}
+];
+const TACTICS=[
+ {name:"穩紮穩打生活鋪墊",tag:"life",stat:"結構",desc:"用台灣日常慢慢鋪陳，笑點穩穩落地。"},
+ {name:"狂丟台灣諧音連發",tag:"pun",stat:"親和",desc:"諧音梗機關槍，愛的人愛死，恨的人也笑了。"},
+ {name:"回收伏筆疊梗（天丼）",tag:"life",stat:"結構",desc:"把前面埋的梗翻出來再炸一次，老觀眾最愛。"},
+ {name:"切台語暴走加溫",tag:"pun",stat:"親和",desc:"突然全台語輸出，現場溫度瞬間拉滿。"},
+ {name:"直接跟台下觀眾互動",tag:"interact",stat:"抗冷場",desc:"點名第一排觀眾，賭他接得住。"},
+ {name:"高速吐槽轟炸",tag:"speed",stat:"臨場",desc:"一分鐘四十句吐槽，觀眾來不及冷場。"},
+ {name:"裝傻暴走失控演出",tag:"absurd",stat:"演技",desc:"裝傻直接起飛，吐槽追著救火。"},
+ {name:"正經胡說八道詭辯",tag:"absurd",stat:"演技",desc:"用學術口吻講最荒謬的事，越正經越好笑。"}
+];
+const EVENTS=[
+ {t:"場地冷氣太強，觀眾都在發抖，笑聲都凍住了。",fx:-6},{t:"前排觀眾手機突然響起 LINE 提示音，全場回頭。",fx:-4},
+ {t:"麥克風架滑了下來，吐槽順手接住，觀眾驚呼。",fx:5},{t:"台語關鍵字突然大卡詞，裝傻在台上當機三秒。",fx:-7},
+ {t:"前一組把場子弄超冷，你們一上台就是冰庫。",fx:-8},{t:"遇到喝醉的觀眾亂插話，居然被你們接成梗。",fx:6},
+ {t:"段子太地獄，評審席出現兩極反應，有人笑到拍桌、有人皺眉。",fx:2},{t:"台下有觀眾笑到打翻飲料，全場跟著笑。",fx:7},
+ {t:"燈光師手滑，聚光燈一度照到天花板。",fx:-3},{t:"你們的招牌梗被觀眾搶先喊出來，現場變大合唱。",fx:8},
+ {t:"音響突然回授尖叫，耳朵差點陣亡。",fx:-5},{t:"評審之一笑到把水噴出來，鏡頭全拍到了。",fx:9},
+ {t:"裝傻的褲子拉鍊沒拉，被吐槽當場抓包，全場爆笑。",fx:10},{t:"隔壁廳的演唱會低音穿牆進來，節奏全被打亂。",fx:-6},
+ {t:"有觀眾帶小孩來，小孩的笑聲比大人還大聲，氣氛超好。",fx:6},{t:"主持人介紹時把你們團名唸錯，意外變成開場梗。",fx:4},
+ {t:"你們忘詞了，但即興補了一句更強的。",fx:7},{t:"觀眾席有人睡著打呼，吐槽直接拿來當段子。",fx:5},
+ {t:"冷氣突然壞掉，全場熱到觀眾開始搧風，專注力下降。",fx:-5},{t:"台下坐著你們的偶像前輩，壓力直接拉滿。",fx:-2},
+ {t:"段子裡的台灣地名梗正中在地觀眾，全場歡呼。",fx:8},{t:"麥克風沒電，改用丹田喊完全場，意外有氣勢。",fx:3},
+ {t:"有觀眾錄影開閃光燈，閃到裝傻眼睛瞇起來。",fx:-4},{t:"你們的謝幕動作太帥，觀眾自發鼓掌十秒。",fx:6}
+];
+const RIVALS=["珍珠奶茶兄弟","待轉區傳說","早餐店阿姨團","微糖去冰","親戚拷問組","捷運讓座王","夜市叫賣二人組","颱風假聯盟","悠遊卡餘額不足"];
+const JUDGE_NAMES=["劇場老前輩","綜藝天王","漫才教父","喜劇作家","電視製作人","學者評審","觀眾代表"];
+let G3=null;
+function startG3(){
+  G3={name:"",bg:null,style:null,stats:{結構:5,臨場:5,演技:5,親和:5,抗冷場:5},order:0,meter:50,round:0,score:0,punCount:0,log:[]};
+  $("#gameRoot").innerHTML=stageHead("👑 台灣漫才王者模擬器","組隊、出道、抽笑神籤、決賽四分鐘策略戰。七位評審翻牌亮分，前三名進最終決戰七票開票。封王，還是結冰？");
+  $("#stageBody").innerHTML=
+   "<h3 style='color:var(--gold)'>階段 1：組隊與出道背景</h3>"
+  +"<div class='datalistwrap'><input type='text' id='teamName' maxlength='16' placeholder='輸入你們的漫才團名（例：鹹酥雞二人組）'></div>"
+  +"<p style='color:var(--dim)'>選擇出身體系：</p><div class='choices' id='bgChoices'>"
+  +BACKGROUNDS.map((b,i)=>"<button class='choice' type='button' data-bg='"+i+"'><b>"+b.name+"</b><p>"+b.desc+"</p></button>").join("")+"</div>"
+  +"<p style='color:var(--dim)'>選擇漫才流派：</p><div class='choices' id='styleChoices'>"
+  +STYLES.map((s,i)=>"<button class='choice' type='button' data-style='"+i+"'><b>"+s.name+"</b><p>"+s.desc+"</p></button>").join("")+"</div>"
+  +"<div class='row'><button class='btn primary' type='button' id='toKuji' disabled>前往抽笑神籤 🎲</button></div>";
+  const check=()=>{$("#toKuji").disabled=!(G3.bg!==null&&G3.style!==null);};
+  document.querySelectorAll("[data-bg]").forEach(el=>el.addEventListener("click",()=>{G3.bg=+el.dataset.bg;document.querySelectorAll("[data-bg]").forEach(x=>x.classList.toggle("sel",x===el));SFX.ding(2);check();}));
+  document.querySelectorAll("[data-style]").forEach(el=>el.addEventListener("click",()=>{G3.style=+el.dataset.style;document.querySelectorAll("[data-style]").forEach(x=>x.classList.toggle("sel",x===el));SFX.ding(3);check();}));
+  $("#toKuji").addEventListener("click",()=>{
+    G3.name=$("#teamName").value.trim()||"無名小卒二人組";
+    [BACKGROUNDS[G3.bg].mod,STYLES[G3.style].mod].forEach(m=>{for(const k in m)G3.stats[k]=Math.max(1,Math.min(10,G3.stats[k]+m[k]));});
+    drawKuji();
+  });
+}
+function statBars(){
+  return Object.keys(G3.stats).map(k=>"<div class='statbar'><span>"+k+"</span><div class='bar'><div class='fill' style='width:"+(G3.stats[k]*10)+"%'></div></div><b>"+G3.stats[k]+"</b></div>").join("");
+}
+function drawKuji(){
+  $("#stageBody").innerHTML="<h3 style='color:var(--gold)'>階段 2：抽決賽出場順位（笑神籤）</h3>"
+  +"<p style='color:var(--dim)'>「"+esc(G3.name)+"」出道！"+BACKGROUNDS[G3.bg].name+" × "+STYLES[G3.style].name+"</p>"+statBars()
+  +"<div class='kuji' id='kujiBox'>🎋</div><p style='text-align:center;color:var(--dim)' id='kujiMsg'>笑神籤筒搖晃中……</p>"
+  +"<div class='row center'><button class='btn primary' type='button' id='drawBtn'>抽籤！</button></div>";
+  $("#drawBtn").addEventListener("click",e=>{
+    e.target.disabled=true;SFX.drumroll(1.6);
+    let n=0;const iv=setInterval(()=>{$("#kujiBox").textContent=1+Math.floor(Math.random()*10);n++;if(n>16){clearInterval(iv);
+      G3.order=1+Math.floor(Math.random()*10);
+      $("#kujiBox").textContent=G3.order;
+      let msg;
+      if(G3.order===1){msg="😱 第 1 順位！開場冰山魔咒啟動：觀眾剛坐下還沒熱開，首回合爆笑率 -20%。";SFX.cold();}
+      else if(G3.order>=7&&G3.order<=9){msg="🔥 第 "+G3.order+" 順位！黃金溫熱區：觀眾已經笑開了，全程加成。";G3.meter=62;SFX.cheer();}
+      else if(G3.order===10){msg="🎤 第 10 順位壓軸登場！壓力最大，但記憶點也最強。";SFX.bell();}
+      else{msg="第 "+G3.order+" 順位，中規中矩，靠實力說話。";SFX.ding(5);}
+      $("#kujiMsg").textContent=msg;
+      const row=document.createElement("div");row.className="row center";
+      row.innerHTML="<button class='btn primary' type='button' id='toBattle'>進入決賽四分鐘策略戰 ▶</button>";
+      $("#stageBody").appendChild(row);
+      $("#toBattle").addEventListener("click",battleRound);
+    }},95);
+  });
+}
+const ROUND_NAMES=["開場","鋪墊","轉折","收尾"];
+function battleRound(){
+  if(G3.round>=4)return judgePhase();
+  const opts=shuffle(TACTICS).slice(0,4);
+  $("#stageBody").innerHTML="<h3 style='color:var(--gold)'>階段 3：決賽四分鐘策略戰</h3>"
+  +"<div class='meterwrap'><div class='meter' style='width:"+G3.meter+"%'></div></div>"
+  +"<div class='meterlabel'><span>😶 現場爆笑量表 "+Math.round(G3.meter)+"%</span><span>第 "+(G3.round+1)+" / 4 回合："+ROUND_NAMES[G3.round]+"</span></div>"
+  +"<p style='color:var(--dim)'>選擇本回合戰術（流派契合與屬性越高，成功率越高）：</p>"
+  +"<div class='choices'>"+opts.map((t,i)=>"<button class='choice' type='button' data-tac='"+i+"'><b>"+t.name+"</b><p>"+t.desc+"<br>主屬性："+t.stat+"（"+G3.stats[t.stat]+"）"+(STYLES[G3.style].synergy===t.tag?"｜⭐ 流派契合":"")+"</p></button>").join("")+"</div>"
+  +(G3.log.length?"<div class='hall'><b style='color:var(--gold)'>現場紀錄</b><ul>"+G3.log.map(l=>"<li>"+esc(l)+"</li>").join("")+"</ul></div>":"");
+  document.querySelectorAll("[data-tac]").forEach(el=>el.addEventListener("click",()=>resolveTactic(opts[+el.dataset.tac])));
+}
+function resolveTactic(t){
+  let chance=0.42+G3.stats[t.stat]*0.045+(STYLES[G3.style].synergy===t.tag?0.14:0);
+  if(G3.round===0&&G3.order===1)chance-=0.20;
+  if(G3.order>=7&&G3.order<=9)chance+=0.06;
+  if(t.tag==="pun")G3.punCount++;
+  const roll=Math.random();
+  let gain,verdict;
+  if(roll<chance*0.45){gain=20+Math.random()*10;verdict="💥 大爆笑！「"+t.name+"」正中紅心，全場笑到拍大腿！";SFX.laugh();}
+  else if(roll<chance){gain=10+Math.random()*8;verdict="😄 成功！「"+t.name+"」穩穩拿到笑聲。";SFX.ding(4);}
+  else if(roll<chance+0.22){gain=2;verdict="😐 「"+t.name+"」效果普通，觀眾禮貌微笑。";}
+  else{gain=-(8+Math.random()*8);verdict="🥶 冷場！「"+t.name+"」完全沒打中，空氣凝結。";SFX.cold();}
+  G3.meter=Math.max(2,Math.min(100,G3.meter+gain));
+  G3.score+=Math.max(0,gain);
+  let evText="";
+  if(Math.random()<0.75){
+    const ev=pick(EVENTS);
+    const resist=ev.fx<0?Math.min(-1,ev.fx+G3.stats.抗冷場*0.5):ev.fx;
+    G3.meter=Math.max(2,Math.min(100,G3.meter+resist));
+    evText="⚡ 現場事件："+ev.t+"（爆笑量表 "+(resist>=0?"+":"")+Math.round(resist)+"）";
+    if(ev.fx>=8)SFX.cheer();
+  }
+  G3.log.push("【"+ROUND_NAMES[G3.round]+"】"+verdict+(evText?" "+evText:""));
+  G3.round++;
+  $("#stageBody").innerHTML="<h3 style='color:var(--gold)'>第 "+G3.round+" 回合結果</h3>"
+  +"<div class='meterwrap'><div class='meter' style='width:"+G3.meter+"%'></div></div>"
+  +"<div class='meterlabel'><span>😶 現場爆笑量表 "+Math.round(G3.meter)+"%</span></div>"
+  +"<p class='feedback "+(gain>10?"good":gain<0?"ice":"")+"'>"+esc(verdict)+"</p>"
+  +(evText?"<p style='color:#ffe9b0;line-height:1.7'>"+esc(evText)+"</p>":"")
+  +"<div class='row'><button class='btn primary' type='button' id='nextBattle'>"+(G3.round>=4?"評審翻牌亮分！🃏":"下一回合 ▶")+"</button></div>";
+  $("#nextBattle").addEventListener("click",battleRound);
+}
+function judgePhase(){
+  const base=84+G3.meter*0.14+G3.score*0.03;
+  const scores=JUDGE_NAMES.map(()=>Math.max(85,Math.min(99,Math.round(base+(Math.random()*6-3)))));
+  const total=scores.reduce((a,b)=>a+b,0);
+  G3.judgeTotal=total;
+  const rivals=RIVALS.map(name=>({name,total:Math.round(598+Math.random()*62)}));
+  const table=[{name:G3.name,total,me:true},...rivals].sort((a,b)=>b.total-a.total);
+  G3.rank=table.findIndex(r=>r.me)+1;G3.table=table;
+  if(!P.best.g3||G3.rank<P.best.g3){P.best.g3=G3.rank;save();renderProfile();}
+  $("#stageBody").innerHTML="<h3 style='color:var(--gold)'>階段 4：7 位評審翻牌亮分</h3>"
+  +"<p style='color:var(--dim)'>「"+esc(G3.name)+"」決賽演出結束，評審逐一亮分中……</p>"
+  +"<div class='flipcards'>"+JUDGE_NAMES.map((n,i)=>"<div class='flip' id='flip"+i+"'><div class='name'>"+n+"</div><div class='num'>？</div></div>").join("")+"</div>"
+  +"<div id='judgeResult'></div>";
+  SFX.drumroll(2.2);
+  scores.forEach((s,i)=>{
+    setTimeout(()=>{
+      const el=$("#flip"+i);if(!el)return;
+      el.classList.add("reveal");el.querySelector(".num").textContent=s;SFX.ding(i);
+      if(i===scores.length-1)setTimeout(showRanking,650);
+    },500+i*520);
+  });
+}
+function showRanking(){
+  const top3=G3.rank<=3;
+  $("#judgeResult").innerHTML="<p class='feedback good' style='text-align:center'>總分 "+G3.judgeTotal+" 分！</p>"
+  +"<table class='rank'><tr><th>名次</th><th>組合</th><th>總分</th></tr>"
+  +G3.table.map((r,i)=>"<tr class='"+(r.me?"me":"")+"'><td>"+(i+1)+"</td><td>"+esc(r.name)+(r.me?"（你們）":"")+"</td><td>"+r.total+"</td></tr>").join("")+"</table>"
+  +"<div class='row center'><button class='btn primary' type='button' id='toFinal'>"+(top3?"擠進前三！進入最終決戰七票開票 🗳️":"看最終結局")+"</button></div>";
+  if(top3)SFX.cheer();
+  $("#toFinal").addEventListener("click",()=>top3?finalVote():finishG3(0));
+}
+function finalVote(){
+  const finalists=G3.table.slice(0,3);
+  const strength=finalists.map(r=>r.me?G3.meter+30:55+Math.random()*45);
+  const votes=[0,0,0];
+  for(let v=0;v<7;v++){
+    let best=0,bv=-1;
+    strength.forEach((s,i)=>{const val=s*(0.75+Math.random()*0.6);if(val>bv){bv=val;best=i;}});
+    votes[best]++;
+  }
+  G3.votes=votes[finalists.findIndex(r=>r.me)];
+  const winner=votes.indexOf(Math.max(...votes));
+  G3.champion=finalists[winner].me===true;
+  $("#stageBody").innerHTML="<h3 style='color:var(--gold)'>🗳️ 最終決戰：七票開票</h3>"
+  +"<div class='flipcards'>"+finalists.map((r,i)=>"<div class='flip'><div class='name'>"+esc(r.name)+(r.me?"（你們）":"")+"</div><div class='num' id='vote"+i+"'>0 票</div></div>").join("")+"</div>"
+  +"<div id='voteResult'></div>";
+  SFX.drumroll(2.6);
+  const order=[];
+  votes.forEach((v,i)=>{for(let k=0;k<v;k++)order.push(i);});
+  const shuffled=shuffle(order);const cur=[0,0,0];
+  shuffled.forEach((idx,i)=>{
+    setTimeout(()=>{
+      cur[idx]++;const el=$("#vote"+idx);if(el){el.textContent=cur[idx]+" 票";el.parentElement.classList.add("reveal");}
+      SFX.ding(i);
+      if(i===shuffled.length-1)setTimeout(()=>finishG3(G3.votes),800);
+    },600+i*560);
+  });
+  if(shuffled.length===0)finishG3(0);
+}
+function finishG3(votes){
+  const amateur=BACKGROUNDS[G3.bg].amateur;
+  let title,badge=null;
+  if(G3.champion&&votes===7){title="7票滿票封神";badge="漫才王者";}
+  else if(G3.champion&&amateur){title="素人奇蹟・上班族封王";badge="素人奇蹟";}
+  else if(G3.champion&&G3.order===1){title="打破第1順位魔咒";badge="漫才王者";}
+  else if(G3.champion){title="台灣漫才王者";badge="漫才王者";}
+  else if(G3.rank<=3&&G3.punCount>=3){title="諧音梗之神";badge="諧音梗之神";}
+  else if(G3.rank===2||G3.rank===3)title="差1分飲恨的無冕之王";
+  else if(G3.rank<=5)title="北中南巡演秒殺王";
+  else if(G3.meter>=70)title="卡米地傳奇";
+  else if(G3.meter<=25)title="現場結冰製造機";
+  else if(BACKGROUNDS[G3.bg].name.includes("Open Mic"))title="Open Mic 不死鳥";
+  else title="明年再戰的挑戰者";
+  const got=badge&&unlock(badge);
+  if(G3.champion)SFX.cheer();else if(G3.rank<=3)SFX.laugh();
+  const resultText=G3.champion?("冠軍！最終決戰 "+votes+" 票"):G3.rank<=3?("最終決戰 "+votes+" 票，決賽第 "+G3.rank+" 名"):("決賽第 "+G3.rank+" 名");
+  $("#stageBody").innerHTML=resultCard("台灣漫才王者模擬器",title,
+    "「"+esc(G3.name)+"」"+resultText+"，評審總分 <b>"+G3.judgeTotal+"</b>，出場順位第 "+G3.order+" 號，最終爆笑量表 <b>"+Math.round(G3.meter)+"%</b>。"+(got?"<br>🏅 解鎖徽章「"+badge+"」！":"")
+    +"<br><span style='color:var(--dim)'>結局圖鑑：7票滿票封神／打破第1順位魔咒／素人奇蹟／台灣漫才王者／諧音梗之神／差1分飲恨的無冕之王／北中南巡演秒殺王／卡米地傳奇／Open Mic 不死鳥／現場結冰製造機／明年再戰的挑戰者</span>",
+    "👑【漫才遊樂場】台灣漫才王者模擬器\n組合：「"+G3.name+"」\n"+resultText+"｜評審總分 "+G3.judgeTotal+"\n結局稱號："+title+"\n你的組合能封王嗎？");
+  bindCopy();
+}
+/* ============ 遊戲四：每日一猜 台灣漫才版 Wordle ============ */
+const ACTS=
+[{"name": "達康.come", "region": "tw", "area": "台北", "system": "魚蹦系譜", "year": 2013, "styles": ["王道對話", "毒舌諷刺"], "tags": ["劇場", "最萌身高差", "笑太夫"], "style": "王道對話・社會諷刺"}, {"name": "漫才少爺", "region": "tw", "area": "台北", "system": "漫才少爺工作室", "year": 2009, "styles": ["諧音言葉", "跨文化"], "tags": ["日本吉本", "中日混搭", "推廣"], "style": "中日混搭・諧音哏"}, {"name": "菜冠雙頭", "region": "tw", "area": "台北", "system": "魚蹦系譜", "year": 2015, "styles": ["腦洞荒謬", "後設自嘲"], "tags": ["無厘頭", "高能量", "企劃"], "style": "高能量無厘頭・後設"}, {"name": "娛人時代", "region": "tw", "area": "台北", "system": "娛人時代", "year": 2018, "styles": ["情境短劇", "即興互動"], "tags": ["短劇", "即興", "多元喜劇"], "style": "漫才＋短劇＋即興"}, {"name": "支薪好友", "region": "tw", "area": "台北", "system": "看我笑話工作室", "year": null, "styles": ["角色設定", "職場題材"], "tags": ["職場", "上班族", "看我笑話工作室"], "style": "職場設定漫才"}, {"name": "暴羅WALK", "region": "tw", "area": "台南", "system": "獨立團體", "year": 2019, "styles": ["日常觀察", "在地"], "tags": ["台南在地", "搞笑BAR漫才"], "style": "台南在地・日常觀察"}, {"name": "面白大丈夫", "region": "tw", "area": "台北", "system": "魚蹦系譜", "year": 2019, "styles": ["情境短劇", "職場題材"], "tags": ["短劇", "職男人生", "高票房"], "style": "漫才＋短劇・職場題材"}, {"name": "現點現做", "region": "tw", "area": "台北", "system": "你好漫才工作室", "year": 2016, "styles": ["腦洞荒謬", "劇場演技"], "tags": ["你好漫才工作室", "諧音哏"], "style": "荒謬高能量・劇場訓練"}, {"name": "福狸男孩", "region": "tw", "area": "台北", "system": "獨立團體", "year": 2024, "styles": ["新生代", "天然反應"], "tags": ["漫才日曜日", "新生代"], "style": "新生代・天然裝傻"}, {"name": "溱會灰", "region": "tw", "area": "台北", "system": "獨立團體", "year": null, "styles": ["台語", "女子組合"], "tags": ["台語", "女子組合"], "style": "台語漫才・女子組合"}, {"name": "任葉門", "region": "tw", "area": "台北", "system": "獨立團體", "year": null, "styles": ["日常觀察"], "tags": ["生活趣事", "恐龍"], "style": "輕鬆日常幽默"}, {"name": "巧芭達", "region": "tw", "area": "台北", "system": "看我笑話工作室", "year": null, "styles": ["養成系", "可愛活潑"], "tags": ["看我笑話工作室", "養成系"], "style": "可愛活潑・養成系"}, {"name": "又兔了", "region": "tw", "area": "台北", "system": "看我笑話工作室", "year": null, "styles": ["酒友日常"], "tags": ["看我笑話工作室"], "style": "理性酒友系"}, {"name": "好竹弋", "region": "tw", "area": "台北", "system": "看我笑話工作室", "year": null, "styles": ["節奏肢體", "高速節奏"], "tags": ["看我笑話工作室", "肢體"], "style": "肢體・急速節奏堆疊"}, {"name": "大女子集團", "region": "tw", "area": "台北", "system": "獨立團體", "year": null, "styles": ["女子組合"], "tags": ["女子組合", "女性視角"], "style": "女子組合・女性視角"}, {"name": "春雨", "region": "tw", "area": "台北", "system": "你好漫才工作室", "year": 2022, "styles": ["劇場演技", "實驗企劃"], "tags": ["劇場", "你好漫才工作室", "實驗企劃"], "style": "劇場底蘊・實驗企劃"}, {"name": "趴趴葉", "region": "tw", "area": "台北", "system": "獨立團體", "year": null, "styles": ["跨文化"], "tags": ["中歐組合", "跨文化"], "style": "中歐跨文化"}, {"name": "四角關係", "region": "tw", "area": "台北", "system": "獨立團體", "year": null, "styles": ["女子組合", "多人組合", "關係題材"], "tags": ["女子組合", "三人組合"], "style": "三人女子・關係題材"}, {"name": "惱振蛋", "region": "tw", "area": "台北", "system": "獨立團體", "year": null, "styles": ["日常觀察", "自虐日常", "腦洞荒謬"], "tags": ["女子組合", "哲學×戲劇"], "style": "哲學×戲劇・自虐日常"}, {"name": "City Pleasure", "region": "tw", "area": "台北", "system": "獨立團體", "year": 2025, "styles": ["新生代"], "tags": ["新生代"], "style": "新生代"}, {"name": "妹迪 IN TAIWAN", "region": "tw", "area": "台北", "system": "獨立團體", "year": 2024, "styles": ["台語"], "tags": ["台語漫才", "TalkTalk冠軍"], "style": "台語漫才"}, {"name": "爆秀集團", "region": "tw", "area": "台北", "system": "獨立團體", "year": null, "styles": ["節奏肢體", "劇場演技"], "tags": ["劇場", "荒誕肢體", "迷因"], "style": "劇場・荒誕肢體・迷因"}, {"name": "河岸Jump", "region": "tw", "area": "台北", "system": "獨立團體", "year": null, "styles": ["情境短劇", "音樂歌唱"], "tags": ["板橋人", "音樂喜劇"], "style": "音樂喜劇・短劇"}, {"name": "退屈俱樂部", "region": "tw", "area": "台北", "system": "獨立團體", "year": null, "styles": ["輕鬆對話"], "tags": ["輕鬆", "日文團名"], "style": "輕鬆對話"}, {"name": "感性炸彈", "region": "tw", "area": "高雄", "system": "獨立團體", "year": 2026, "styles": ["腦洞荒謬", "毒舌諷刺"], "tags": ["南部", "新生代"], "style": "黑色幽默・情境荒謬"}, {"name": "吳葉遊民", "region": "tw", "area": "台北", "system": "獨立團體", "year": null, "styles": ["日常觀察", "女子組合", "新生代"], "tags": ["女子組合", "新生代"], "style": "新生代女子・自嘲日常"}, {"name": "SK2", "region": "tw", "area": "台北", "system": "獨立團體", "year": 2025, "styles": ["即興互動"], "tags": ["單口×即興", "Open Mic"], "style": "單口×即興"}, {"name": "牙起來", "region": "tw", "area": "台北", "system": "獨立團體", "year": null, "styles": ["Open Mic", "新生代"], "tags": ["初心者", "Open Mic"], "style": "初心者・Open Mic"}, {"name": "啊吼啊吼", "region": "tw", "area": "桃園", "system": "獨立團體", "year": null, "styles": ["節奏肢體", "雙裝傻"], "tags": ["桃園樂君亭", "卡米地"], "style": "雙傻（アホ）・誇張肢體"}, {"name": "倫敦古印度", "region": "tw", "area": "台中", "system": "獨立團體", "year": null, "styles": ["音樂歌唱"], "tags": ["中部", "饒舌歌手"], "style": "饒舌×漫才"}, {"name": "家點鴨力", "region": "tw", "area": "台北", "system": "獨立團體", "year": null, "styles": ["學生校園"], "tags": ["學生×老師", "新生代"], "style": "學生×老師"}, {"name": "學長學妹", "region": "tw", "area": "高雄", "system": "獨立團體", "year": null, "styles": ["音樂歌唱", "在地"], "tags": ["高雄", "歌聲", "笑點工作室"], "style": "高雄・歌聲"}, {"name": "白日夢鑰匙", "region": "tw", "area": "台北", "system": "獨立團體", "year": null, "styles": ["節奏肢體", "日常觀察"], "tags": ["生活日常", "肢體"], "style": "日常對話・肢體"}, {"name": "東兔葵Z", "region": "tw", "area": "台北", "system": "獨立團體", "year": 2025, "styles": ["新生代"], "tags": ["新銳", "拼盤秀"], "style": "新銳・瘋狂系"}, {"name": "貓兔同籠", "region": "tw", "area": "台北", "system": "獨立團體", "year": null, "styles": ["未公開"], "tags": ["新銳"], "style": "未公開"}, {"name": "豪快キャプテン", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 2019, "styles": ["王道對話"], "tags": ["大阪", "王道しゃべくり", "吉本興業"], "style": "王道しゃべくり"}, {"name": "微笑丹尼", "region": "tw", "area": "台北", "system": "二三喜劇", "year": null, "styles": ["站立喜劇"], "tags": ["二三喜劇", "站立喜劇", "漫才塾"], "style": "站立喜劇・漫才塾・場地經營"}, {"name": "たくろう", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 2016, "styles": ["情境短劇"], "tags": ["大阪", "吉本興業"], "style": "コント漫才"}, {"name": "玩笑君子", "region": "tw", "area": "台北", "system": "獨立團體", "year": null, "styles": ["學生校園"], "tags": ["學生", "新生代", "YouTube"], "style": "學生・校園題材"}, {"name": "魚蹦興業", "region": "tw", "area": "台北", "system": "魚蹦系譜", "year": 2008, "styles": ["先行者"], "tags": ["卡米地", "系譜", "已解散", "台灣漫才源頭"], "style": "日式漫才先行者"}, {"name": "令和ロマン", "region": "jp", "area": "日本關東", "system": "吉本興業", "year": 2018, "styles": ["王道對話", "情境短劇"], "tags": ["東京", "吉本興業", "高學歷"], "style": "コント＋しゃべくり"}, {"name": "ウエストランド", "region": "jp", "area": "日本關東", "system": "タイタン", "year": 2008, "styles": ["毒舌諷刺"], "tags": ["毒舌", "タイタン"], "style": "毒舌漫才"}, {"name": "錦鯉", "region": "jp", "area": "日本關東", "system": "吉本興業", "year": 2012, "styles": ["角色設定"], "tags": ["大器晚成", "バカ漫才"], "style": "キャラ漫才"}, {"name": "マヂカルラブリー", "region": "jp", "area": "日本關東", "system": "吉本興業", "year": 2007, "styles": ["節奏肢體", "角色設定"], "tags": ["肢體", "設定漫才"], "style": "肢體・設定漫才"}, {"name": "ミルクボーイ", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 2007, "styles": ["精密構築"], "tags": ["大阪", "王道", "コーンフレーク"], "style": "システム漫才"}, {"name": "霜降り明星", "region": "jp", "area": "日本關東", "system": "吉本興業", "year": 2013, "styles": ["高速節奏"], "tags": ["年輕", "勢頭"], "style": "ボケ連発・高速吐槽"}, {"name": "とろサーモン", "region": "jp", "area": "日本關東", "system": "吉本興業", "year": 2002, "styles": ["情境短劇", "角色設定"], "tags": ["毒舌", "吉本興業"], "style": "キャラ・對話コント"}, {"name": "銀シャリ", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 2005, "styles": ["王道對話", "諧音言葉"], "tags": ["大阪", "王道", "言葉遊び"], "style": "王道大阪しゃべくり・言葉遊び"}, {"name": "トレンディエンジェル", "region": "jp", "area": "日本關東", "system": "吉本興業", "year": 2004, "styles": ["音樂歌唱", "自虐日常"], "tags": ["禿頭哏", "吉本興業"], "style": "自虐・歌／饒舌哏"}, {"name": "笑い飯", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 2000, "styles": ["雙裝傻"], "tags": ["奈良", "ダブルボケ"], "style": "ダブルボケ（雙裝傻）"}, {"name": "パンクブーブー", "region": "jp", "area": "日本九州", "system": "吉本興業", "year": 2001, "styles": ["情境短劇"], "tags": ["福岡", "吉本興業"], "style": "コント漫才・誤會推進"}, {"name": "NON STYLE", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 2000, "styles": ["情境短劇", "高速節奏"], "tags": ["大阪", "吉本興業"], "style": "高節奏コント・ボケ連発"}, {"name": "サンドウィッチマン", "region": "jp", "area": "日本東北", "system": "吉本興業", "year": 1998, "styles": ["情境短劇", "日常觀察"], "tags": ["仙台", "敗者復活", "コント漫才"], "style": "コント漫才・日常角色"}, {"name": "チュートリアル", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 1998, "styles": ["王道對話", "腦洞荒謬"], "tags": ["京都", "妄想漫才"], "style": "妄想しゃべくり"}, {"name": "ブラックマヨネーズ", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 1998, "styles": ["王道對話", "毒舌諷刺"], "tags": ["大阪", "吉本興業"], "style": "對話しゃべくり・負能量"}, {"name": "アンタッチャブル", "region": "jp", "area": "日本關東", "system": "人力舎", "year": 1994, "styles": ["即興互動", "高速節奏"], "tags": ["東京", "人力舎"], "style": "高速即興"}, {"name": "フットボールアワー", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 1999, "styles": ["角色設定", "精密構築"], "tags": ["大阪", "吉本興業"], "style": "精密構築・設定漫才"}, {"name": "ますだおかだ", "region": "jp", "area": "日本關西", "system": "松竹藝能", "year": 1993, "styles": ["毒舌諷刺", "王道對話"], "tags": ["大阪", "松竹芸能"], "style": "正統漫才・毒舌"}, {"name": "中川家", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 1992, "styles": ["王道對話", "模仿"], "tags": ["大阪", "兄弟", "吉本興業"], "style": "王道しゃべくり・模仿"}, {"name": "真空ジェシカ", "region": "jp", "area": "日本關東", "system": "人力舎", "year": 2011, "styles": ["情境短劇", "腦洞荒謬"], "tags": ["東京", "人力舎", "設定漫才"], "style": "シュール・超現實コント"}, {"name": "ちゃんぴおんず", "region": "jp", "area": "日本關東", "system": "吉本興業", "year": 2021, "styles": ["節奏肢體"], "tags": ["敗者復活", "吉本興業"], "style": "リズム哏・肢體"}, {"name": "ドンデコルテ", "region": "jp", "area": "日本關東", "system": "吉本興業", "year": 2019, "styles": ["王道對話"], "tags": ["東京"], "style": "正統しゃべくり"}, {"name": "エバース", "region": "jp", "area": "日本關東", "system": "吉本興業", "year": 2016, "styles": ["王道對話", "腦洞荒謬"], "tags": ["東京", "吉本興業"], "style": "雜談しゃべくり・詭辯"}, {"name": "バッテリィズ", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 2017, "styles": ["王道對話", "天然反應"], "tags": ["大阪", "吉本興業"], "style": "しゃべくり・天然反應"}, {"name": "さや香", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 2014, "styles": ["王道對話", "音樂歌唱"], "tags": ["大阪", "吉本興業"], "style": "高張力しゃべくり・歌哏"}, {"name": "かまいたち", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 2004, "styles": ["王道對話"], "tags": ["大阪", "吉本興業", "綜藝台柱"], "style": "正統しゃべくり"}, {"name": "ジャルジャル", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 2003, "styles": ["腦洞荒謬", "雙裝傻"], "tags": ["大阪", "吉本興業", "コント"], "style": "ダブルボケ・シュール"}, {"name": "ナイツ", "region": "jp", "area": "日本關東", "system": "マセキ芸能社", "year": 2000, "styles": ["諧音言葉", "高速節奏"], "tags": ["東京", "マセキ", "言葉遊び"], "style": "言葉遊び・ボケ連発"}, {"name": "オードリー", "region": "jp", "area": "日本關東", "system": "人力舎", "year": 2000, "styles": ["角色設定", "錯位反應"], "tags": ["東京", "人力舎"], "style": "キャラ・ズレ漫才"}, {"name": "ダウンタウン", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 1982, "styles": ["王道對話", "情境短劇", "綜藝文法"], "tags": ["大阪", "吉本興業", "NSC1期"], "style": "しゃべくり・コント・綜藝文法"}, {"name": "麒麟", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 1997, "styles": ["王道對話"], "tags": ["大阪", "吉本興業", "NSC20期"], "style": "王道しゃべくり・低音裝傻"}, {"name": "千鳥", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 2000, "styles": ["酒友日常"], "tags": ["岡山", "吉本興業", "NSC21期"], "style": "酒場裝傻・強烈吐槽"}, {"name": "博多華丸・大吉", "region": "jp", "area": "日本九州", "system": "吉本興業", "year": 1990, "styles": ["慢節奏留白", "自虐日常", "地方起家"], "tags": ["福岡", "吉本興業", "地方起家"], "style": "地方起家・慢節奏自虐"}, {"name": "POISON GIRL BAND", "region": "jp", "area": "日本關東", "system": "吉本興業", "year": 2000, "styles": ["腦洞荒謬"], "tags": ["東京", "吉本興業", "詭辯"], "style": "詭辯・正經胡說八道"}, {"name": "ザ・プラン9", "region": "jp", "area": "日本關西", "system": "吉本興業", "year": 2001, "styles": ["腦洞荒謬", "多人組合", "實驗企劃"], "tags": ["大阪", "吉本興業", "多人漫才"], "style": "多人漫才・不条理實驗"}, {"name": "トータルテンボス", "region": "jp", "area": "日本關東", "system": "吉本興業", "year": 1997, "styles": ["王道對話", "高速節奏"], "tags": ["東京", "吉本興業"], "style": "王道高速攻防"}, {"name": "スリムクラブ", "region": "jp", "area": "日本沖繩", "system": "吉本興業", "year": 2005, "styles": ["慢節奏留白"], "tags": ["沖繩", "吉本興業", "慢節奏"], "style": "慢節奏・冷調・留白"}, {"name": "東京03", "region": "jp", "area": "日本關東", "system": "人力舎", "year": 2003, "styles": ["情境短劇", "多人組合", "劇場演技"], "tags": ["東京", "人力舎", "コント"], "style": "三人コント・劇本演技"}, {"name": "ラランド", "region": "jp", "area": "日本關東", "system": "獨立團體", "year": 2014, "styles": ["素人出身", "串流時代"], "tags": ["東京", "フリー", "素人出身"], "style": "素人出身・串流時代"}, {"name": "ランジャタイ", "region": "jp", "area": "日本關東", "system": "グレープカンパニー", "year": 2007, "styles": ["即興互動", "腦洞荒謬"], "tags": ["東京", "グレープカンパニー", "不条理"], "style": "不条理・怪奇・即興暴走"}];
+let G4=null;
+function startG4(){
+  $("#gameRoot").innerHTML=stageHead("🔤 每日一猜：台灣漫才版","每天一組神秘漫才組合，六次機會猜出來。每次猜測會給你五個線索：活躍地區、所屬體系、成立年份、漫才流派、風格標籤。綠色命中、黃色接近、灰色不對。");
+  $("#stageBody").innerHTML=
+   "<div class='row' style='margin-top:0'><span class='switch' id='modeSwitch'>"
+  +"<button type='button' data-mode='tw' class='on'>🇹🇼 台灣漫才模式（38組）</button>"
+  +"<button type='button' data-mode='mix'>🌏 台日混合模式（80組）</button>"
+  +"<button type='button' data-mode='jp'>🇯🇵 日本漫才模式（42組）</button></span></div>"
+  +"<div class='row'><button class='btn primary' type='button' id='dailyWordle'>📅 今日挑戰</button>"
+  +"<button class='btn' type='button' id='practiceWordle'>🎲 練習模式（隨機）</button></div>"
+  +"<div id='wordleArea'></div>";
+  let mode="tw";
+  document.querySelectorAll("#modeSwitch button").forEach(b=>b.addEventListener("click",()=>{
+    mode=b.dataset.mode;
+    document.querySelectorAll("#modeSwitch button").forEach(x=>x.classList.toggle("on",x===b));
+    SFX.ding(2);
+  }));
+  const pool=()=>mode==="tw"?ACTS.filter(a=>a.region==="tw"):mode==="jp"?ACTS.filter(a=>a.region==="jp"):ACTS;
+  $("#dailyWordle").addEventListener("click",()=>{
+    const p=pool();const rnd=seedRand("wordle-"+mode+"-"+todayStr());
+    newWordle(p[Math.floor(rnd()*p.length)],p,mode,true);
+  });
+  $("#practiceWordle").addEventListener("click",()=>{
+    const p=pool();newWordle(pick(p),p,mode,false);
+  });
+}
+function newWordle(answer,pool,mode,daily){
+  G4={answer,pool,mode,daily,guesses:[],done:false};
+  $("#wordleArea").innerHTML=
+   "<p style='color:var(--dim)'>"+(daily?"📅 今日挑戰（"+todayStr()+"）":"🎲 練習模式")+"｜"+(mode==="tw"?"台灣漫才模式":mode==="jp"?"日本漫才模式":"台日混合模式")+"｜剩餘機會 <b id='triesLeft'>6</b> 次</p>"
+  +"<div class='datalistwrap'><input type='text' id='guessInput' list='actList' placeholder='輸入組合名稱搜尋（例：達康、暴羅、たくろう）' autocomplete='off'>"
+  +"<datalist id='actList'>"+pool.map(a=>"<option value='"+esc(a.name)+"'>").join("")+"</datalist>"
+  +"<button class='btn primary' type='button' id='guessBtn'>猜！</button></div>"
+  +"<div id='suggestBox' class='row'></div>"
+  +"<p class='feedback' id='wordleMsg'></p>"
+  +"<div class='tiles' id='tiles'></div><div id='wordleEnd'></div>";
+  const input=$("#guessInput");
+  input.addEventListener("input",()=>{
+    const v=input.value.trim().toLowerCase();
+    const box=$("#suggestBox");
+    if(!v){box.innerHTML="";return;}
+    const hits=pool.filter(a=>a.name.toLowerCase().includes(v)&&!G4.guesses.some(g=>g.name===a.name)).slice(0,8);
+    box.innerHTML=hits.map(a=>"<button class='btn' type='button' data-sug='"+esc(a.name)+"'>"+esc(a.name)+"</button>").join("");
+    box.querySelectorAll("[data-sug]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.sug;box.innerHTML="";input.focus();}));
+  });
+  const submit=()=>{
+    if(G4.done)return;
+    const v=input.value.trim();
+    const act=pool.find(a=>a.name===v)||pool.find(a=>a.name.toLowerCase()===v.toLowerCase());
+    const msg=$("#wordleMsg");
+    if(!act){msg.className="feedback bad";msg.textContent="⚠️ 請從清單選一組組合（輸入關鍵字會有提示按鈕）。";SFX.buzz();return;}
+    if(G4.guesses.some(g=>g.name===act.name)){msg.className="feedback bad";msg.textContent="⚠️ 「"+act.name+"」已經猜過了，換一組吧。";SFX.buzz();return;}
+    msg.textContent="";input.value="";$("#suggestBox").innerHTML="";
+    guessWordle(act);
+  };
+  $("#guessBtn").addEventListener("click",submit);
+  input.addEventListener("keydown",e=>{if(e.key==="Enter")submit();});
+  input.focus();
+}
+function clueTiles(g,a){
+  const tiles=[];
+  tiles.push({label:"活躍地區",value:g.area,state:g.area===a.area?"g":"grey"});
+  tiles.push({label:"所屬體系",value:g.system,state:g.system===a.system?"g":"grey"});
+  if(g.year&&a.year){
+    const diff=Math.abs(g.year-a.year);
+    tiles.push({label:"成立年份",value:g.year+(g.year===a.year?"":a.year<g.year?" ⬆️正解更早":" ⬇️正解更晚"),state:diff===0?"g":diff<=3?"y":"grey"});
+  }else{
+    tiles.push({label:"成立年份",value:g.year?g.year:"未公開",state:"grey"});
+  }
+  const styleHit=g.styles.filter(s=>a.styles.includes(s)).length;
+  tiles.push({label:"漫才流派",value:g.styles.join("・"),state:styleHit===g.styles.length&&styleHit===a.styles.length?"g":styleHit>0?"y":"grey"});
+  const tagHit=g.tags.filter(s=>a.tags.includes(s)).length;
+  tiles.push({label:"風格標籤",value:g.tags.join("、"),state:tagHit>0?"g":"grey"});
+  return tiles;
+}
+function guessWordle(act){
+  const a=G4.answer;
+  const tiles=clueTiles(act,a);
+  G4.guesses.push({name:act.name,tiles});
+  const win=act.name===a.name;
+  $("#tiles").innerHTML=G4.guesses.map(gr=>
+    "<div class='guessrow'><div class='gname'>"+esc(gr.name)+(gr.name===a.name?" 🎉":"")+"</div><div class='feat'>"
+    +gr.tiles.map(t=>"<span class='"+(t.state==="g"?"g":t.state==="y"?"y":"")+"'>"+t.label+"："+esc(t.value)+"</span>").join("")
+    +"</div></div>").join("");
+  $("#triesLeft").textContent=6-G4.guesses.length;
+  if(win){SFX.bell();setTimeout(()=>SFX.cheer(),200);finishWordle(true);}
+  else if(G4.guesses.length>=6){SFX.cold();finishWordle(false);}
+  else{
+    const greens=tiles.filter(t=>t.state==="g").length;
+    SFX.ding(greens);
+    const msg=$("#wordleMsg");msg.className="feedback";
+    msg.textContent=greens>=3?"🔥 很接近了！"+greens+" 個線索命中，縮小範圍！":greens>=1?"👀 有 "+greens+" 個線索命中，繼續推理。":"🥶 全灰，換個方向想想。";
+  }
+}
+function finishWordle(win){
+  G4.done=true;const a=G4.answer;
+  P.wordle=P.wordle||{wins:0,plays:0};
+  P.wordle.plays++;
+  if(win){P.wordle.wins++;if(G4.guesses.length<=3)unlock("每日一猜達人");}
+  save();renderProfile();
+  const emoji=G4.guesses.map(gr=>gr.tiles.map(t=>t.state==="g"?"🟩":t.state==="y"?"🟨":"⬛").join("")).join("\n");
+  const share="🔤【漫才遊樂場】每日一猜："+(G4.mode==="tw"?"台灣漫才模式":G4.mode==="jp"?"日本漫才模式":"台日混合模式")
+    +(G4.daily?"（"+todayStr()+"）":"（練習）")+"\n"+(win?G4.guesses.length+"/6 猜中！":"X/6 沒猜中…")+"\n"+emoji+"\n你猜得出今天的神秘組合嗎？";
+  $("#wordleEnd").innerHTML=
+   "<div class='result'><h3>"+(win?"🎉 猜中了！":"😭 答案揭曉")+"</h3>"
+  +"<div class='score' style='font-size:38px'>"+esc(a.name)+"</div>"
+  +"<p>"+(a.region==="tw"?"🇹🇼 台灣":"🇯🇵 日本")+"｜活躍地區："+esc(a.area)+"｜體系："+esc(a.system)+"｜成立："+(a.year?a.year+" 年":"未公開")+"<br>流派："+esc(a.style)+"<br>標籤："+esc(a.tags.join("、"))+"</p>"
+  +"<textarea readonly id='shareText'>"+esc(share)+"</textarea>"
+  +"<div class='row center'><button class='btn primary' type='button' id='copyBtn'>📋 複製 Emoji 戰績方塊</button>"
+  +"<a class='btn' style='text-decoration:none' href='index.html#"+(a.region==="tw"?"taiwan":"japan")+"'>📖 前往圖鑑看完整介紹</a>"
+  +"<button class='btn' type='button' onclick='startG4()'>再玩一局</button></div></div>";
+  bindCopy();
+  if(win)bigWord("猜中啦！",1200);
+}
+/* ============ 啟動 ============ */
+updateSoundBtn();
+touchStreak();
+showMenu();
+</script>
+</body>
+</html>
