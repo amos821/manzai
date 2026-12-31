@@ -265,7 +265,7 @@ table.rank tr:nth-child(2){animation-delay:.05s}table.rank tr:nth-child(3){anima
 .g3grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:14px}
 .g3field{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
 .g3field>span:first-child{display:block;color:var(--gold);font-weight:800;margin-bottom:8px;font-size:14px}
-.g3inrow{display:flex;gap:8px}.g3inrow input{flex:1;min-width:0;background:#000;color:#fff;border:2px solid var(--line);border-radius:10px;padding:10px;font-size:16px;font-family:inherit}
+.g3inrow{display:flex;gap:8px}.g3inrow select{flex:1;min-width:0;max-width:100%;background:#000;color:#fff;border:2px solid var(--gold);border-radius:10px;padding:10px;font-size:16px;font-family:inherit;cursor:pointer}.g3inrow select:focus{outline:2px solid #fff;outline-offset:1px}.g3inrow optgroup{background:#1a1408;color:var(--gold)}.g3inrow option{background:#000;color:#fff}
 .g3inrow .btn{padding:8px 10px;font-size:13px;white-space:nowrap}
 .g3stage{margin-top:18px;background:radial-gradient(ellipse 80% 50% at 50% 0,rgba(255,212,0,.22),transparent 60%),linear-gradient(180deg,#5d0a10,#1a0205);border:2px solid var(--gold);border-radius:20px;padding:20px 16px}
 .g3stage h3{text-align:center;color:var(--gold);margin:4px 0 14px;font-size:clamp(18px,4vw,26px)}
@@ -1163,7 +1163,7 @@ const WORDBANK={
 const ALLWORDS=Object.values(WORDBANK).flat();
 WORDBANK.milkA=[...WORDBANK.food,"微糖去冰珍奶","早餐店大冰奶","冬瓜茶","木瓜牛奶",...WORDBANK.appliance,...WORDBANK.sport,...WORDBANK.animal,"機車","腳踏車","公車",...WORDBANK.item,...WORDBANK.place,...WORDBANK.person,"房東的良心"];
 WORDBANK.thingPlus=[...WORDBANK.item,...WORDBANK.appliance,...WORDBANK.sport];
-/* ---- 詞類分類器：先查詞庫標籤，再用關鍵字/字尾規則判斷使用者自填詞 ---- */
+/* ---- 詞類分類器：先查詞庫標籤，再用關鍵字/字尾規則判斷（選詞制後主要服務詞庫詞與內部邏輯） ---- */
 const WORD_CAT_OVERRIDE={"會說話的狗":"animal","房東的良心":"abstract","發票中兩百塊":"abstract","漫才少爺的嗨嗨嗨嗨雅塔剌嗨":"action","冷面反問OK嗎":"action","五顆地瓜":"food","全聯福利熊":"item","阿嬤的腳踏車":"vehicle","微糖去冰珍奶":"drink","早餐店大冰奶":"drink","機車鑰匙":"item","木瓜牛奶":"drink","電風扇遙控器":"item","椅子推進器":"item"};
 const BANK_CAT={};Object.keys(WORDBANK).forEach(c=>{if(c==="milkA"||c==="thingPlus")return;WORDBANK[c].forEach(w=>{if(!(w in BANK_CAT))BANK_CAT[w]=c;});});
 function classifyWord(raw){
@@ -1171,16 +1171,37 @@ function classifyWord(raw){
   if(WORD_CAT_OVERRIDE[w])return WORD_CAT_OVERRIDE[w];
   if(BANK_CAT[w])return BANK_CAT[w];
   const has=(...ks)=>ks.some(k=>w.includes(k));
-  if(has("良心","夢想","回憶","青春","自由","愛情","面子","尊嚴","運氣","緣分","壓力","快樂","悲傷","希望","秘密","承諾","信任","勇氣","耐心","節操","下限","智商","情商","存在感","儀式感","幸福感","安全感","責任感","幽默感","人生","時間","命運","靈魂","自尊","底線","原則","感覺","心情","情緒","想法","念頭","回憶殺"))return"abstract";
-  if(has("健身房","球場","游泳池","泳池","體育館","運動場","棒球場","籃球場","羽球場","網球場","足球場"))return"place";
-  if(has("冰箱","洗衣機","冷氣","電風扇","微波爐","氣炸鍋","掃地機器人","除濕機","電視","烤箱","電鍋","熱水器","烘衣機","洗碗機","空氣清淨機","電磁爐","果汁機","吸塵器","冷凍櫃","電暖器","除濕","家電","吹風機","電熨斗","咖啡機","豆漿機","麵包機","電水壺","熱水瓶"))return"appliance";
+  const ends=(...ks)=>ks.some(k=>w.endsWith(k));
+  /* 所有格：X的廁所／X的陽台是地點，X的兒子是人物，X的良心是抽象，X的腳踏車是交通工具
+     ——看「的」後面的名詞，不看前面的主人 */
+  const poss=w.match(/的([^的]+)$/);
+  if(poss){
+    const tail=poss[1];
+    if(/^(廁所|洗手間|浴室|陽台|客廳|廚房|房間|臥室|門口|走廊|樓梯|電梯|手扶梯|停車場|辦公室|教室|宿舍|套房|公寓|大樓|店|攤位|攤|家|屋|房|院子|庭院|頂樓|地下室|倉庫|工廠|公司|學校|醫院|餐廳|咖啡廳|市場|夜市|公園|廣場|車站|機場|月台|路口|天橋|地下道|攤販區)$/.test(tail))return"place";
+    if(/^(兒子|女兒|鄰居|秘書|老婆|老公|媽媽|爸爸|朋友|同事|老闆|房東|阿嬤|阿公|哥哥|姊姊|弟弟|妹妹|孫子|孫女|學生|老師|助理|司機|管家|保鑣|經紀人|女友|男友|小孩|嬰兒|兒|女)$/.test(tail))return"person";
+    if(/^(良心|夢想|面子|尊嚴|節操|下限|智商|情商|存在感|儀式感|幸福感|安全感|責任感|幽默感|自尊|底線|原則|秘密|承諾|信任|勇氣|耐心|運氣|緣分|壓力|希望|青春|回憶|自由|愛情|靈魂|命運|人生|時間|心情|情緒|想法|念頭|感覺)$/.test(tail))return"abstract";
+    if(/^(狗|貓|鴿子|八哥|金魚|松鼠|柴犬|鸚鵡|烏龜|壁虎|兔子|倉鼠|熊貓|企鵝|鳥|魚|寵物)$/.test(tail))return"animal";
+    if(/^(機車|汽車|公車|火車|高鐵|腳踏車|自行車|計程車|貨車|卡車|飛機|遊艇|電動車|摩托車|轎車|跑車|警車|救護車|消防車|垃圾車|輪椅|嬰兒車|滑板車)$/.test(tail))return"vehicle";
+    if(/^(冰箱|洗衣機|冷氣|電風扇|微波爐|氣炸鍋|掃地機器人|除濕機|電視|烤箱|電鍋|熱水器|烘衣機|洗碗機|空氣清淨機|電磁爐|果汁機|吸塵器|吹風機|咖啡機)$/.test(tail))return"appliance";
+  }
+  if(has("良心","夢想","面子","尊嚴","節操","下限","智商","情商","存在感","儀式感","幸福感","安全感","責任感","幽默感","自尊","底線","原則","秘密","承諾","信任","勇氣","耐心","運氣","緣分","壓力","希望","青春","回憶","自由","愛情","靈魂","命運","人生","時間","心情","情緒"))return"abstract";
+  if(ends("麵線","奶茶","珍奶","果汁","汁","冬瓜茶","青草茶","檸檬水","豆漿","咖啡","拿鐵","可可"))return ends("麵線")?"food":"drink";
+  if(/^活/.test(w)&&has("蟹","蝦","魚","雞","鴨","豬","牛","羊"))return"animal";
+  /* 強地點字尾優先：牛肉麵店是地點不是食物、咖啡廳是地點不是飲料、公車站是地點不是交通工具、
+     動物園是地點不是動物、飯店是地點（飯字不算食物）、包廂是地點 */
+  if(ends("廁所","洗手間","浴室","陽台","客廳","廚房","房間","臥室","門口","走廊","樓梯","電梯","手扶梯","停車場","辦公室","教室","宿舍","套房","公寓","大樓","百貨","商場","賣場","市場","夜市","公園","廣場","車站","機場","學校","大學","醫院","診所","藥局","餐廳","咖啡廳","便利商店","超商","全聯","家樂福","好市多","飯店","旅館","民宿","溫泉","沙灘","海邊","月台","月臺","路口","天橋","地下道","圖書館","博物館","動物園","植物園","電影院","劇場","舞台","後台","加油站","派出所","消防局","郵局","銀行","健身房","游泳池","泳池","體育館","運動場","球場","操場","茶水間","包廂","涼亭","燈塔","漁港","海港","大橋","寺廟","廟","宮","寺","塔","橋","港","館","園","場","樓","站","店","攤","亭","行","局","院","校","廳","間","房","區","市","縣","鄉","鎮","村","島","線","路","街","巷","頂樓","地下室","倉庫","工廠","公司","森林","河邊","湖邊","山上","山頂","淡水","阿里山","日月潭")||has("101"))return"place";
+  /* 人物字尾：711店員／早餐店阿姨／廟公／店長是人物（店字在中間不算地點） */
+  if(ends("阿姨","叔叔","伯伯","阿伯","阿公","阿嬤","奶奶","爺爺","老闆","房東","店員","主管","老師","教授","同學","朋友","鄰居","里長","廟公","師傅","教練","外送員","站務員","警察","醫生","護士","司機","客人","路人","妹妹","哥哥","姊姊","弟弟","女友","男友","老婆","老公","小孩","嬰兒","阿婆","大嬸","小哥","小姐","先生","太太","總裁","董事長","經理","同事","學長","學妹","學弟","學姐","媽媽","爸爸","兒子","女兒","秘書","助理","管家","保鑣","經紀人","廚師","主廚","店長","員工","學生","選手","裁判","歌手","演員","作家","畫家","攤販","觀眾","粉絲","明星","阿媽","阿爸"))return"person";
+  if(has("良心","夢想","回憶","青春","自由","愛情","面子","尊嚴","運氣","緣分","壓力","快樂","悲傷","希望","秘密","承諾","信任","勇氣","耐心","節操","下限","智商","情商","存在感","儀式感","幸福感","安全感","責任感","幽默感","人生","時間","命運","靈魂","自尊","底線","原則","感覺","心情","情緒","想法","念頭"))return"abstract";
+  if(has("冰箱","洗衣機","冷氣","電風扇","微波爐","氣炸鍋","掃地機器人","除濕機","電視","烤箱","電鍋","熱水器","烘衣機","洗碗機","空氣清淨機","電磁爐","果汁機","吸塵器","冷凍櫃","電暖器","家電","吹風機","電熨斗","咖啡機","豆漿機","麵包機","電水壺","熱水瓶"))return"appliance";
+  /* 食物在動物之前：雞排／牛肉麵／豬腳／烤雞／雞蛋是食物不是動物；馬鈴薯不是馬 */
+  if(has("豆腐","豆干","雞排","鹽酥雞","滷肉飯","蚵仔煎","胡椒餅","芒果冰","鳳梨酥","太陽餅","蔥抓餅","牛肉麵","肉圓","碗粿","豆花","車輪餅","地瓜","馬鈴薯","芋頭","玉米","南瓜","冬瓜","絲瓜","苦瓜","西瓜","蘋果","香蕉","芒果","鳳梨","草莓","葡萄","橘子","檸檬","番茄","高麗菜","青菜","雞蛋","茶葉蛋","牛奶糖","大腸包小腸","便當","水餃","鍋貼","包子","饅頭","吐司","漢堡","薯條","披薩","壽司","拉麵","火鍋","燒烤","烤肉","烤雞","香腸","米糕","油飯","粽子","湯圓","剉冰","冰淇淋","蛋糕","布丁","餅乾","糖果","巧克力","泡麵","炒飯","炒麵","麵線","肉羹","排骨","豬腳","雞腿","鴨肉","鵝肉","海鮮","生魚片","蝦","蟹","蛤蜊","蚵仔","花枝","魷魚","章魚","飯糰","三明治","蛋餅","蘿蔔糕","燒餅","油條","稀飯","粥","湯","麵","飯","餅","糕","酥","餃","冰","茶凍","仙草","愛玉","粉圓","珍珠","芋圓","雞蛋糕","紅豆餅","蔥油餅","韭菜盒","水煎包","小籠包","蒸餃","燒賣","腸粉","河粉","米粉","冬粉","烏龍麵","義大利麵"))return"food";
+  if(has("珍奶","奶茶","咖啡","紅茶","綠茶","烏龍","豆漿","牛奶","果汁","啤酒","可樂","汽水","冰奶","拿鐵","美式","手搖","飲料","冬瓜茶","青草茶","楊桃汁","木瓜牛奶","西瓜汁","檸檬水","可可","抹茶"))return"drink";
+  if(has("狗","貓","鳥","魚","鴿","鼠","兔","雞","鴨","鵝","豬","牛","羊","馬","龜","蛇","蛙","熊貓","松鼠","壁虎","鸚鵡","八哥","柴犬","橘貓","金魚","長頸鹿","大象","獅子","老虎","猴子","蝴蝶","蜜蜂","螞蟻","蜘蛛","企鵝","動物","寵物"))return"animal";
+  if(has("滑板車"))return"vehicle";
   if(has("棒球","籃球","羽球","桌球","網球","足球","排球","慢跑","跑步","游泳","健身","瑜珈","爬山","馬拉松","舉重","拳擊","滑板","衝浪","釣魚","運動","體操","射箭","擊劍","柔道","跆拳道","空手道","登山","露營","潛水","滑雪","溜冰","保齡球","高爾夫","撞球","躲避球","跳繩","伏地挺身","深蹲","重訓","有氧","飛輪","攀岩","泛舟","划船","騎馬"))return"sport";
-  if(has("媽","爸","阿姨","叔叔","伯伯","阿伯","阿公","阿嬤","奶奶","爺爺","老闆","房東","店員","主管","老師","教授","同學","朋友","鄰居","里長","廟公","師傅","教練","外送員","站務員","警察","醫生","護士","司機","客人","路人","妹妹","哥哥","姊姊","弟弟","女友","男友","老婆","老公","小孩","嬰兒","阿婆","大嬸","小哥","小姐","先生","太太","阿伯","總裁","董事長","經理","同事","學長","學妹","學弟","學姐"))return"person";
-  if(has("珍奶","奶茶","咖啡","紅茶","綠茶","烏龍","豆漿","牛奶","果汁","啤酒","可樂","汽水","冰奶","拿鐵","美式","手搖","飲料","冬瓜茶","青草茶","楊桃汁","木瓜牛奶","西瓜汁","檸檬水","湯圓湯"))return"drink";
-  if(has("豆腐","雞排","鹽酥雞","滷肉飯","蚵仔煎","胡椒餅","芒果冰","鳳梨酥","太陽餅","蔥抓餅","牛肉麵","肉圓","碗粿","豆花","車輪餅","地瓜","大腸包小腸","便當","水餃","鍋貼","包子","饅頭","吐司","漢堡","薯條","披薩","壽司","拉麵","火鍋","燒烤","烤肉","香腸","米糕","油飯","粽子","湯圓","剉冰","冰淇淋","蛋糕","布丁","餅乾","糖果","巧克力","泡麵","炒飯","炒麵","麵線","肉羹","排骨","豬腳","雞腿","鴨肉","鵝肉","海鮮","蝦","蟹","蛤蜊","蚵仔","花枝","魷魚","章魚","便當","飯糰","三明治","蛋餅","蘿蔔糕","燒餅","油條","豆漿","稀飯","粥","湯","麵","飯","餅","糕","酥","餃","包","冰","茶凍","仙草","愛玉","粉圓","珍珠","芋圓","地瓜球","雞蛋糕","紅豆餅","蔥油餅","韭菜盒","水煎包","小籠包","蒸餃","燒賣","腸粉","河粉","米粉","冬粉","烏龍麵","義大利麵"))return"food";
-  if(has("狗","貓","鳥","魚","鴿","鼠","兔","雞","鴨","鵝","豬","牛","羊","馬","龜","蛇","蛙","熊貓","松鼠","壁虎","鸚鵡","八哥","柴犬","橘貓","金魚","動物","寵物"))return"animal";
-  if(has("機車","汽車","公車","捷運列車","火車","高鐵","腳踏車","自行車","計程車","貨車","卡車","飛機","船","遊艇","滑板車","電動車","摩托車","轎車","休旅車","跑車","警車","救護車","消防車","垃圾車","推車","輪椅","嬰兒車"))return"vehicle";
-  if(has("車廂","站","線","路","街","店","市","場","區","館","院","校","園","廟","宮","寺","橋","港","機場","車站","市場","夜市","公園","廣場","客廳","廚房","廁所","陽台","頂樓","地下室","辦公室","教室","宿舍","套房","公寓","大樓","百貨","超商","便利商店","全聯","家樂福","好市多","健身房","圖書館","醫院","診所","銀行","郵局","派出所","消防局","海邊","山上","河邊","湖邊","森林","沙灘","溫泉","民宿","飯店","旅館","餐廳","咖啡廳","酒吧","KTV","電影院","劇場","舞台","後台","停車場","加油站","待轉區","手扶梯","電梯","樓梯","走廊","門口","櫃檯","攤位","攤販","福利社","茶水間","包廂","煎台","魚攤","鏡子前","微波區"))return"place";
+  if(has("機車","汽車","公車","捷運列車","火車","高鐵","腳踏車","自行車","計程車","貨車","卡車","飛機","船","遊艇","電動車","摩托車","轎車","休旅車","跑車","警車","救護車","消防車","垃圾車","推車","輪椅","嬰兒車"))return"vehicle";
+  if(has("車廂","待轉區","櫃檯","攤位","福利社","煎台","魚攤","鏡子前","微波區","客廳","廚房","廁所","陽台","頂樓","地下室","辦公室","教室","宿舍","套房","公寓","大樓","百貨","超商","便利商店","全聯","家樂福","好市多","圖書館","醫院","診所","銀行","郵局","派出所","消防局","海邊","山上","河邊","湖邊","森林","沙灘","溫泉","民宿","飯店","旅館","餐廳","咖啡廳","酒吧","KTV","電影院","劇場","舞台","後台","停車場","加油站","手扶梯","電梯","樓梯","走廊","門口"))return"place";
   if(/^(去|在|把|對|跟|用|假裝|突然|半夜|排隊|幫|數|吵|保護|按掉|狂奔|微波|點餐|拍照|練|推|喊|問|吃|喝|買|賣|看|聽|唱|跳|跑|走|睡|哭|笑)/.test(w)&&w.length>=3)return"action";
   if(has("開心","難過","生氣","害怕","緊張","尷尬","心虛","得意","感動","崩潰","慌張","幸福","無奈","驕傲","冷靜","認真","心跳","冒汗","泛淚","打結","冒泡"))return"emotion";
   if(/^[一二三四五六七八九十百千兩半\d]+(顆|隻|個|打|排|箱|張|串|籃|份|碗|杯|瓶|盒|包|袋|台|輛|件|條|塊|片|根|支|本|雙|對|組|套|疊|堆)$/.test(w))return"quantity";
@@ -1237,7 +1258,7 @@ function placeSubtype(w){
   w=String(w||"");
   const has=(...ks)=>ks.some(k=>w.includes(k));
   if(has("手扶梯","電梯","樓梯","車廂","待轉區","走廊","閘門","月台","月臺","自由座","通道","路口","斑馬線","天橋","地下道"))return"transit";
-  if(has("廁所門口","微波區","煎台前","鏡子前","櫃檯","門口","陽台"))return"tiny";
+  if(has("廁所","洗手間","浴室","微波區","煎台前","鏡子前","櫃檯","門口","陽台"))return"tiny";
   if(has("客廳","套房","頂樓加蓋","宿舍","廚房","地下室","房間","臥室","公寓","家裡","我家"))return"home";
   if(has("公園","廣場","河濱","海邊","山上","廟口","沙灘","森林","河邊","湖邊","操場","頂樓"))return"outdoor";
   if(has("夜市","攤位","全聯","便利商店","超商","市場","魚攤","福利社","百貨","家樂福","好市多","餐廳","熱炒","KTV","茶水間","店","攤","商場","賣場","超市","菜市場"))return"shop";
@@ -1409,6 +1430,54 @@ function milkBuild(v){
    形式依主角類別分流：人物→州長式隆重介紹、家電→產品發表會、食物→美食評審、
    運動→體育主播、動物→紀錄片旁白、地點→觀光大使、交通工具→車展、抽象→學術研討會。 */
 function isPossessivePerson(w){return /的(兒子|女兒|鄰居|秘書|老婆|老公|媽媽|爸爸|朋友|同事|老闆|房東|阿嬤|阿公|哥哥|姊姊|弟弟|妹妹|孫子|孫女|學生|老師|助理|司機|管家|保鑣|經紀人|兒|女)$/.test(String(w||"").trim());}
+/* 食物子類別：評鑑台詞依品項走，地瓜講綿密焦香、不講層次炸開 */
+function foodTrait(M){
+  const has=(...ks)=>ks.some(k=>M.includes(k));
+  if(has("地瓜球","車輪餅","雞蛋糕","蛋糕","布丁","冰淇淋","鳳梨酥","太陽餅","芒果冰","剉冰","豆花","湯圓","糖果","巧克力","餅乾","紅豆餅","芋圓","粉圓"))
+    return{obs:"你看這個甜度，入口先是香，後面才慢慢甜起來，完全不膩。",obsTsuk:"甜度你用看的就知道？！你根本還沒吃！",skillNoun:"糖的比例",skill:"糖的比例就是功力。多一分就膩，少一分就沒記憶點，這是人生哲學。"};
+  if(has("雞排","鹽酥雞","臭豆腐","薯條","天婦羅","炸"))
+    return{obs:"你聽這個酥脆聲，外皮喀滋喀滋，裡面還燙口，香氣直接衝上來。",obsTsuk:"喀滋聲都還沒出現，你的形容詞先酥了！你根本還沒吃！",skillNoun:"油溫",skill:"油溫就是功力。油太熱就焦，油不夠就軟爛，起鍋時機差三秒都不行，這是人生哲學。"};
+  if(has("蝦","蟹","蛤蜊","蚵仔","花枝","魷魚","章魚","生魚片","壽司","海鮮"))
+    return{obs:"你看這個鮮度，肉質彈牙，完全沒有腥味，海的味道直接在嘴裡開會。",obsTsuk:"鮮度用看的就知道？！你根本還沒吃！",skillNoun:"挑海鮮的眼光",skill:"挑海鮮就是功力。眼睛亮不亮、殼硬不硬，一眼就要判斷，這是人生哲學。"};
+  if(has("燒烤","烤肉","香腸","大腸包小腸","烤雞"))
+    return{obs:"你看這個焦痕，炭火香氣先到，咬下去油脂在嘴裡爆開。",obsTsuk:"焦痕你看得到，油脂爆開你還沒咬就知道？！",skillNoun:"炭火",skill:"炭火就是功力。火太旺就焦，火太弱就沒香氣，翻面時機全靠經驗，這是人生哲學。"};
+  if(has("地瓜","馬鈴薯","芋頭","山藥","玉米","南瓜"))
+    return{obs:"你看這個表皮，烤到微微焦香，掰開來裡面綿密到冒熱氣，甜味是慢慢出來的。",obsTsuk:"掰開"+M+"講得像開箱珠寶！你根本還沒吃！",skillNoun:"火候",skill:"顧火候就是功力。烤太久就乾，烤不夠就硬心，時間要算到分鐘，這是人生哲學。"};
+  if(has("水餃","小籠包","包子","饅頭","蒸餃","燒賣","鍋貼","水煎包"))
+    return{obs:"你看這個皮，薄到透光，咬下去湯汁先出來，餡料緊跟在後。",obsTsuk:"皮薄到透光？你根本還沒咬，湯汁就先被你講出來了！",skillNoun:"捏褶子",skill:"捏褶子就是功力。褶子不密就漏湯，皮太厚就搶戲，這是人生哲學。"};
+  if(has("麵","米粉","河粉","冬粉","義大利麵","拉麵"))
+    return{obs:"你看這個麵條，拉起來彈性十足，湯頭掛在麵上，每一口都有戲。",obsTsuk:"彈性你用看的就知道？！你根本還沒吃！",skillNoun:"煮麵時間",skill:"煮麵時間就是功力。早十秒太硬，晚十秒就糊，撈麵的手不能抖，這是人生哲學。"};
+  if(has("湯","火鍋","粥","羹"))
+    return{obs:"你看這個湯頭，熱氣一直冒，香氣先把人拉過去，喝一口整個人都暖了。",obsTsuk:"湯頭你用看的就知道好喝？！你根本還沒喝！",skillNoun:"熬湯時間",skill:"熬湯就是功力。熬太短沒味道，熬太久就混濁，火要穩，這是人生哲學。"};
+  if(has("蔥抓餅","胡椒餅","燒餅","蛋餅","蘿蔔糕","蔥油餅","韭菜盒"))
+    return{obs:"你看這個餅皮，煎到金黃酥香，層次一層一層的，咬下去還會掉屑。",obsTsuk:"層次你數得出來？！你根本還沒吃！",skillNoun:"煎台火候",skill:"煎台火候就是功力。火大就焦，火小就軟，翻面時機全靠手感，這是人生哲學。"};
+  if(has("滷肉飯","炒飯","油飯","米糕","粽子","飯糰","便當","碗粿","肉圓"))
+    return{obs:"你看這個米粒，粒粒分明，醬汁均勻包住每一口，香氣很穩。",obsTsuk:"米粒你一顆一顆數過了？！你根本還沒吃！",skillNoun:"米水比例",skill:"米水比例就是功力。水多就糊，水少就硬，悶的時間也不能偷，這是人生哲學。"};
+  return{obs:"你看這個色澤、這個香氣，第一口下去，層次直接炸開。",obsTsuk:"炸開的是你的形容詞吧！你根本還沒吃！",skillNoun:"火候",skill:"顧火候就是功力。火大一分就焦，火小一分就生，這是人生哲學。"};
+}
+function drinkTrait(M){
+  const has=(...ks)=>ks.some(k=>M.includes(k));
+  if(has("咖啡","拿鐵","美式"))
+    return{obs:"你聞這個香氣，苦味先到，尾韻慢慢回甘，層次很乾淨。",obsTsuk:"尾韻你聞就聞得出來？！你根本還沒喝！",skillNoun:"萃取時間",skill:"萃取時間就是功力。萃太久就苦，萃太短就淡，粉量也要算，這是人生哲學。"};
+  if(has("啤酒","可樂","汽水"))
+    return{obs:"你看這個氣泡，衝上來的速度剛剛好，冰鎮的溫度也對，第一口就醒了。",obsTsuk:"氣泡速度你也評？！你根本還沒喝！",skillNoun:"冰鎮溫度",skill:"冰鎮溫度就是功力。太冰沒味道，不夠冰氣泡就跑光，這是人生哲學。"};
+  if(has("果汁","西瓜汁","楊桃汁","檸檬水","木瓜牛奶"))
+    return{obs:"你看這個顏色，新鮮現打的，果肉還在裡面，酸甜比例剛剛好。",obsTsuk:"酸甜比例你看顏色就知道？！你根本還沒喝！",skillNoun:"挑水果的眼光",skill:"挑水果就是功力。太生就酸，太熟就膩，熟度要抓剛剛好，這是人生哲學。"};
+  if(has("豆漿","牛奶","冰奶"))
+    return{obs:"你看這個濃度，滑順不膩，豆香奶香很穩，喝完嘴裡還留香。",obsTsuk:"滑順你用看的就知道？！你根本還沒喝！",skillNoun:"濃度比例",skill:"濃度比例就是功力。太濃就膩，太淡就沒存在感，這是人生哲學。"};
+  return{obs:"你看這個茶色，香氣先到，甜度剛剛好，珍珠Q彈有嚼勁。",obsTsuk:"珍珠Q不Q你用看的就知道？！吸管都還沒插！",skillNoun:"搖杯力道",skill:"搖杯力道就是功力。搖太久冰塊全融，搖不夠甜度不均，這是人生哲學。"};
+}
+/* 配角的本業吐槽：711店員的功力是微波按鍵，不是火候 */
+function sideSkillTsuk(S,skillNoun){
+  if(/店員/.test(S))return S+"的三十年功力，就是把微波按鍵跟甜度冰塊記得比誰都熟吧？";
+  if(/外送員/.test(S))return S+"的三十年功力，就是認路認到閉著眼睛都能送吧？";
+  if(/教練/.test(S))return S+"的三十年功力，就是喊口令喊到全場都醒了吧？";
+  if(/主管|老闆/.test(S))return S+"的三十年功力，就是開會開到大家都不敢睡吧？";
+  if(/房東/.test(S))return S+"的三十年功力，就是收租收到時間比鬧鐘還準吧？";
+  if(/師傅/.test(S))return S+"的三十年功力，就是聽聲音就知道哪裡壞了吧？";
+  if(/阿姨|阿伯|阿嬤|阿公/.test(S))return S+"的三十年功力，就是把"+skillNoun+"顧好、順便記住每個客人的口味吧？";
+  return S+"的三十年功力，就是把"+skillNoun+"顧好而已吧？";
+}
 function tutorialBuild(v){
   const M=v.main,cm=isPossessivePerson(M)?"person":classifyWord(M),S=v.side,cs=classifyWord(S),P=v.place,cp=classifyWord(P),F=v.food,cf=classifyWord(F),p=pron(cm);
   const appTrait=/冰箱|冷凍/.test(M)?"門一關就開始嗡嗡響，半夜聽得一清二楚":/冷氣|電風扇|空氣清淨機/.test(M)?"風一吹出來，整個房間馬上不一樣":/洗衣機|烘衣機|洗碗機/.test(M)?"一轉起來就停不下來，震動還很有節奏":/掃地機器人|吸塵器/.test(M)?"會自己到處跑，撞到牆還知道轉彎":/微波爐|烤箱|電鍋|氣炸鍋|電磁爐/.test(M)?"按下去就開始加熱，香味先跑出來":/除濕機/.test(M)?"默默把空氣裡的水都收走，水箱滿了還會提醒你":"按下去就開始運轉，聲音經過聲學調校";
@@ -1416,8 +1485,23 @@ function tutorialBuild(v){
   const hasRemote=/冷氣|電視|電風扇|空氣清淨機/.test(M);
   const vehFuel=/腳踏車|自行車/.test(M)?"傳奇的鏈條在叫了啦！先去上油！":/公車|捷運|火車|高鐵/.test(M)?"傳奇的司機在等你了啦！先上車！":/飛機/.test(M)?"傳奇要起飛了啦！先繫安全帶！":/船|遊艇/.test(M)?"傳奇要出航了啦！先穿救生衣！":"傳奇的油表在閃燈了啦！先去加油！";
   const vehCabin=/機車|腳踏車|自行車/.test(M)?"置物箱配備":"車內配備";
-  const sideNote=cs!=="person"?["tsuk","等一下，"+S+"是"+CAT_NAME[cs]+"欸，這個介紹的邏輯先給我交代清楚！"]:null;
-  const foodNote=!edible(cf)?"（雖然"+F+"是"+CAT_NAME[cf]+"，不能吃）":"";
+  const vehPublic=/公車|捷運|火車|高鐵|計程車/.test(M),vehAirSea=/飛機|船|遊艇/.test(M),vehBike=/腳踏車|自行車/.test(M);
+  const ft=foodTrait(M),dt=drinkTrait(M);
+  const sportWater=/游泳|衝浪|潛水|泛舟|划船/.test(M),sportStrength=/健身|舉重|拳擊|瑜珈|深蹲|重訓|伏地挺身/.test(M),sportSkill=/釣魚|射箭|高爾夫|保齡球|滑板|滑雪|攀岩|擊劍/.test(M);
+  const sportMove=sportWater?"入水姿勢教科書等級，水花壓得剛剛好":sportStrength?"這個出力，肌肉線條都出來了，教科書等級":sportSkill?"這個姿勢，穩定到像釘在原地，教科書等級":"這個動作，教科書等級！";
+  const sportMoveTsuk=sportWater?"教科書哪一頁有寫嗆水？他剛剛嗆到了啦！":sportStrength?"教科書哪一頁有寫抖成這樣？他肌肉在抗議了啦！":sportSkill?"穩定？他剛剛差點跌倒，我都看到了啦！":"教科書哪一頁有寫抽筋？他剛剛腳抽筋了啦！";
+  const sportSore=sportWater?"手臂痠到抬不起來三天":sportStrength||sportSkill?"全身痠痛三天":"鐵腿三天";
+  const sportSoreTsuk=sportWater?"決賽？你先能把手抬起來再說啦！":"決賽？你先能正常走路再說啦！";
+  const aniFish=/金魚|魚/.test(M)&&!/魚蹦/.test(M),aniBird=/鴿|八哥|鸚鵡|鳥/.test(M),aniDog=/狗|柴犬/.test(M),aniSlow=/龜|壁虎|松鼠|兔|鼠/.test(M);
+  const aniTerr=aniFish?"牠的領地就是那個魚缸，繞一圈只要三秒，巡視得非常勤勞。":aniBird?"牠的領地是那根欄杆，站上去俯瞰眾生，氣勢十足。":aniDog?"牠每天清晨醒來，第一件事是巡視巷口，領地範圍整條巷子。":"牠每天清晨醒來，第一件事是巡視領地。領地範圍，大概三個榻榻米。";
+  const aniTerrTsuk=aniFish?"繞魚缸三秒一圈，獵手氣勢直接打折啦！":aniBird?"站欄杆俯瞰眾生？牠只是在等有人掉麵包屑啦！":aniDog?"巡視巷口是去找地方尿尿吧！":"三個榻榻米的領地，獵手氣勢直接打折啦！";
+  const aniHunt=aniFish?"牠的獵物，是水面上的飼料。為了獵食，牠可以浮在那邊等很久，一動也不動。":aniBird?"牠的獵物，是地上掉的"+F+"。為了獵食，牠會假裝散步，慢慢靠近。":aniDog?"牠的獵物，是"+F+"。只要聞到味道，尾巴就先投降了。":"牠的獵物，是"+F+"。為了獵食，牠可以等待三個小時，一動也不動。";
+  const aniHuntTsuk=aniFish?"等飼料等到睡著了吧！牠根本沒在獵食！":aniBird?"假裝散步靠近食物，這叫撿便宜，不叫獵食！":aniDog?"尾巴投降了還叫獵手？牠是來討吃的啦！":"等三個小時是因為牠在睡覺吧！";
+  const aniRetreat=aniFish?"對峙持續了十秒。最後，"+M+"選擇了撤退——優雅地，游到水草後面繼續發呆。":aniBird?"對峙持續了十秒。最後，"+M+"選擇了撤退——翅膀一張，飛到最高處繼續看戲。":aniDog?"對峙持續了十秒。最後，"+M+"選擇了撤退——搖著尾巴，躺回自己的窩。":"對峙持續了十秒。最後，"+M+"選擇了撤退——優雅地，走到牆角繼續睡。";
+  const placeNature=/公園|廣場|河濱|海邊|山|森林|沙灘|溫泉|湖|河/.test(M),placeTransit=/車廂|手扶梯|待轉區|月台|路口|電梯|樓梯|走廊/.test(M),placeSacred=/廟|宮|寺/.test(M),placeTiny=/廁所|煎台|鏡子前|微波區|門口/.test(M);
+  const placeStory=placeNature?"這裡的每一棵樹、每一條步道，都有故事。":placeTransit?"這裡的每一塊地磚，都有故事。每天多少人在這裡錯身而過。":placeSacred?"這裡的一磚一瓦，都有故事。香火鼎盛，人心安定。":placeTiny?"這裡的每一個角落，都有故事。空間雖小，功能齊全。":"這裡的每一塊地磚，都有故事。";
+  const placeKeeper=placeNature?"在地嚮導":placeSacred?"守護這裡的職人":placeTransit?"守護秩序的職人":"在地職人";
+  const placeFoodLine=placeNature?"他準備的"+F+"，是野餐必吃、本地人也排隊。":placeSacred?"他準備的"+F+"，是參拜完必吃、本地人也排隊。":placeTransit?"他賣的"+F+"，是通勤必吃、本地人也排隊。":"他賣的"+F+"，是遊客必吃、本地人也排隊。";
   const L={
   person:[
   ["boke","來，我介紹一下。這位是"+M+"，本區最有影響力的人物，地位大概跟州長差不多。"],
@@ -1430,7 +1514,7 @@ function tutorialBuild(v){
   ["tsuk","你把便當講得像在打仗一樣！"],
   ["boke","然後這位——就是我本人。本區的納稅人。繳稅嘛……一點點。一點點、一點點嘛。多少還是有幫上一點忙的吧。"],
   ["tsuk","你剛剛那個停頓，謙虛到我都替你心虛了！",1],
-  ["boke","謙虛是美德。對了，今晚"+M+"要宴請大家，菜色是"+F+foodNote+"，國宴等級。"],
+  ["boke","謙虛是美德。對了，今晚"+M+"要宴請大家，菜色是"+F+"，國宴等級。"],
   ["tsuk","國宴吃"+F+"？！那我平常吃的算什麼？"],
   ["boke","你平常吃的是日常，他吃的是象徵。象徵這種東西，重點不在味道，在於誰先動筷子。"],
   ["tsuk","所以大家都在等他先吃，菜都涼了啦！"],
@@ -1447,7 +1531,7 @@ function tutorialBuild(v){
   ["tsuk",S+"什麼時候變研發長了？"+(hasRemote?"他上次還把遙控器弄不見！":"他上次還把說明書弄不見！")],
   ["boke",(hasRemote?"遙控器":"說明書")+"不見，正是我們研發的起點。因為找不到，所以我們學會了"+(hasRemote?"用手機控制":"看圖示自己摸索")+"。"],
   ["tsuk","你把缺點講成研發故事，公關部門會哭喔！"],
-  ["boke","發表會場地選在"+P+"，象徵科技走入日常。現場備有"+F+foodNote+"，供貴賓享用。"],
+  ["boke","發表會場地選在"+P+"，象徵科技走入日常。現場備有"+F+"，供貴賓享用。"],
   ["tsuk","在"+P+"開發表會，吃"+F+"，這規格落差也太大了吧！",1],
   ["boke","規格落差就是我們的賣點。它很耗電，電費單來全家都知道是它的功勞——這叫存在感。"],
   ["tsuk","耗電叫存在感？！那我家電費單上的數字是它的簽名嗎？"],
@@ -1459,14 +1543,14 @@ function tutorialBuild(v){
   ["tsuk","你這發表會，從頭到尾只證明了它會運轉而已啦！"]],
   food:[
   ["boke","歡迎收看本週美食評鑑。今天評審的，是傳說中的"+M+"，國宴主廚等級的作品。"],
-  ["tsuk","國宴？這不是"+P+"就買得到的東西嗎？"],
-  ["boke","買得到，不代表吃得懂。你看這個色澤、這個香氣，第一口下去，層次直接炸開。"],
-  ["tsuk","炸開的是你的形容詞吧！你根本還沒吃！"],
+  ["tsuk","國宴？這不是夜市就買得到的東西嗎？"],
+  ["boke","買得到，不代表吃得懂。我在"+P+"買到的時候就知道不簡單。"+ft.obs],
+  ["tsuk",ft.obsTsuk],
   ["boke","評審要先用眼睛吃。介紹一下主廚"+S+"，三十年功力，全部濃縮在這一份裡。"],
-  ["tsuk",S+"的三十年功力，就是把火候顧好而已吧？"],
-  ["boke","顧火候就是功力。火大一分就焦，火小一分就生，這是人生哲學。"],
+  ["tsuk",sideSkillTsuk(S,ft.skillNoun)],
+  ["boke",ft.skill],
   ["tsuk","你吃個"+M+"也能吃出人生哲學？"],
-  ["boke","當然。搭配的"+F+foodNote+"更是神來一筆，酸甜苦辣，一次到位。"],
+  ["boke","當然。搭配的"+F+"更是神來一筆，酸甜苦辣，一次到位。"],
   ["tsuk","神來一筆？你剛剛還說"+F+"是順便買的！",1],
   ["boke","順便，才是最高境界。刻意搭配是技術，順便搭配是天分。"],
   ["tsuk","你這評審標準，根本是看心情給分吧！"],
@@ -1481,31 +1565,31 @@ function tutorialBuild(v){
   ["tsuk","屏息什麼啦，這只是你下班後的日常運動！"],
   ["boke","日常？看看這個氣勢！選手"+S+"已經就定位，眼神中燃燒著鬥志！"],
   ["tsuk",S+"的眼神是還沒睡醒吧！他剛剛還在打哈欠！"],
-  ["boke","打哈欠是放鬆戰術！比賽開始！哇——這個動作，教科書等級！"],
-  ["tsuk","教科書哪一頁有寫抽筋？他剛剛腳抽筋了啦！"],
-  ["boke","抽筋是身體在抗議，但意志力不允許！他還在撐！全場起立鼓掌！"],
+  ["boke","打哈欠是放鬆戰術！比賽開始！哇——"+sportMove],
+  ["tsuk",sportMoveTsuk],
+  ["boke","身體在抗議，但意志力不允許！他還在撐！全場起立鼓掌！"],
   ["tsuk","起立的是你一個人！旁邊的人都在滑手機！"],
-  ["boke","中場休息，補給是"+F+foodNote+"，這是冠軍的燃料！"],
+  ["boke","中場休息，補給是"+F+"，這是冠軍的燃料！"],
   ["tsuk","冠軍燃料吃"+F+"？！營養師會昏倒喔！",1],
   ["boke","真正的冠軍，靠的是信念。信念加上"+F+"，無敵。"],
   ["tsuk","無敵的是你的嘴，講什麼都像決賽！"],
   ["boke","最後階段！"+v.act+"！他做到了！雖然姿勢有點歪，但精神滿分！"],
   ["tsuk","最後階段是"+v.act+"？！姿勢歪成那樣，裁判不吹哨是因為裁判根本不存在！"],
   ["boke","比賽結束！雖然沒有獎盃，但我們贏得了尊嚴！地點就在"+P+"，見證歷史！"],
-  ["tsuk","在"+P+"見證你鐵腿三天，這叫歷史嗎？",1],
-  ["boke","鐵腿是勳章。下週同一時間，"+M+"決賽再見！"],
-  ["tsuk","決賽？你先能正常走路再說啦！"]],
+  ["tsuk","在"+P+"見證你"+sportSore+"，這叫歷史嗎？",1],
+  ["boke","痠痛是勳章。下週同一時間，"+M+"決賽再見！"],
+  ["tsuk",sportSoreTsuk]],
   animal:[
-  ["boke","在台灣的日常叢林裡，住著一位傳奇獵手——"+M+"。（紀錄片旁白腔）"],
+  ["boke","在"+P+"的日常叢林裡，住著一位傳奇獵手——"+M+"。（紀錄片旁白腔）"],
   ["tsuk","你幹嘛突然用旁白腔？這裡是"+P+"欸！"],
-  ["boke","牠每天清晨醒來，第一件事是巡視領地。領地範圍，大概三個榻榻米。"],
-  ["tsuk","三個榻榻米的領地，獵手氣勢直接打折啦！"],
-  ["boke","牠的獵物，是"+F+foodNote+"。為了獵食，牠可以等待三個小時，一動也不動。"],
-  ["tsuk","等三個小時是因為牠在睡覺吧！"],
-  ["boke","睡眠，是獵手的偽裝。此時，另一位生物"+S+"出現了，局勢瞬間緊張。"],
+  ["boke",aniTerr],
+  ["tsuk",aniTerrTsuk],
+  ["boke",aniHunt],
+  ["tsuk",aniHuntTsuk],
+  ["boke","等待，是獵手的偽裝。此時，另一位生物"+S+"出現了，局勢瞬間緊張。"],
   ["tsuk",S+"只是路過倒垃圾，你不要配緊張音樂！"],
-  ["boke","對峙持續了十秒。最後，"+M+"選擇了撤退——優雅地，走到牆角繼續睡。"],
-  ["tsuk","撤退去睡覺，這紀錄片可以直接播片尾了啦！",1],
+  ["boke",aniRetreat],
+  ["tsuk","撤退得這麼優雅，這紀錄片可以直接播片尾了啦！",1],
   ["boke","但真正的戲劇在夜晚。半夜三點，牠會突然"+v.act+"，彷彿在回應遠古的呼喚。"],
   ["tsuk","半夜三點"+v.act+"，那叫遠古的呼喚？我看是肚子餓的呼喚！"],
   ["boke","科學家至今無法解釋這個行為。這，就是大自然的奧秘。"],
@@ -1516,12 +1600,12 @@ function tutorialBuild(v){
   ["tsuk","星球都被你拖下水了啦！"]],
   place:[
   ["boke","各位貴賓，歡迎來到本市最具代表性的景點——"+M+"！我是今天的觀光大使。"],
-  ["tsuk","觀光大使？"+M+"不就是大家每天經過的地方嗎？"],
-  ["boke","每天經過，才叫深入人心。這裡的每一塊地磚，都有故事。"],
-  ["tsuk","地磚的故事是上個月才換新的吧！"],
-  ["boke","換新也是故事的一部分。介紹一下在地職人"+S+"，守護這裡三十年。"],
-  ["tsuk",S+"守護的是他的攤位吧！你不要亂封號！"],
-  ["boke","攤位就是文化據點。他賣的"+F+foodNote+"，是遊客必吃、本地人也排隊。"],
+  ["tsuk",placeTiny||placeTransit?"觀光大使？"+M+"不就是大家每天經過的地方嗎？":"觀光大使？"+M+"不就是大家假日去的地方嗎？"],
+  ["boke","每天經過，才叫深入人心。"+placeStory],
+  ["tsuk",placeNature?"步道的故事是上個月才重新鋪的吧！":"地磚的故事是上個月才換新的吧！"],
+  ["boke","換新也是故事的一部分。介紹一下"+placeKeeper+S+"，守護這裡三十年。"],
+  ["tsuk",S+"守護的是他自己的位置吧！你不要亂封號！"],
+  ["boke","位置就是文化據點。"+placeFoodLine],
   ["tsuk","排隊是因為他動作慢啦！你包裝得太過分了！"],
   ["boke","慢工出細活。建議行程：早上來"+M+"散步，中午吃"+F+"，下午"+v.act+"，完美的一天。"],
   ["tsuk","完美的一天裡面混進"+v.act+"，行程直接崩壞啦！",1],
@@ -1534,15 +1618,15 @@ function tutorialBuild(v){
   ["boke","感謝各位，"+M+"觀光大使，下台一鞠躬。"],
   ["tsuk","你鞠躬的地方，剛好擋住大家的路啦！"]],
   vehicle:[
-  ["boke","各位貴賓，這台"+M+"，是今年車展的焦點。流線型設計，氣勢逼人。"],
-  ["tsuk","氣勢逼人？你這台"+M+"不是騎了好幾年了嗎？"],
-  ["boke","年份是資歷。這台車的每一個刮痕，都是戰績。"],
-  ["tsuk","刮痕是停車時撞到的吧！不要美化！"],
-  ["boke","介紹一下首席試車手"+S+"，他對這台車的性能瞭若指掌。"],
+  ["boke",vehPublic?"各位貴賓，這班"+M+"，是本市交通的傳奇。準時、穩重，氣勢逼人。":vehAirSea?"各位貴賓，這"+( /飛機/.test(M)?"架":"艘")+M+"，是今年展覽的焦點。流線型設計，氣勢逼人。":vehBike?"各位貴賓，這台"+M+"，是今年車展的焦點。輕量化車架，氣勢逼人。":"各位貴賓，這台"+M+"，是今年車展的焦點。流線型設計，氣勢逼人。"],
+  ["tsuk",vehPublic?"傳奇？它每天誤點的時候你怎麼不講？":"氣勢逼人？你這台"+M+"不是用了好幾年了嗎？"],
+  ["boke",vehPublic?"誤點是資歷。這班車的每一個座位，都坐過趕時間的人。":"年份是資歷。這台車的每一個刮痕，都是戰績。"],
+  ["tsuk",vehPublic?"座位坐過趕時間的人，這也算戰績？":"刮痕是停車時撞到的吧！不要美化！"],
+  ["boke","介紹一下"+(vehPublic?"首席乘客":"首席試車手")+S+"，他對這台車的性能瞭若指掌。"],
   ["tsuk",S+"瞭若指掌的是哪裡有便宜的停車位吧！"],
-  ["boke","停車也是性能的一部分。能在"+P+"找到位置，就是頂級操控。"],
-  ["tsuk","找車位找半小時，這叫頂級操控？"],
-  ["boke","等待，是為了更好的位置。"+vehCabin+"："+F+foodNote+"，長途駕駛的靈魂補給。"],
+  ["boke",vehPublic?"上車也是性能的一部分。能在"+P+"準時上車，就是頂級操控。":"停車也是性能的一部分。能在"+P+"找到位置，就是頂級操控。"],
+  ["tsuk",vehPublic?"準時上車靠的是運氣，這叫頂級操控？":"找車位找半小時，這叫頂級操控？"],
+  ["boke","等待，是為了更好的位置。"+vehCabin+"："+F+"，長途駕駛的靈魂補給。"],
   ["tsuk","靈魂補給放"+F+"，車展規格直接掉到夜市啦！",1],
   ["boke","夜市也是台灣的驕傲。這台"+M+"，載過夢想，也載過宵夜。"],
   ["tsuk","載宵夜的次數比夢想多很多吧！"],
@@ -1554,14 +1638,14 @@ function tutorialBuild(v){
   ["tsuk",vehFuel]],
   drink:[
   ["boke","歡迎收看本週品飲評鑑。今天評鑑的，是傳說中的"+M+"，冠軍調飲師等級的作品。"],
-  ["tsuk","冠軍？這不是"+P+"附近就買得到的東西嗎？"],
-  ["boke","買得到，不代表喝得懂。你看這個色澤、這個冰塊，第一口下去，層次直接炸開。"],
-  ["tsuk","炸開的是你的形容詞吧！吸管都還沒插！"],
+  ["tsuk","冠軍？這不是手搖飲店就買得到的東西嗎？"],
+  ["boke","買得到，不代表喝得懂。我在"+P+"買到的時候就知道不簡單。"+dt.obs],
+  ["tsuk",dt.obsTsuk],
   ["boke","評審要先用眼睛喝。介紹一下調飲師"+S+"，三十年功力，全部濃縮在這一杯裡。"],
-  ["tsuk",S+"的三十年功力，就是把甜度冰塊記住而已吧？"],
-  ["boke","記住甜度冰塊就是功力。甜一分就膩，冰少一塊就淡，這是人生哲學。"],
+  ["tsuk",sideSkillTsuk(S,dt.skillNoun)],
+  ["boke",dt.skill],
   ["tsuk","你喝個"+M+"也能喝出人生哲學？"],
-  ["boke","當然。搭配的"+F+foodNote+"更是神來一筆，一口飲料一口點心，節奏剛剛好。"],
+  ["boke","當然。搭配的"+F+"更是神來一筆，一口飲料一口點心，節奏剛剛好。"],
   ["tsuk","神來一筆？你剛剛還說"+F+"是順便買的！",1],
   ["boke","順便，才是最高境界。刻意搭配是技術，順便搭配是天分。"],
   ["tsuk","你這評審標準，根本是看心情給分吧！"],
@@ -1580,7 +1664,7 @@ function tutorialBuild(v){
   ["tsuk",S+"什麼時候變設計總監了？他上次還把包裝盒弄不見！"],
   ["boke","包裝盒不見，正是我們設計的起點。因為沒有盒子，所以本體必須自己好看。"],
   ["tsuk","你把缺點講成設計故事，公關部門會哭喔！"],
-  ["boke","發表會場地選在"+P+"，象徵設計走入日常。現場備有"+F+foodNote+"，供貴賓享用。"],
+  ["boke","發表會場地選在"+P+"，象徵設計走入日常。現場備有"+F+"，供貴賓享用。"],
   ["tsuk","在"+P+"開開箱發表會，吃"+F+"，這規格落差也太大了吧！",1],
   ["boke","規格落差就是我們的賣點。它每天都要用，弄丟了全家都知道——這叫存在感。"],
   ["tsuk","弄丟叫存在感？！那我找它找半天是它的粉絲見面會嗎？"],
@@ -1597,7 +1681,7 @@ function tutorialBuild(v){
   ["tsuk","這不用研究，大家都知道啦！"],
   ["boke","知道跟證明是兩回事。共同作者"+S+"提供了關鍵田野資料。"],
   ["tsuk",S+"提供的資料，是他自己的慘痛經驗吧？"],
-  ["boke","慘痛經驗就是第一手資料。我們在"+P+"進行了長期觀察，記錄了"+F+foodNote+"出現時的變化。"],
+  ["boke","慘痛經驗就是第一手資料。我們在"+P+"進行了長期觀察，記錄了"+F+"出現時的變化。"],
   ["tsuk","觀察"+M+"還要配"+F+"，你的研究經費花在哪？"],
   ["boke","經費花在刀口上。結論是："+M+"越想找回來，越找不回來；不想的時候，它自己出現。"],
   ["tsuk","這結論跟找鑰匙一模一樣啦！",1],
@@ -1611,15 +1695,23 @@ function tutorialBuild(v){
   ["tsuk","限時動態發表論文，學術界會哭喔！"]]
   };
   const lines=(L[cm]||L.abstract).map(l=>l.slice());
-  const mergeNote=(note,fromIdx)=>{for(let i=fromIdx;i<lines.length;i++){if(lines[i][0]==="tsuk"){lines[i][1]=note+lines[i][1];return;}}};
-  if(cp!=="place")mergeNote("等一下，"+P+"是"+CAT_NAME[cp]+"欸，你把場景講成地點，邏輯先交代清楚！",2);
-  if(sideNote)mergeNote(sideNote[1],5);
   const actUsed=["person","sport","animal","place","vehicle","abstract"].includes(cm);
   if(!actUsed){
     const demo=cm==="food"||cm==="drink"?"最後示範一個評審的日常："+v.act+"。這是味覺修行的一部分。":"最後現場示範："+v.act+"。這是我們團隊的日常訓練。";
-    const demoTsuk=classifyWord(v.act)!=="action"?"等一下，「"+v.act+"」是"+CAT_NAME[classifyWord(v.act)]+"欸，拿來當示範，邏輯先交代清楚！":"示範"+v.act+"？這跟"+M+"到底有什麼關係啦！";
+    const demoTsuk="示範"+v.act+"？這跟"+M+"到底有什麼關係啦！";
     lines.splice(lines.length-2,0,["boke",demo],["tsuk",demoTsuk]);
-  }else if(classifyWord(v.act)!=="action")mergeNote("等一下，「"+v.act+"」是"+CAT_NAME[classifyWord(v.act)]+"欸，拿來當日常小事，邏輯先交代清楚！",12);
+  }
+  /* 錯置／場景合理性點破：專屬一來一回，插在該輸入「首次被提及」的那句之後，
+     不擠進無關的吐槽句、也不在輸入登場前先跳出來 */
+  const callouts=[];
+  if(cp!=="place")callouts.push({word:P,tsuk:"等一下，你剛剛說的「"+P+"」是"+CAT_NAME[cp]+"欸，把它當地點講，邏輯先交代清楚！",boke:"地點是象徵。重點是氣氛，氣氛到了，"+P+"旁邊就是會場。"});
+  else if(["transit","tiny"].includes(placeSubtype(P))&&["food","drink","appliance","item","sport","animal","vehicle","abstract"].includes(cm))
+    callouts.push({word:P,tsuk:"等一下，在"+P+(cm==="food"||cm==="drink"?"買"+M:cm==="sport"?"比賽":cm==="animal"?"住著傳奇獵手":cm==="vehicle"?"找位置":cm==="abstract"?"做長期觀察":"開發表會")+"？那邊是通路、空間又小，你是要擋路喔？",boke:"曝光率最高的地方就是那裡。人來人往，每個人都會停下來看一眼，這叫通路經濟學。"});
+  if(cs!=="person")callouts.push({word:S,tsuk:"等一下，你介紹的"+S+"是"+CAT_NAME[cs]+"欸，拿來當配角人物，邏輯先交代清楚！",boke:"配角不看物種，看氣場。"+S+"往那邊一站，氣場就出來了。"});
+  if(!edible(cf))callouts.push({word:F,tsuk:"等一下，"+F+"是"+CAT_NAME[cf]+"欸，不能吃，你拿來當宴席食物，邏輯先交代清楚！",boke:"宴席吃的是象徵。"+F+"擺在桌上，象徵意義先到位。"});
+  if(classifyWord(v.act)!=="action"&&classifyWord(v.act)!=="absurd")callouts.push({word:v.act,tsuk:"等一下，「"+v.act+"」是"+CAT_NAME[classifyWord(v.act)]+"欸，拿來當日常小事，邏輯先交代清楚！",boke:"日常小事的定義很寬。重點是每天都會想到它。"});
+  const inserts=callouts.map(c=>({at:lines.findIndex(l=>l[1].includes(c.word)),c})).filter(x=>x.at>=0).sort((a,b)=>b.at-a.at);
+  for(const{at,c}of inserts)lines.splice(at+1,0,["tsuk",c.tsuk],["boke",c.boke]);
   if(Math.random()<0.5){const last=lines[lines.length-1];last[1]=pick([last[1],
     "你介紹"+M+"介紹到這個地步，我都不知道該吐槽哪一句了啦！",
     "隆重了半天，"+M+"還是"+M+"，日常還是日常啦！"]);}
@@ -1942,6 +2034,38 @@ function obsessionBuild(v){
   ["tsuk",d.close,1]
   ];
 }
+/* ---- 選詞池：欄位只能從詞庫選（分組下拉），不再自由填詞 ---- */
+function poolGroups(cat){
+  const byCat=(words,c)=>words.filter(w=>classifyWord(w)===c);
+  const dedupe=a=>[...new Set(a)];
+  let groups;
+  if(cat==="milkA")groups=[
+    {label:"🍢 食物",words:byCat(WORDBANK.food,"food")},
+    {label:"🧋 飲料",words:dedupe([...byCat(WORDBANK.food,"drink"),"冬瓜茶","木瓜牛奶"])},
+    {label:"🔌 家電",words:WORDBANK.appliance},
+    {label:"🏃 運動",words:WORDBANK.sport},
+    {label:"🐶 動物",words:WORDBANK.animal},
+    {label:"🛵 交通工具",words:["機車","腳踏車","公車"]},
+    {label:"🧸 物品",words:byCat(WORDBANK.item,"item")},
+    {label:"💭 抽象概念",words:["房東的良心","發票中兩百塊"]},
+    {label:"📍 地點",words:WORDBANK.place},
+    {label:"🧑 人物",words:byCat(WORDBANK.person,"person")}];
+  else if(cat==="thingPlus")groups=[
+    {label:"🧸 物品",words:byCat(WORDBANK.item,"item")},
+    {label:"🔌 家電",words:WORDBANK.appliance},
+    {label:"🏃 運動",words:WORDBANK.sport},
+    {label:"💭 抽象概念",words:["房東的良心","發票中兩百塊"]},
+    {label:"🛵 交通工具",words:["阿嬤的腳踏車"]}];
+  else if(cat==="food")groups=[
+    {label:"🍢 食物",words:byCat(WORDBANK.food,"food")},
+    {label:"🧋 飲料",words:byCat(WORDBANK.food,"drink")}];
+  else if(cat==="person")groups=[{label:"🧑 人物",words:byCat(WORDBANK.person,"person")}];
+  else groups=[{label:CAT_NAME[cat]||cat,words:WORDBANK[cat]||[]}];
+  const seen=new Set();
+  return groups.map(g=>({label:g.label,words:g.words.filter(w=>!seen.has(w)&&seen.add(w))})).filter(g=>g.words.length);
+}
+function poolWords(cat){return poolGroups(cat).flatMap(g=>g.words);}
+function pickFromPool(cat){return pick(poolWords(cat));}
 const TEMPLATES=[
 {id:"milk",name:"【牛奶男孩式詭辯】我媽忘記那個東西叫什麼了",desc:"媽媽忘記名字，特徵在同一維度兩極來回跳，吐槽在「就是它／就不是它」之間荒謬輪迴。食物、家電、運動各走各的模式。",
  fields:[{k:"a",label:"那個東西（食物／家電／運動／動物都可以）",cat:"milkA"},{k:"e",label:"媽媽在哪裡看到／買到（地點）",cat:"place"}],
@@ -1949,14 +2073,14 @@ const TEMPLATES=[
 {id:"takurou",name:"【たくろう式大喜利・隆重介紹】一本正經介紹大人物",desc:"たくろう《ビバリーヒルズ》式大喜利隆重介紹：主角依類別分流——人物是州長級大人物、家電開產品發表會、食物是國宴評審、運動是體育主播實況，隆重頭銜配超日常小事，落差越介紹越大。",
  fields:[{k:"main",label:"主角（人物／房東的兒子／家電／食物／運動都可以）",cat:"milkA"},{k:"side",label:"配角人物（左右手／研發長／主廚）",cat:"person"},{k:"place",label:"隆重場合的地點",cat:"place"},{k:"food",label:"宴席／補給的食物",cat:"food"},{k:"act",label:"日常小事（演講主題／行程）",cat:"action"}],
  build:v=>tutorialBuild(v)},
-{id:"quantum",name:"【正經胡說八道】台灣日常的量子力學分析",desc:"用科學理論硬凹台灣日常：現象→假設→實驗→數據→結論，證據全部從輸入詞的類別特徵長出來，吐槽一路打臉。",
+{id:"quantum",name:"【正經胡說八道】台灣日常的量子力學分析",desc:"用科學理論硬凹台灣日常：現象→假設→實驗→數據→結論，證據全部從選的詞的類別特徵長出來，吐槽一路打臉。",
  fields:[{k:"thing",label:"台灣日常鳥事／物品（家電／運動也可以）",cat:"thingPlus"},{k:"place",label:"事發地點",cat:"place"},{k:"person",label:"幕後黑手（人物）",cat:"person"},{k:"food",label:"對照組（食物）",cat:"food"},{k:"emo",label:"你的狀態",cat:"emotion"}],
  build:v=>quantumBuild(v)},
 {id:"metaphor",name:"【高速比喻吐槽】這根本就是…",desc:"比喻鏈一層扣一層：像因為共同特徵→所以會有同樣下場→所以你的人生也一樣，吐槽高速連打，結尾回收開頭。",
  fields:[{k:"item",label:"剛買的離譜物品（家電／運動也可以）",cat:"thingPlus"},{k:"person",label:"遇到的怪人",cat:"person"},{k:"food",label:"比喻用的食物",cat:"food"},{k:"place",label:"炫耀的地點",cat:"place"},{k:"act",label:"怪人的行為",cat:"action"}],
  build:v=>metaphorBuild(v)},
 {id:"saikan",name:"【菜冠式荒謬前提暴走】五顆地瓜與會說話的狗",desc:"荒謬前提一步步造成下一步：附贈食物排隊→動物開口→開店徵兆→找店面→印名片，吐槽被因果鏈拖下水。",
- fields:[{k:"item",label:"荒謬前提的物品（家電／運動也可以）",cat:"thingPlus"},{k:"num",label:"數量＋單位（例：五顆）",cat:"quantity"},{k:"animal",label:"會做某事的動物",cat:"animal"},{k:"place",label:"事發地點",cat:"place"},{k:"food",label:"關鍵食物",cat:"food"}],
+ fields:[{k:"item",label:"荒謬前提的物品（家電／運動也可以）",cat:"thingPlus"},{k:"num",label:"數量＋單位",cat:"quantity"},{k:"animal",label:"會做某事的動物",cat:"animal"},{k:"place",label:"事發地點",cat:"place"},{k:"food",label:"關鍵食物",cat:"food"}],
  build:v=>saikanBuild(v)},
 {id:"tutorial",name:"【Tutorial式狂氣妄想・病態執著】愛上它了怎麼辦",desc:"Tutorial式狂氣妄想：裝傻對主角病態專情，相遇→每日儀式→吃醋假想敵→危機→把所有中性訊號都解讀成愛，吐槽每一步點破現實。家電嗶嗶叫是回訊息、已讀不回是高段位拉扯。",
  fields:[{k:"main",label:"執著的對象（人物／家電／食物／動物都可以）",cat:"milkA"},{k:"place",label:"相遇地點",cat:"place"},{k:"act",label:"日常小事",cat:"action"},{k:"rival",label:"假想敵（人物）",cat:"person"}],
@@ -1966,28 +2090,39 @@ let G3=null;
 function startG3(){
   if(window.speechSynthesis)try{speechSynthesis.cancel();}catch(e){}
   G3={tpl:0,vals:{},lines:[],idx:-1,playing:false,speed:1,paused:false};
-  $("#gameRoot").innerHTML=stageHead("🌀 詭辯段子產生器","選一個經典漫才模板，填入台灣關鍵字（懶得打就按🎲），一鍵生成荒謬段子，登上 M-1 舞台雙聲道開演。生成超過 3 次解鎖🏅五顆地瓜守護者。");
+  $("#gameRoot").innerHTML=stageHead("🌀 詭辯段子產生器","選一個經典漫才模板，從下拉選單選台灣關鍵字（懶得選就按🎲隨機、⚡一鍵全隨機），一鍵生成荒謬段子，登上 M-1 舞台雙聲道開演。生成超過 3 次解鎖🏅五顆地瓜守護者。");
   renderG3Form();
 }
 function g3Fields(){return TEMPLATES[G3.tpl].fields;}
 function renderG3Form(){
   const t=TEMPLATES[G3.tpl];
+  /* 預設先隨機選好一組合法組合，按生成就能直接開演；切換模板保留還在池裡的選擇 */
+  t.fields.forEach(f=>{if(!poolWords(f.cat).includes(G3.vals[f.k]))G3.vals[f.k]=pickFromPool(f.cat);});
+  const fieldHtml=f=>{
+    const groups=poolGroups(f.cat);
+    const opts=groups.length>1
+      ?groups.map(g=>"<optgroup label='"+esc(g.label)+"'>"+g.words.map(w=>"<option value='"+esc(w)+"'"+(w===G3.vals[f.k]?" selected":"")+">"+esc(w)+"</option>").join("")+"</optgroup>").join("")
+      :groups[0].words.map(w=>"<option value='"+esc(w)+"'"+(w===G3.vals[f.k]?" selected":"")+">"+esc(w)+"</option>").join("");
+    return "<label class='g3field'><span>"+esc(f.label)+"</span><span class='g3inrow'><select id='g3_"+f.k+"' aria-label='"+esc(f.label)+"'>"+opts+"</select><button class='btn' type='button' data-dice='"+f.k+"' data-cat='"+f.cat+"'>🎲 隨機選詞</button></span></label>";
+  };
   $("#stageBody").innerHTML=
    "<div class='choices'>"+TEMPLATES.map((x,i)=>"<button class='choice' type='button' data-tpl='"+i+"' style='"+(i===G3.tpl?"outline:3px solid #ffd400;":"")+"'><b>"+esc(x.name)+"</b><p>"+esc(x.desc)+"</p></button>").join("")+"</div>"
   +"<div class='row center' style='margin:14px 0'><button class='btn primary' type='button' id='g3AllRandom'>⚡ 一鍵全隨機生成荒謬劇本</button></div>"
-  +"<div class='g3grid'>"+t.fields.map(f=>"<label class='g3field'><span>"+esc(f.label)+"</span><span class='g3inrow'><input type='text' id='g3_"+f.k+"' placeholder='例："+esc(pick(WORDBANK[f.cat]))+"' value='"+esc(G3.vals[f.k]||"")+"'><button class='btn' type='button' data-dice='"+f.k+"' data-cat='"+f.cat+"'>🎲 隨機抽詞</button></span></label>").join("")+"</div>"
+  +"<p class='feedback' style='text-align:center;margin:0 0 10px'>👇 每個欄位從下拉選單選詞，選到滿意再開演；🎲 單欄隨機、⚡ 全部隨機</p>"
+  +"<div class='g3grid'>"+t.fields.map(fieldHtml).join("")+"</div>"
   +"<div class='row center'><button class='btn primary' type='button' id='g3Stage'>🎬 登上 M-1 舞台開演！</button></div>"
   +"<div id='g3StageArea'></div>";
   document.querySelectorAll("[data-tpl]").forEach(el=>el.addEventListener("click",()=>{collectG3();G3.tpl=+el.dataset.tpl;renderG3Form();}));
-  document.querySelectorAll("[data-dice]").forEach(el=>el.addEventListener("click",()=>{const inp=$("#g3_"+el.dataset.dice);inp.value=pick(WORDBANK[el.dataset.cat]);SFX.ding(3);inp.focus();}));
-  $("#g3AllRandom").addEventListener("click",()=>{g3Fields().forEach(f=>{$("#g3_"+f.k).value=pick(WORDBANK[f.cat]);});SFX.combo(5);generateG3();});
+  document.querySelectorAll("[data-dice]").forEach(el=>el.addEventListener("click",()=>{const sel=$("#g3_"+el.dataset.dice);sel.value=pickFromPool(el.dataset.cat);G3.vals[el.dataset.dice]=sel.value;SFX.ding(3);}));
+  document.querySelectorAll(".g3inrow select").forEach(el=>el.addEventListener("change",()=>{collectG3();}));
+  $("#g3AllRandom").addEventListener("click",()=>{g3Fields().forEach(f=>{$("#g3_"+f.k).value=pickFromPool(f.cat);});SFX.combo(5);generateG3();});
   $("#g3Stage").addEventListener("click",generateG3);
 }
-function collectG3(){g3Fields().forEach(f=>{const el=$("#g3_"+f.k);if(el)G3.vals[f.k]=el.value.trim();});}
+function collectG3(){g3Fields().forEach(f=>{const el=$("#g3_"+f.k);if(el&&poolWords(f.cat).includes(el.value))G3.vals[f.k]=el.value;});}
 function generateG3(){
   collectG3();
   const v={};
-  g3Fields().forEach(f=>{v[f.k]=G3.vals[f.k]||pick(WORDBANK[f.cat]);G3.vals[f.k]=v[f.k];const el=$("#g3_"+f.k);if(el)el.value=v[f.k];});
+  g3Fields().forEach(f=>{v[f.k]=poolWords(f.cat).includes(G3.vals[f.k])?G3.vals[f.k]:pickFromPool(f.cat);G3.vals[f.k]=v[f.k];const el=$("#g3_"+f.k);if(el)el.value=v[f.k];});
   const t=TEMPLATES[G3.tpl];
   G3.lines=t.build(v).map(l=>({who:l[0],text:l[1],punch:!!l[2]}));
   G3.idx=-1;G3.playing=false;G3.paused=false;
