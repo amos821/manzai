@@ -524,41 +524,6 @@ function operaSing(){if(!P.sound)return;const c=ac();if(!c)return;[523,659,784,1
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(cfg[2],t+.08);
   g.gain.setValueAtTime(cfg[2],t+dur-.14);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
   o.connect(g);routeOut(g,.5,cfg[3]);o.start(t);lfo.start(t);o.stop(t+dur+.03);lfo.stop(t+dur+.03);});});}
-/* ============ 一發藝人聲喊梗（TTS，每發專屬音高/語速） ============ */
-const GAG_VOICE={
- ada:{delay:150,parts:[{text:"全壘達——！",pitch:1.25,rate:1.02,vol:1}]},
- kangkang:{delay:60,parts:[{text:"健康！",pitch:1.25,rate:1.15,vol:1},{text:"健康！",pitch:1.5,rate:1.2,vol:1}]},
- liuxiang:{delay:380,parts:[{text:"開開猩猩！",pitch:.5,rate:.88,vol:1}]},
- dayi:{delay:280,parts:[{text:"清朝人！",pitch:.8,rate:.95,vol:1}]},
- baoya:{delay:90,parts:[{text:"牙齒爆出來了！",pitch:1.35,rate:1.22,vol:1}]},
- shaoye:{delay:40,parts:[{text:"嗨！",pitch:1.1,rate:1.3,vol:1},{text:"嗨！",pitch:1.2,rate:1.3,vol:1},{text:"嗨！",pitch:1.32,rate:1.3,vol:1},{text:"嗨！",pitch:1.45,rate:1.3,vol:1},{text:"雅塔剌嗨——！",pitch:1.55,rate:1.15,vol:1}]},
- hamu:{delay:520,parts:[{text:"OK嗎？",pitch:.62,rate:.58,vol:.85}]},
- aliang:{delay:80,parts:[{text:"椅子推進器，啟動——！",pitch:1.12,rate:1.05,vol:1}]},
- "d瓜":{delay:30,parts:[{text:"五顆地瓜！",pitch:1.2,rate:1.12,vol:1}]},
- dog:{delay:40,parts:[{text:"狗會說話嗎？",pitch:1.15,rate:1.0,vol:1}]},
- "jing-opera":{delay:30,parts:[{text:"歌——",pitch:1.85,rate:.78,vol:1},{text:"劇嗎——？",pitch:1.45,rate:.85,vol:1}]},
- "jing-clown":{delay:520,parts:[{text:"大家好！",pitch:1.65,rate:1.12,vol:1},{text:"我是啾啾哥哥——！",pitch:1.8,rate:1.08,vol:1}]}
-};
-GAG_VOICE.homerun=GAG_VOICE.ada;GAG_VOICE.health=GAG_VOICE.kangkang;
-GAG_VOICE.gorilla=GAG_VOICE.liuxiang;GAG_VOICE.qing=GAG_VOICE.dayi;
-GAG_VOICE.explosion=GAG_VOICE.baoya;GAG_VOICE.hai=GAG_VOICE.shaoye;
-GAG_VOICE.ok=GAG_VOICE.hamu;GAG_VOICE.rocket=GAG_VOICE.aliang;
-GAG_VOICE.potato=GAG_VOICE["d瓜"];GAG_VOICE.opera=GAG_VOICE["jing-opera"];
-GAG_VOICE.clown=GAG_VOICE["jing-clown"];
-let gagVoiceTimer=null;
-function gagVoice(key){const v=GAG_VOICE[key];if(!v||!P.sound)return;
- if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined")return;
- if(gagVoiceTimer)clearTimeout(gagVoiceTimer);
- gagVoiceTimer=setTimeout(()=>{if(!P.sound)return;
-  try{speechSynthesis.cancel();
-   const voice=(typeof ttsVoice==="function")?ttsVoice():null;
-   v.parts.forEach(part=>{
-    const u=new SpeechSynthesisUtterance(part.text);
-    if(voice)u.voice=voice;
-    u.lang="zh-TW";u.pitch=part.pitch;u.rate=part.rate;u.volume=part.vol==null?1:part.vol;
-    speechSynthesis.speak(u);});
-  }catch(e){}
- },v.delay||0);}
 /* ============ 一發藝專屬擬真合成音效（多層＋群眾反應） ============ */
 function noiseBuf(c,dur){const len=Math.max(1,Math.floor(c.sampleRate*dur)),buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;return buf;}
 /* 濾波噪聲：可掃頻、慢起音、立體聲定位、混響送出 */
@@ -654,7 +619,7 @@ const GAG_SFX={
    vTone({f:240,slide:520,dur:.18,type:"triangle",vol:.10,when:w+.32,attack:.01,vib:16,vibDepth:.05,pan:-.5+i*.25,verb:.35});
    fNoise({dur:.09,vol:.15,type:"lowpass",freq:720,when:w+.32,attack:.003,verb:.3});}
   crowdOoh(.55,.9);crowdLaugh(1.45,1.6,1.05);crowdCheer(1.7,1.5,.75);},
- /* 🐶 狗叫：人聲問完，汪！汪！汪！回應＋群眾大笑 */
+ /* 🐶 狗叫：汪！汪！汪！＋群眾大笑 */
  dog(){[.82,1.14,1.46].forEach((w,i)=>{const last=i===2;
    vTone({f:last?590:545,slide:225,dur:last?.34:.21,type:"sawtooth",vol:.3,bp:780,Q:1.5,when:w,attack:.008,hold:.06,spread:true,verb:.32});
    vTone({f:last?1180:1090,slide:500,dur:last?.28:.17,type:"square",vol:.06,bp:1420,Q:2,when:w,attack:.008,verb:.3});
@@ -697,7 +662,7 @@ const GAG_SFX={
    fNoise({dur:.27,vol:.075,type:"bandpass",freq:1600,Q:1.4,when:w,attack:.02,pan:.5,verb:.35});});
   [1.95,2.12].forEach(w=>fNoise({dur:.09,vol:.09,type:"bandpass",freq:520,Q:1.3,when:w,attack:.008,pan:-.55,verb:.3}));
   fNoise({dur:.05,vol:.07,type:"bandpass",freq:1700,Q:1.2,when:2.55,attack:.002,pan:.3,verb:.35});},
- /* 🎭 歌劇嗎：人聲先問，歌劇唱腔接上，唱完全場歡呼 */
+ /* 🎭 歌劇嗎：歌劇唱腔＋唱完全場歡呼 */
  opera(){setTimeout(()=>{operaSing();},780);crowdOoh(.15,.7);crowdCheer(2.55,2.1,1.1);},
  /* 🤡 啾啾哥哥：小丑喇叭＋馬戲團風琴＋群眾大笑歡呼 */
  clown(){[0,.42].forEach(off=>{tone(620,.34,"square",.15,off,940);tone(940,.2,"square",.11,off+.3,520);});
@@ -747,7 +712,7 @@ function drawGag(){
     +"<div class='sub'>"+(isNew?"✨ 新解鎖！圖鑑 "+P.gags.length+" / "+GAGS.length:"圖鑑 "+P.gags.length+" / "+GAGS.length)+(P.gags.length>=GAGS.length?"　🏅 一發藝圖鑑大師！":"")+"</div></div>";
   document.body.appendChild(fx);
   if(g.shake&&!reducedMotion){document.body.classList.remove("gagShake","gagShakeBig");void document.body.offsetWidth;document.body.classList.add(g.shake);}
-  try{g.sound();gagVoice(g.id);}catch(e){}
+  try{g.sound();}catch(e){}
   setTimeout(()=>{fx.remove();document.body.classList.remove("gagShake","gagShakeBig");},g.fx==="freeze"?2700:g.fx==="opera"?3600:2500);
 }
 
@@ -1054,7 +1019,7 @@ function answerG1(i){
     endRound("😐 敷衍吐槽，觀眾禮貌性笑了一下。（+"+pts+" 分，Combo 保持）","",r.react);return;
   }
   const perfect=zone==="perfect";
-  G1.combo++;G1.maxCombo=Math.max(G1.maxCombo,G1.combo);if(G1.combo>=10)unlock("全壘達強打者");if(G1.combo>=5){unlock("狗真的會說話");if(Math.random()<.75)setTimeout(()=>{const cg=pick([["全壘達～⚾！","homerun"],["健康健康！💪","health"],["開開猩猩！🦍","gorilla"],["牙齒爆出來了～🦷！","explosion"],["嗨嗨嗨嗨雅塔剌嗨！🔥","hai"]]);bigWord(cg[0],1100);try{GAG_SFX[cg[1]]();gagVoice(cg[1]);}catch(e){}},perfect?1050:150);}
+  G1.combo++;G1.maxCombo=Math.max(G1.maxCombo,G1.combo);if(G1.combo>=10)unlock("全壘達強打者");if(G1.combo>=5){unlock("狗真的會說話");if(Math.random()<.75)setTimeout(()=>{const cg=pick([["全壘達～⚾！","homerun"],["健康健康！💪","health"],["開開猩猩！🦍","gorilla"],["牙齒爆出來了～🦷！","explosion"],["嗨嗨嗨嗨雅塔剌嗨！🔥","hai"]]);bigWord(cg[0],1100);try{GAG_SFX[cg[1]]();}catch(e){}},perfect?1050:150);}
   const pts=(perfect?300:180)+G1.combo*40;G1.score+=pts;
   G1.meter=Math.min(100,G1.meter+(perfect?22:13));
   SFX.slap();setTimeout(()=>SFX.laugh(),90);SFX.combo(G1.combo);
@@ -2350,10 +2315,10 @@ function renderG3Stage(){
   $("#ttsStop").addEventListener("click",ttsStop);
   $("#ttsNext").addEventListener("click",()=>{ttsStop();advanceG3Line();});
   document.querySelectorAll("[data-speed]").forEach(el=>el.addEventListener("click",()=>{G3.speed=+el.dataset.speed;renderG3StageKeep();}));
-  $("#sfxHai").addEventListener("click",()=>{bigWord("嗨嗨嗨嗨雅塔剌嗨！！🔥",1300);GAG_SFX.hai();gagVoice("hai");confetti(80);});
-  $("#sfxOk").addEventListener("click",()=>{bigWord("……OK嗎？",1300);GAG_SFX.ok();gagVoice("ok");});
-  $("#sfxAda").addEventListener("click",()=>{bigWord("全壘達～⚾！！",1300);GAG_SFX.homerun();gagVoice("homerun");confetti(70);});
-  $("#sfxHealth").addEventListener("click",()=>{bigWord("健康健康！💪",1300);GAG_SFX.health();gagVoice("health");confetti(50);});
+  $("#sfxHai").addEventListener("click",()=>{bigWord("嗨嗨嗨嗨雅塔剌嗨！！🔥",1300);GAG_SFX.hai();confetti(80);});
+  $("#sfxOk").addEventListener("click",()=>{bigWord("……OK嗎？",1300);GAG_SFX.ok();});
+  $("#sfxAda").addEventListener("click",()=>{bigWord("全壘達～⚾！！",1300);GAG_SFX.homerun();confetti(70);});
+  $("#sfxHealth").addEventListener("click",()=>{bigWord("健康健康！💪",1300);GAG_SFX.health();confetti(50);});
   $("#g3Copy").addEventListener("click",e=>{const txt=g3ScriptText();if(navigator.clipboard)navigator.clipboard.writeText(txt);e.target.textContent="✅ 已複製完整段子！";});
   $("#g3Poster").addEventListener("click",makeG3Poster);
   $("#g3StageArea").scrollIntoView({behavior:"smooth",block:"start"});
