@@ -1516,7 +1516,7 @@ function charKind(ch){
 }
 function buildHints(a){
   const chars=[...a.name.replace(/\s/g,"")];
-  const pattern=chars.map((c,i)=>i===chars.length-1?c:"○").join("");
+  const pattern=chars.map(()=>"○").join("");
   const memberFirst=(a.memberNames&&a.memberNames.length)
     ? a.memberNames.map(n=>[...n.replace(/（.*?）/g,"")][0]+"○").join("、")
     : null;
