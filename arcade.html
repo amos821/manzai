@@ -1190,7 +1190,80 @@ const CAT_NAME={food:"食物",drink:"飲料",place:"地點",item:"物品",animal
 function pron(cat){return cat==="animal"?"牠":cat==="person"?"他":"它";}
 function edible(cat){return cat==="food"||cat==="drink";}
 function alive(cat){return cat==="animal"||cat==="person";}
-function measureOf(cat){return{food:"一份",drink:"一杯",animal:"一隻",person:"一位",vehicle:"一台",appliance:"一台",sport:"一項",place:"一個地方",abstract:"一種東西",item:"一個"}[cat]||"一個";}
+function measureWordFor(w,cat){
+  w=String(w||"");cat=cat||classifyWord(w);
+  const has=(...ks)=>ks.some(k=>w.includes(k));
+  switch(cat){
+    case"drink":return"杯";
+    case"animal":return"隻";
+    case"person":return"位";
+    case"appliance":return"台";
+    case"vehicle":return has("腳踏車","自行車","汽車","轎車","貨車","卡車","公車","計程車","警車","救護車","消防車","垃圾車","推車","輪椅","嬰兒車")?"輛":has("飛機")?"架":has("船","遊艇")?"艘":"台";
+    case"sport":return"項";
+    case"place":return"個";
+    case"abstract":return"種";
+    case"food":
+      if(has("地瓜球","地瓜","肉圓","車輪餅","湯圓","胡椒餅","太陽餅","鳳梨酥","紅豆餅","水煎包","小籠包","包子","饅頭","水餃","鍋貼","蒸餃","燒賣","粽子","雞蛋","茶葉蛋"))return"顆";
+      if(has("牛肉麵","拉麵","炒麵","炒飯","滷肉飯","稀飯","粥","湯","豆花","芒果冰","剉冰","冰淇淋","火鍋","碗粿","麵線","米粉","冬粉","河粉","義大利麵"))return"碗";
+      return"份";
+    default:
+      if(has("椅子","摺疊椅"))return"張";
+      if(has("悠遊卡","發票","公文","條碼","貼圖"))return"張";
+      if(has("藍白拖","拖鞋","鞋"))return"雙";
+      if(has("安全帽","帽子"))return"頂";
+      if(has("雨傘"))return"把";
+      if(has("鑰匙"))return"串";
+      if(has("塑膠袋"))return"個";
+      return"個";
+  }
+}
+function measureOf(cat){return"一"+measureWordFor("",cat);}
+/* 數量短語：數量欄的量詞若跟物品類別不合，保留數字、換成正確量詞（五顆珍奶→五杯珍奶） */
+function qtyPhrase(numRaw,itemWord){
+  const cat=classifyWord(itemWord),mw=measureWordFor(itemWord,cat);
+  const item=String(itemWord||"").replace(/^[一二三四五六七八九十百千兩半\d]+(顆|隻|個|打|排|箱|張|串|籃|份|碗|杯|瓶|盒|包|袋|台|輛|件|條|塊|片|根|支|本|雙|對|組|套|疊|堆|種|項|位|頂|把|艘|架)/,"");
+  let n=String(numRaw||"").trim();
+  if(!n)n="五"+mw;
+  if(/整排|籃子|半箱|一箱|整箱/.test(n))return n+item; /* 容器量詞跨類別都通： 一整排珍奶／半箱地瓜 */
+  const m=n.match(/^([一二三四五六七八九十百千兩半\d]+)(.*)$/);
+  if(!m)return n+item;
+  let num=m[1];const rest=m[2];
+  if(rest==="打")num=num==="兩"?"二十四":num==="一"?"十二":num; /* 兩打珍奶→二十四杯珍奶 */
+  return num+mw+item;
+}
+/* ---- 開場合理性：地點子類別 × 物品大小/類別，荒謬組合讓吐槽點破、裝傻圓回來 ---- */
+function placeSubtype(w){
+  w=String(w||"");
+  const has=(...ks)=>ks.some(k=>w.includes(k));
+  if(has("手扶梯","電梯","樓梯","車廂","待轉區","走廊","閘門","月台","月臺","自由座","通道","路口","斑馬線","天橋","地下道"))return"transit";
+  if(has("廁所門口","微波區","煎台前","鏡子前","櫃檯","門口","陽台"))return"tiny";
+  if(has("客廳","套房","頂樓加蓋","宿舍","廚房","地下室","房間","臥室","公寓","家裡","我家"))return"home";
+  if(has("公園","廣場","河濱","海邊","山上","廟口","沙灘","森林","河邊","湖邊","操場","頂樓"))return"outdoor";
+  if(has("夜市","攤位","全聯","便利商店","超商","市場","魚攤","福利社","百貨","家樂福","好市多","餐廳","熱炒","KTV","茶水間","店","攤","商場","賣場","超市","菜市場"))return"shop";
+  return"other";
+}
+function isLargeItem(w,cat){
+  return cat==="vehicle"||/冰箱|洗衣機|冷氣|電視|烘衣機|洗碗機|熱水器|冷凍櫃|沙發|床|衣櫃|鋼琴/.test(String(w||""));
+}
+/* 回傳 null（合理）或 {tsuk,boke} 兩句：吐槽點破＋裝傻圓場 */
+function openingCheck(placeWord,itemWord,itemCat){
+  const sub=placeSubtype(placeWord),large=isLargeItem(itemWord,itemCat);
+  const buyable=["appliance","item","vehicle","food","drink"].includes(itemCat);
+  if(!buyable||sub==="shop"||sub==="other")return null;
+  if(sub==="transit"){
+    if(large)return{tsuk:"等一下，在"+placeWord+"買"+itemWord+"？！那邊是通路，不是賣場欸！人來人往的，你是要擋路喔？",
+      boke:"店員說站那邊的人都會停下來看，曝光率最高。而且他還附贈一句：買了直接搭手扶梯送下樓，運費全免。"};
+    return{tsuk:"在"+placeWord+"買"+itemWord+"？那邊不是讓人通過的地方嗎？什麼時候變攤位了？",
+      boke:"老闆說那邊人流最多，站左邊的人走得慢，剛好有時間掏錢。這叫通路經濟學。"};
+  }
+  if(sub==="tiny"&&large)return{tsuk:"在"+placeWord+"買"+itemWord+"？！那個空間連轉身都有困難，"+itemWord+"是要放在哪裡？",
+    boke:"老闆說空間小才顯得"+itemWord+"大，這叫對比行銷。而且他保證搬得出去，搬不出去算他的。"};
+  if(sub==="home"&&large)return{tsuk:"你在"+placeWord+"買"+itemWord+"？店員是直接把賣場搬進你家喔？",
+    boke:"網購啊，送到家門口還幫忙安裝。只是我下單的時候，人剛好站在"+placeWord+"，這樣也算在那邊買的吧。"};
+  if(sub==="outdoor"&&large)return{tsuk:"在"+placeWord+"買"+itemWord+"？！戶外欸，下雨怎麼辦？插頭要插在哪裡？",
+    boke:"攤販說戶外展示才有氣勢，還附贈防水布。至於插頭，他說心誠則靈。"};
+  return null;
+}
 function featureLine(w,cat){
   switch(cat){
     case"food":return"台灣到處都看得到，聞起來很有存在感，吃下去整個人都醒了";
@@ -1296,6 +1369,8 @@ function milkBuild(v){
     abstract:"她說她找回來了，還跟我炫耀了十分鐘，說年輕人都沒有。",
     item:"她買到了，還買了兩個，說一個備用，弄丟也不怕。"
   }[ca]||"她買到了，還買了兩個，說一個備用。";
+  const milkChk=place?openingCheck(place,A,ca):null;
+  const endingFull=ending+(milkChk?"她還說店員就站在"+place+"賣，說那邊人來人往、曝光率最高，我聽完都不知道要先吐槽哪一句。":"");
   return [
   ["boke","欸，我媽剛剛打電話來，說她忘記一個東西叫什麼名字了，叫我幫她想。"],
   ["tsuk","好啊，你講特徵，我幫你猜。"],
@@ -1313,7 +1388,7 @@ function milkBuild(v){
   ["tsuk","那就不是"+A+"啦！！"],
   ["boke","但她補了一句，"+dims[2][2]+"。",1],
   ["tsuk","那就是"+A+"啊！！！從頭到尾都是"+A+"啊！！！",1],
-  ["boke","所以我媽剛剛傳訊息說，"+ending],
+  ["boke","所以我媽剛剛傳訊息說，"+endingFull],
   ["tsuk","你媽忘記的不是名字，是她每一句話都跟上一句打架啦！",1]
   ];
 }
@@ -1563,7 +1638,7 @@ function metaphorBuild(v){
   ["boke","欸欸欸，"+got],
   ["tsuk","那根本就是把"+v.food+"做成"+v.item+"的樣子啦！你看它，"+chain[0][0]+"！"],
   ["boke","哪有！"+p+"放在"+(classifyWord(v.place)==="place"?v.place:v.place+"旁邊")+"，整個氣場都不一樣了。"],
-  ["tsuk","氣場？"+chain[0][1]+"，這叫氣場？這叫現實啦！"],
+  ["tsuk",(openingCheck(v.place,v.item,ci)?"氣場？放在"+v.place+"？那邊是讓人通過的，不是讓你辦展覽的啦！":"氣場？")+chain[0][1]+"，這叫氣場？這叫現實啦！"],
   ["boke","可是"+(cp==="person"?v.person:"連"+v.person)+"都說很酷，還當場示範給我看。"],
   ["tsuk","示範？他示範完還"+(classifyWord(v.act)==="action"?v.act:"站在那邊看你")+"，那是他在忍笑啦！"],
   ["boke","你不懂啦，"+v.item+"跟"+v.food+"根本不一樣。"],
@@ -1583,30 +1658,45 @@ function metaphorBuild(v){
 /* ---- 模板五：菜冠式荒謬前提暴走（因果鏈） ---- */
 function saikanBuild(v){
   const ci=classifyWord(v.item),ca=classifyWord(v.animal),cf=classifyWord(v.food),cp=classifyWord(v.place),pa=pron(ca);
-  const numFood=edible(cf)?(v.food.startsWith(v.num)?v.food:v.num+v.food.replace(/^[一二三四五六七八九十百千兩半\d]+(顆|隻|個|打|排|箱|張|串|籃|份|碗|杯|瓶|盒|包|袋|台|輛|件|條|塊|片|根|支|本|雙|對|組|套|疊|堆)/,"")):v.num;
-  const buy=alive(ci)?"我昨天"+placePhrase(v.place)+"，遇到了"+v.item+"。":ci==="place"?"我昨天去了"+v.item+"。":ci==="abstract"?"我昨天"+placePhrase(v.place)+"，突然找回了"+v.item+"。":ci==="sport"?"我昨天"+placePhrase(v.place)+"，開始練"+v.item+"。":ci==="appliance"?"我昨天"+placePhrase(v.place)+"，買了一台"+v.item+"。":"我昨天"+placePhrase(v.place)+"，買了"+v.item+"。";
+  const numFood=qtyPhrase(v.num,v.food);
+  const buy=alive(ci)?"我昨天"+placePhrase(v.place)+"，遇到了"+v.item+"。":ci==="place"?"我昨天去了"+v.item+"。":ci==="abstract"?"我昨天"+placePhrase(v.place)+"，突然找回了"+v.item+"。":ci==="sport"?"我昨天"+placePhrase(v.place)+"，開始練"+v.item+"。":"我昨天"+placePhrase(v.place)+"，買了"+qtyPhrase("一",v.item)+"。";
+  const chk=openingCheck(v.place,v.item,ci);
+  const opening=chk?[["boke",buy],["tsuk",chk.tsuk],["boke",chk.boke],["tsuk","你還真的被說服了喔？！好啦，然後呢？"]]:[["boke",buy],["tsuk","就這樣？幹嘛講得像什麼不得了的事？"]];
+  /* 類別專屬名詞：排隊的是杯子／香味／插頭，急迫感也依類別（冰塊融化／食物涼掉） */
+  const lined={drink:"杯子排得整整齊齊，吸管還全部朝同一個方向，像在開會",
+    food:"排得整整齊齊，香味一起飄出來，像在開會",
+    appliance:"插頭排得整整齊齊，電源線還自己打結，像在開會",
+    animal:"排得整整齊齊，尾巴還一起搖，像在開會",
+    person:"站得整整齊齊，還自己排了隊形，像在開會"}[cf]||"排得整整齊齊，像在開會";
+  const stare={drink:"盯著杯子看，冰塊在裡面喀啦喀啦響",
+    food:"盯著看，鼻子還一直動，香味太明顯了",
+    appliance:"盯著看，耳朵還貼過去聽嗶嗶聲"}[cf]||("盯著"+numFood+"看");
+  const stareTsuk=ca!=="animal"?mismatchTsuk(v.animal,ca):
+    cf==="drink"?"盯著看又怎樣？杯子裡有珍珠，誰看了不想喝一口啊。":
+    cf==="food"?"盯著看又怎樣？台灣的動物聞到香味都這樣啊。":
+    "盯著看又怎樣？"+pa+"只是好奇啦。";
+  const urgency={drink:"，冰塊都快融化了",food:"，再等下去都要涼了",appliance:"，插頭都準備好了"}[cf]||"";
   const shopWhat=ci==="sport"?"開一間"+v.item+"教室":ci==="appliance"?"開一間店，專門展示"+v.item:edible(cf)?"開一間店，賣"+v.food:"開一間店，賣夢想";
-  const needNext=ci==="appliance"?"店裡要先拉電線，不然"+v.item+"插不了電，客人只能看它裝死":ci==="sport"?"要先找教練，不然學生來了只能看我們兩個抽筋":edible(cf)?"要先試賣，不然"+v.food+"準備太多，賣不完就浪費了":"要先想清楚賣什麼，不然客人進來會以為走錯店";
-  return [
-  ["boke",buy],
-  ["tsuk","就這樣？幹嘛講得像什麼不得了的事？"],
-  ["boke","問題是，旁邊還附了"+numFood+"，排得整整齊齊，像在開會。"],
+  const needNext=ci==="appliance"?"店裡要先拉電線，不然"+v.item+"插不了電，客人只能看它裝死":ci==="sport"?"要先找教練，不然學生來了只能看我們兩個抽筋":cf==="drink"?"要先試賣，不然"+v.food+"放太久冰塊融化，客人喝到的是糖水":edible(cf)?"要先試賣，不然"+v.food+"準備太多，賣不完就浪費了":"要先想清楚賣什麼，不然客人進來會以為走錯店";
+  const giftNoun=cf==="drink"?"附贈飲料":cf==="food"?"附贈食物":"附贈的東西";
+  return opening.concat([
+  ["boke","問題是，旁邊還附了"+numFood+"，"+lined+"。"],
   ["tsuk","開什麼會啦！"+numFood+"排整齊，那叫擺攤，不叫開會！"],
-  ["boke","我本來也這樣想。結果"+v.animal+"就坐在旁邊，盯著"+numFood+"看。"],
-  ["tsuk",ca!=="animal"?mismatchTsuk(v.animal,ca):("盯著看又怎樣？台灣的"+CAT_NAME[ca]+"看到吃的都這樣啊。")],
-  ["boke","然後"+pa+"開口了。"+pa+"說：「你終於來了，"+numFood+"都排好隊了，就等你。」"],
+  ["boke","我本來也這樣想。結果"+v.animal+"就坐在旁邊，"+stare+"。"],
+  ["tsuk",stareTsuk],
+  ["boke","然後"+pa+"開口了。"+pa+"說：「你終於來了，"+numFood+"都排好隊了"+urgency+"，就等你。」"],
   ["tsuk","等一下，"+pa+"說話了？！而且為什麼"+numFood+"排隊是在等你？"],
   ["boke","因為"+pa+"說，這是開店的徵兆。"+v.item+"加"+numFood+"，組合起來就是一家店的雛形。"],
-  ["tsuk","雛形？這組合怎麼看都只是你買東西附贈食物啦！"],
+  ["tsuk","雛形？這組合怎麼看都只是你買東西"+giftNoun+"啦！"],
   ["boke","所以"+pa+"決定要"+shopWhat+"，還說店面就選在"+(cp==="place"?v.place:v.place+"旁邊")+"，因為那邊人多。"],
-  ["tsuk","人多？"+(cp==="place"?v.place:v.place)+"人多是因為大家路過，不是來消費的啦！"],
+  ["tsuk","人多？"+v.place+"人多是因為大家路過，不是來消費的啦！"],
   ["boke","路過就是潛在客人。所以下一步，"+needNext+"。"],
   ["tsuk","你已經在想下一步了？！你從哪一句開始變成合夥人的？",1],
   ["boke","從"+pa+"拿出名片那一刻。名片上印著"+v.item+"專賣，地址就是"+(cp==="place"?v.place:v.place+"旁邊")+"。"],
   ["tsuk","名片都印好了？！地址還寫好了？！這根本是預謀的吧！"],
   ["boke","預謀也好，徵兆也好，"+numFood+"都排好隊了，我不投資說不過去。下個月開幕，你來剪綵。"],
   ["tsuk","剪什麼綵啦！我到底是從哪一句開始被你拖下水的啦！",1]
-  ];
+  ]);
 }
 const TEMPLATES=[
 {id:"milk",name:"【牛奶男孩式詭辯】我媽忘記那個東西叫什麼了",desc:"媽媽忘記名字，特徵在同一維度兩極來回跳，吐槽在「就是它／就不是它」之間荒謬輪迴。食物、家電、運動各走各的模式。",
