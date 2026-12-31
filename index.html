@@ -6034,7 +6034,7 @@ document.addEventListener("submit", e => {
 });
 document.addEventListener("click", e => {
   const tab = e.target.closest("nav a[data-tab]");
-  if(tab){ e.preventDefault(); activeTab = tab.dataset.tab; history.replaceState(null,"","#"+activeTab); applyTab(); window.scrollTo({top:0,behavior:"smooth"}); return; }
+  if(tab){ e.preventDefault(); activeTab = tab.dataset.tab; history.replaceState(null,"",activeTab==="taiwan"?location.pathname:"#"+activeTab); applyTab(); window.scrollTo({top:0,behavior:"smooth"}); return; }
   const ft = e.target.closest("[data-toggle-filters]");
   if(ft){ const r = ft.dataset.toggleFilters; filtersOpen[r] = !filtersOpen[r]; refreshGallery(r); }
 });
