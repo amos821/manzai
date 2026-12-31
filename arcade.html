@@ -2021,20 +2021,20 @@ const TEMPLATES=[
  fields:[{k:"a",label:"那個東西（食物／家電／運動／動物都可以）",cat:"milkA"},{k:"e",label:"媽媽在哪裡看到／買到（地點）",cat:"place"}],
  build:v=>milkBuild(v)},
 {id:"takurou",name:"【たくろう式大喜利・隆重介紹】一本正經介紹大人物",desc:"たくろう《ビバリーヒルズ》式大喜利隆重介紹：主角依類別分流——人物是州長級大人物、家電開產品發表會、食物是國宴評審、運動是體育主播實況，裝傻一本正經連續介紹，吐槽幾乎不吐槽、溫和接受，自謙一句「一點點」貫穿全段，笑點全在落差。",
- fields:[{k:"main",label:"主角（人物／房東的兒子／家電／食物／運動都可以）",cat:"milkA"},{k:"side",label:"配角人物（左右手／研發長／主廚）",cat:"person"},{k:"place",label:"隆重場合的地點",cat:"place"},{k:"food",label:"宴席／補給的食物",cat:"food"},{k:"act",label:"日常小事（演講主題／行程）",cat:"action"}],
- build:v=>tutorialBuild(v)},
+ fields:[{k:"main",label:"主角（人物／房東的兒子／家電／食物／運動都可以）",cat:"milkA"},{k:"side",label:"配角人物（左右手／研發長／主廚）",cat:"person"},{k:"act",label:"日常小事（演講主題／行程）",cat:"action"}],
+ build:v=>tutorialBuild({place:pick(["阿嬤家客廳","熱炒店包廂","廟口廣場","河濱公園","公司茶水間","夜市套圈圈攤位"]),food:pick(["滷肉飯加半熟蛋","鹽酥雞加九層塔","蚵仔煎","牛肉麵","大腸包小腸","臭豆腐"].filter(x=>x!==v.main)),...v})},
 {id:"quantum",name:"【正經胡說八道】台灣日常的量子力學分析",desc:"用科學理論硬凹台灣日常：現象→假設→實驗→數據→結論，證據全部從選的詞的類別特徵長出來，吐槽一路打臉。",
- fields:[{k:"thing",label:"台灣日常鳥事／物品（家電／運動也可以）",cat:"thingPlus"},{k:"place",label:"事發地點",cat:"place"},{k:"person",label:"幕後黑手（人物）",cat:"person"},{k:"food",label:"對照組（食物）",cat:"food"},{k:"emo",label:"你的狀態",cat:"emotion"}],
- build:v=>quantumBuild(v)},
+ fields:[{k:"thing",label:"台灣日常鳥事／物品（家電／運動也可以）",cat:"thingPlus"},{k:"place",label:"事發地點",cat:"place"},{k:"person",label:"幕後黑手（人物）",cat:"person"}],
+ build:v=>quantumBuild({food:pick(["五顆地瓜","臭豆腐","滷肉飯加半熟蛋","雞排切塊不加辣","地瓜球"]),emo:pick(WORDBANK.emotion),...v})},
 {id:"metaphor",name:"【高速比喻吐槽】這根本就是…",desc:"比喻鏈一層扣一層：像因為共同特徵→所以會有同樣下場→所以你的人生也一樣，吐槽高速連打，結尾回收開頭。",
- fields:[{k:"item",label:"剛買的離譜物品（家電／運動也可以）",cat:"thingPlus"},{k:"person",label:"遇到的怪人",cat:"person"},{k:"food",label:"比喻用的食物",cat:"food"},{k:"place",label:"炫耀的地點",cat:"place"},{k:"act",label:"怪人的行為",cat:"action"}],
- build:v=>metaphorBuild(v)},
+ fields:[{k:"item",label:"剛買的離譜物品（家電／運動也可以）",cat:"thingPlus"},{k:"person",label:"遇到的怪人",cat:"person"},{k:"food",label:"比喻用的食物",cat:"food"}],
+ build:v=>metaphorBuild({place:pick(["夜市套圈圈攤位","廟口廣場","河濱公園","阿嬤家客廳","全聯福利中心"]),act:pick(["在電梯裡裝沒事","對著鏡子練笑容","假裝手機沒電","排隊排到睡著","跟導航吵架"]),...v})},
 {id:"saikan",name:"【菜冠式荒謬前提暴走】五顆地瓜與會說話的狗",desc:"荒謬前提一步步造成下一步：附贈食物排隊→動物開口→開店徵兆→找店面→印名片，吐槽被因果鏈拖下水。",
- fields:[{k:"item",label:"荒謬前提的物品（家電／運動也可以）",cat:"thingPlus"},{k:"num",label:"數量＋單位",cat:"quantity"},{k:"animal",label:"會做某事的動物",cat:"animal"},{k:"place",label:"事發地點",cat:"place"},{k:"food",label:"關鍵食物",cat:"food"}],
- build:v=>saikanBuild(v)},
+ fields:[{k:"item",label:"荒謬前提的物品（家電／運動也可以）",cat:"thingPlus"},{k:"num",label:"數量＋單位",cat:"quantity"},{k:"animal",label:"會做某事的動物",cat:"animal"},{k:"food",label:"關鍵食物",cat:"food"}],
+ build:v=>saikanBuild({place:pick(["夜市套圈圈攤位","廟口廣場","全聯福利中心","河濱公園","菜市場魚攤"]),...v})},
 {id:"tutorial",name:"【Tutorial式狂氣妄想・病態執著】愛上它了怎麼辦",desc:"Tutorial式狂氣妄想：裝傻對主角病態專情，相遇→每日儀式→吃醋假想敵→危機→把所有中性訊號都解讀成愛，吐槽每一步點破現實。家電嗶嗶叫是回訊息、已讀不回是高段位拉扯。",
- fields:[{k:"main",label:"執著的對象（人物／家電／食物／動物都可以）",cat:"milkA"},{k:"place",label:"相遇地點",cat:"place"},{k:"act",label:"日常小事",cat:"action"},{k:"rival",label:"假想敵（人物）",cat:"person"}],
- build:v=>obsessionBuild(v)}
+ fields:[{k:"main",label:"執著的對象（人物／家電／食物／動物都可以）",cat:"milkA"},{k:"place",label:"相遇地點",cat:"place"},{k:"rival",label:"假想敵（人物）",cat:"person"}],
+ build:v=>obsessionBuild({act:pick(["去超商微波","用台語點餐","把鬧鐘按掉繼續睡","排隊排到睡著","在雨中保護雞排"]),...v})}
 ];
 let G3=null;
 function startG3(){
