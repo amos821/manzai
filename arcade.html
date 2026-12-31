@@ -948,6 +948,37 @@ footer{border-top:3px solid #241a12;color:#6d5f4c}
 footer a{color:var(--ochre2)}
 @media(max-width:560px){.hero h1{text-shadow:3px 3px 0 var(--yellow),6px 6px 0 rgba(150,104,31,.45)}.rescue{box-shadow:7px 7px 0 var(--yellow),7px 7px 0 3px #241a12}.stage,.g3stage{box-shadow:0 0 0 4px rgba(251,244,226,.9),8px 9px 0 rgba(36,26,18,.85)}}
 
+/* ===== VIVID ORANGE-RED ACCENTS 2026-12-31 =====
+   Amos: red blocks OK, but vivid like BBFFMF #ff5a00 — no dull
+   tomato/terracotta. Cream base stays large, Crash yellow + warm
+   black primary, vivid orange-red secondary blocks, teal/ochre minor. */
+:root{--vivid:#ff5a00;--orange:#ff5a00}
+body:after{background:linear-gradient(90deg,#241a12 0 18%,var(--yellow) 18% 38%,var(--vivid) 38% 58%,var(--deepteal) 58% 78%,var(--ochre) 78% 100%)}
+::selection{background:var(--vivid);color:#fff8e8}
+.hero h1{text-shadow:4px 4px 0 var(--yellow),9px 9px 0 var(--vivid)}
+.hero .heroSub{background:linear-gradient(90deg,#241a12,var(--yellow) 45%,var(--vivid)) left bottom/100% 5px no-repeat}
+/* ticker: BBFFMF-style vivid marquee strip */
+.ticker{background:var(--vivid);border:3px solid #241a12;border-left:10px solid #241a12;color:#241a12;box-shadow:6px 6px 0 #241a12}
+/* rescue: warm black block, vivid button + hazard strip */
+.rescue{box-shadow:10px 10px 0 var(--vivid),10px 10px 0 3px #241a12}
+.rescue h2{text-shadow:3px 3px 0 var(--vivid)}
+.rescue:after{background:repeating-linear-gradient(45deg,#171207 0 14px,var(--vivid) 14px 28px)}
+.rescueBtn{background:var(--vivid);color:#fff8e8;border-color:#241a12;box-shadow:6px 6px 0 rgba(0,0,0,.85)}
+.rescueBtn:hover{filter:brightness(1.08)}
+.gagChip.got:nth-child(even){background:var(--vivid);color:#fff8e8}
+/* game card 1 identity: vivid */
+.menu .card:nth-child(1):before{background:var(--vivid)}
+.menu .card:nth-child(1) .best{background:var(--vivid);color:#fff8e8}
+.menu .card:nth-child(1):after{background:var(--vivid);color:#fff8e8}
+.menu .card:nth-child(1):hover{box-shadow:13px 13px 0 var(--vivid)}
+/* badges / labels / primary buttons: vivid hard shadows */
+.badge{box-shadow:3px 3px 0 var(--vivid)}
+.homeTab.sel{box-shadow:4px 4px 0 var(--vivid)}
+.btn.primary{box-shadow:5px 5px 0 var(--vivid)}
+.btn.primary:hover{box-shadow:8px 8px 0 var(--vivid)}
+.opt.wrong{border-color:var(--vivid);color:#e8dcc4}
+.feedback.bad{color:var(--vivid)}
+@media(max-width:560px){.hero h1{text-shadow:3px 3px 0 var(--yellow),6px 6px 0 var(--vivid)}.rescue{box-shadow:7px 7px 0 var(--vivid),7px 7px 0 3px #241a12}}
 </style>
 </head>
 <body>
