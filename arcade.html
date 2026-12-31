@@ -425,8 +425,8 @@ const TICKER=["提示：遇到冷場時，大喊一聲『嗨嗨嗨嗨雅塔剌�
 /* ============ Web Audio 合成音效 ============ */
 let AC=null;
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC;}
-function tone(f,dur,type,vol,when,slide){if(!P.sound)return;const c=ac();if(!c)return;const t=c.currentTime+(when||0);const o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,slide),t+dur);g.gain.setValueAtTime(vol||.18,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.02);}
-function noise(dur,vol,when,fc){if(!P.sound)return;const c=ac();if(!c)return;const t=c.currentTime+(when||0);const len=Math.floor(c.sampleRate*dur);const buf=c.createBuffer(1,len,c.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);const src=c.createBufferSource();src.buffer=buf;const f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=fc||1200;const g=c.createGain();g.gain.setValueAtTime(vol||.25,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);src.connect(f).connect(g).connect(c.destination);src.start(t);}
+function tone(f,dur,type,vol,when,slide){if(!P.sound)return;const c=ac();if(!c)return;const t=c.currentTime+(when||0);const o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,slide),t+dur);g.gain.setValueAtTime(vol||.18,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);routeOut(g,.12);o.start(t);o.stop(t+dur+.02);}
+function noise(dur,vol,when,fc){if(!P.sound)return;const c=ac();if(!c)return;const t=c.currentTime+(when||0);const len=Math.floor(c.sampleRate*dur);const buf=c.createBuffer(1,len,c.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);const src=c.createBufferSource();src.buffer=buf;const f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=fc||1200;const g=c.createGain();g.gain.setValueAtTime(vol||.25,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);src.connect(f);f.connect(g);routeOut(g,.15);src.start(t);}
 const SFX={
   slap(){noise(.09,.5,0,2600);tone(180,.09,"square",.22,0,60);},
   laugh(){for(let i=0;i<7;i++){noise(.16,.20,i*.13,900+Math.random()*700);tone(320+Math.random()*260,.12,"sawtooth",.045,i*.13,180);}noise(.8,.14,.2,1400);},
@@ -490,14 +490,78 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)BGM.stop();
 $("#bgmBtn").addEventListener("click",e=>{e.stopPropagation();P.bgm=!P.bgm;save();updateBgmBtn();if(P.bgm)BGM.start();else BGM.stop();});
 updateBgmBtn();
 function updateSoundBtn(){$("#soundBtn").textContent=P.sound?"🔊 音效開啟":"🔇 靜音";}
-$("#soundBtn").addEventListener("click",()=>{P.sound=!P.sound;save();updateSoundBtn();if(P.sound)SFX.ding(4);});
+$("#soundBtn").addEventListener("click",()=>{P.sound=!P.sound;save();updateSoundBtn();if(!P.sound&&window.speechSynthesis)try{speechSynthesis.cancel();}catch(e){}if(P.sound)SFX.ding(4);});
 function bigWord(text,ms){const b=$("#bigword");b.querySelector("span").textContent=text;b.classList.remove("hidden");const s=b.querySelector("span");s.style.animation="none";void s.offsetWidth;s.style.animation="";setTimeout(()=>b.classList.add("hidden"),ms||1100);}
 
 /* ============ 台灣漫才一發藝急救箱 ============ */
-function operaSing(){if(!P.sound)return;const c=ac();if(!c)return;[523,659,784,1047].forEach((f,i)=>{const t=c.currentTime+i*.34,dur=i===3?1.15:.42;const o=c.createOscillator(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();o.type="sine";o.frequency.value=f;lfo.frequency.value=5.6;lg.gain.value=f*.012;lfo.connect(lg).connect(o.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.07);g.gain.setValueAtTime(.2,t+dur-.12);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(c.destination);o.start(t);lfo.start(t);o.stop(t+dur+.03);lfo.stop(t+dur+.03);});}
-/* ============ 一發藝專屬擬真合成音效 ============ */
+/* 主輸出：壓縮器限幅＋回聲混響，讓音效可以更大聲、更滿而不爆音 */
+let MASTER=null;
+function masterIn(){const c=ac();if(!c)return null;
+ if(!MASTER){try{
+  const comp=c.createDynamicsCompressor();
+  comp.threshold.value=-16;comp.knee.value=20;comp.ratio.value=10;comp.attack.value=.003;comp.release.value=.25;
+  const mg=c.createGain();mg.gain.value=.95;comp.connect(mg);mg.connect(c.destination);
+  const verbIn=c.createGain();verbIn.gain.value=1;
+  const verbOut=c.createGain();verbOut.gain.value=.55;verbOut.connect(comp);
+  [[.113,.36,3200],[.167,.30,2400],[.229,.24,1600]].forEach(cfg=>{
+   const d=c.createDelay(1);d.delayTime.value=cfg[0];
+   const fb=c.createGain();fb.gain.value=cfg[1];
+   const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=cfg[2];
+   verbIn.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(verbOut);});
+  MASTER={input:comp,verb:verbIn};
+ }catch(e){MASTER={input:c.destination,verb:null};}}
+ return MASTER;}
+function routeOut(node,verbAmt,pan){const c=ac(),m=masterIn();if(!c||!m)return;
+ let head=node;
+ if(pan&&c.createStereoPanner){try{const p=c.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));node.connect(p);head=p;}catch(e){}}
+ head.connect(m.input);
+ if(verbAmt&&m.verb){const s=c.createGain();s.gain.value=verbAmt;head.connect(s);s.connect(m.verb);}}
+function operaSing(){if(!P.sound)return;const c=ac();if(!c)return;[523,659,784,1047].forEach((f,i)=>{const t=c.currentTime+i*.34,dur=i===3?1.35:.46;
+ [[f,"sine",.24,0],[f*2,"triangle",.07,.14],[f*.5,"sine",.10,-.12]].forEach(cfg=>{
+  const o=c.createOscillator(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();
+  o.type=cfg[1];o.frequency.value=cfg[0];lfo.frequency.value=5.6;lg.gain.value=cfg[0]*.013;
+  lfo.connect(lg).connect(o.frequency);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(cfg[2],t+.08);
+  g.gain.setValueAtTime(cfg[2],t+dur-.14);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);routeOut(g,.5,cfg[3]);o.start(t);lfo.start(t);o.stop(t+dur+.03);lfo.stop(t+dur+.03);});});}
+/* ============ 一發藝人聲喊梗（TTS，每發專屬音高/語速） ============ */
+const GAG_VOICE={
+ ada:{delay:150,parts:[{text:"全壘達——！",pitch:1.25,rate:1.02,vol:1}]},
+ kangkang:{delay:60,parts:[{text:"健康！",pitch:1.25,rate:1.15,vol:1},{text:"健康！",pitch:1.5,rate:1.2,vol:1}]},
+ liuxiang:{delay:380,parts:[{text:"開開猩猩！",pitch:.5,rate:.88,vol:1}]},
+ dayi:{delay:280,parts:[{text:"清朝人！",pitch:.8,rate:.95,vol:1}]},
+ baoya:{delay:90,parts:[{text:"牙齒爆出來了！",pitch:1.35,rate:1.22,vol:1}]},
+ shaoye:{delay:40,parts:[{text:"嗨！",pitch:1.1,rate:1.3,vol:1},{text:"嗨！",pitch:1.2,rate:1.3,vol:1},{text:"嗨！",pitch:1.32,rate:1.3,vol:1},{text:"嗨！",pitch:1.45,rate:1.3,vol:1},{text:"雅塔剌嗨——！",pitch:1.55,rate:1.15,vol:1}]},
+ hamu:{delay:520,parts:[{text:"OK嗎？",pitch:.62,rate:.58,vol:.85}]},
+ aliang:{delay:80,parts:[{text:"椅子推進器，啟動——！",pitch:1.12,rate:1.05,vol:1}]},
+ "d瓜":{delay:30,parts:[{text:"五顆地瓜！",pitch:1.2,rate:1.12,vol:1}]},
+ dog:{delay:40,parts:[{text:"狗會說話嗎？",pitch:1.15,rate:1.0,vol:1}]},
+ "jing-opera":{delay:30,parts:[{text:"歌——",pitch:1.85,rate:.78,vol:1},{text:"劇嗎——？",pitch:1.45,rate:.85,vol:1}]},
+ "jing-clown":{delay:520,parts:[{text:"大家好！",pitch:1.65,rate:1.12,vol:1},{text:"我是啾啾哥哥——！",pitch:1.8,rate:1.08,vol:1}]}
+};
+GAG_VOICE.homerun=GAG_VOICE.ada;GAG_VOICE.health=GAG_VOICE.kangkang;
+GAG_VOICE.gorilla=GAG_VOICE.liuxiang;GAG_VOICE.qing=GAG_VOICE.dayi;
+GAG_VOICE.explosion=GAG_VOICE.baoya;GAG_VOICE.hai=GAG_VOICE.shaoye;
+GAG_VOICE.ok=GAG_VOICE.hamu;GAG_VOICE.rocket=GAG_VOICE.aliang;
+GAG_VOICE.potato=GAG_VOICE["d瓜"];GAG_VOICE.opera=GAG_VOICE["jing-opera"];
+GAG_VOICE.clown=GAG_VOICE["jing-clown"];
+let gagVoiceTimer=null;
+function gagVoice(key){const v=GAG_VOICE[key];if(!v||!P.sound)return;
+ if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined")return;
+ if(gagVoiceTimer)clearTimeout(gagVoiceTimer);
+ gagVoiceTimer=setTimeout(()=>{if(!P.sound)return;
+  try{speechSynthesis.cancel();
+   const voice=(typeof ttsVoice==="function")?ttsVoice():null;
+   v.parts.forEach(part=>{
+    const u=new SpeechSynthesisUtterance(part.text);
+    if(voice)u.voice=voice;
+    u.lang="zh-TW";u.pitch=part.pitch;u.rate=part.rate;u.volume=part.vol==null?1:part.vol;
+    speechSynthesis.speak(u);});
+  }catch(e){}
+ },v.delay||0);}
+/* ============ 一發藝專屬擬真合成音效（多層＋群眾反應） ============ */
 function noiseBuf(c,dur){const len=Math.max(1,Math.floor(c.sampleRate*dur)),buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;return buf;}
-/* 濾波噪聲：可掃頻、慢起音（歡呼/風/火箭/爆炸共用） */
+/* 濾波噪聲：可掃頻、慢起音、立體聲定位、混響送出 */
 function fNoise(o){if(!P.sound)return;const c=ac();if(!c)return;const t=c.currentTime+(o.when||0),dur=o.dur||.5;
  const src=c.createBufferSource();src.buffer=noiseBuf(c,dur+.05);
  const f=c.createBiquadFilter();f.type=o.type||"bandpass";f.Q.value=o.Q||.8;
@@ -507,80 +571,140 @@ function fNoise(o){if(!P.sound)return;const c=ac();if(!c)return;const t=c.curren
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+atk);
  if(o.hold)g.gain.setValueAtTime(v,t+atk+o.hold);
  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
- src.connect(f).connect(g).connect(c.destination);src.start(t);src.stop(t+dur+.05);}
-/* 有起音包絡的振盪器（吼叫/狗叫/哨音共用），可加顫音與 AM 咆哮調變 */
+ src.connect(f);f.connect(g);routeOut(g,o.verb==null?.18:o.verb,o.pan||0);
+ src.start(t);src.stop(t+dur+.05);}
+/* 有起音包絡的振盪器：顫音、AM 咆哮、雙振盪器微失諧立體聲 */
 function vTone(o){if(!P.sound)return;const c=ac();if(!c)return;const t=c.currentTime+(o.when||0),dur=o.dur||.3;
- const osc=c.createOscillator();osc.type=o.type||"sine";osc.frequency.setValueAtTime(o.f,t);
- if(o.slide)osc.frequency.exponentialRampToValueAtTime(Math.max(25,o.slide),t+dur);
  const g=c.createGain(),v=o.vol||.18,atk=o.attack||.015;
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+atk);
  if(o.hold)g.gain.setValueAtTime(v,t+atk+o.hold);
  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
- let head=osc;
- if(o.bp){const f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=o.bp;f.Q.value=o.Q||1.5;osc.connect(f);head=f;}
- if(o.lp){const f=c.createBiquadFilter();f.type="lowpass";f.frequency.value=o.lp;head.connect(f);head=f;}
- head.connect(g).connect(c.destination);
- if(o.vib){const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=o.vib;lg.gain.value=o.f*(o.vibDepth||.01);lfo.connect(lg).connect(osc.frequency);lfo.start(t);lfo.stop(t+dur+.05);}
- if(o.am){const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=o.am;lg.gain.value=v*.55;lfo.connect(lg).connect(g.gain);lfo.start(t);lfo.stop(t+dur+.05);}
- osc.start(t);osc.stop(t+dur+.05);}
-function thump(when,vol,freq,dur){vTone({f:freq||130,slide:45,dur:dur||.22,type:"sine",vol:vol||.4,when:when||0,attack:.004});}
+ let head=g;
+ if(o.lp){const f=c.createBiquadFilter();f.type="lowpass";f.frequency.value=o.lp;f.connect(g);head=f;}
+ if(o.bp){const f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=o.bp;f.Q.value=o.Q||1.5;f.connect(head);head=f;}
+ const oscs=[];
+ const mkOsc=(detune,pan)=>{const osc=c.createOscillator();osc.type=o.type||"sine";
+  osc.frequency.setValueAtTime(o.f,t);
+  if(o.slide)osc.frequency.exponentialRampToValueAtTime(Math.max(25,o.slide),t+dur);
+  if(osc.detune)osc.detune.value=detune||0;
+  if(pan&&c.createStereoPanner){try{const p=c.createStereoPanner();p.pan.value=pan;osc.connect(p);p.connect(head);}catch(e){osc.connect(head);}}
+  else osc.connect(head);
+  oscs.push(osc);return osc;};
+ if(o.spread){mkOsc(-8,-.45);mkOsc(8,.45);}else mkOsc(o.detune||0,0);
+ routeOut(g,o.verb==null?.22:o.verb,o.spread?0:(o.pan||0));
+ if(o.vib){const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=o.vib;lg.gain.value=o.f*(o.vibDepth||.01);
+  lfo.connect(lg);oscs.forEach(osc=>lg.connect(osc.frequency));lfo.start(t);lfo.stop(t+dur+.05);}
+ if(o.am){const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=o.am;lg.gain.value=v*.55;
+  lfo.connect(lg).connect(g.gain);lfo.start(t);lfo.stop(t+dur+.05);}
+ oscs.forEach(osc=>{osc.start(t);osc.stop(t+dur+.05);});}
+function thump(when,vol,freq,dur){vTone({f:freq||130,slide:42,dur:dur||.24,type:"sine",vol:vol||.45,when:when||0,attack:.004,verb:.3});}
+/* 群眾歡呼：多層噪聲床＋個別喊聲＋拍手＋口哨，左右散開 */
+function crowdCheer(when,dur,inten){when=when||0;dur=dur||1.7;inten=inten||1;
+ [[380,-.55],[720,-.25],[1250,.15],[2100,.5],[3200,.75]].forEach((cfg,i)=>{
+  fNoise({dur:dur,vol:(.17-i*.02)*inten,type:"bandpass",freq:cfg[0],Q:.65,when:when,attack:.26,hold:dur*.38,pan:cfg[1],verb:.38});});
+ const shouts=Math.round(15*inten);
+ for(let i=0;i<shouts;i++){const w=when+.06+Math.random()*Math.max(.1,dur-.4);
+  vTone({f:300+Math.random()*440,slide:210+Math.random()*320,dur:.18+Math.random()*.24,type:"sawtooth",vol:.032*inten,bp:880+Math.random()*750,Q:2.4,when:w,attack:.04,pan:Math.random()*1.6-.8,verb:.42});}
+ for(let i=0;i<Math.round(11*inten);i++){const w=when+.08+Math.random()*Math.max(.1,dur-.35),pan=Math.random()*1.7-.85;
+  fNoise({dur:.045,vol:.11*inten,type:"bandpass",freq:1500+Math.random()*900,Q:1.1,when:w,attack:.002,pan:pan,verb:.32});
+  fNoise({dur:.04,vol:.065*inten,type:"bandpass",freq:1900,Q:1.1,when:w+.09,attack:.002,pan:pan,verb:.32});}
+ if(inten>=.85)vTone({f:2320,slide:2780,dur:.55,type:"sine",vol:.05,when:when+.32,attack:.05,vib:24,vibDepth:.02,pan:.42,verb:.3});}
+/* 群眾笑聲：一串串哈哈哈（共振峰短音、音高漸降、多人錯開） */
+function crowdLaugh(when,dur,inten){when=when||0;dur=dur||1.4;inten=inten||1;
+ fNoise({dur:dur,vol:.09*inten,type:"bandpass",freq:950,Q:.7,when:when,attack:.18,hold:dur*.3,verb:.4});
+ const voices=Math.round(7*inten);
+ for(let vI=0;vI<voices;vI++){const base=when+Math.random()*.28,pitch=340+Math.random()*330,pan=Math.random()*1.6-.8;
+  const has=3+Math.floor(Math.random()*3);
+  for(let h=0;h<has;h++){const w=base+h*(.13+Math.random()*.05);
+   if(w>when+dur)break;
+   vTone({f:pitch*(1-h*.06),slide:pitch*.72,dur:.11,type:"sawtooth",vol:.034*inten,bp:820+Math.random()*420,Q:2.6,when:w,attack:.018,pan:pan,verb:.42});
+   fNoise({dur:.07,vol:.028*inten,type:"bandpass",freq:1600,Q:1.2,when:w,attack:.01,pan:pan,verb:.35});}}}
+/* 群眾驚呼「喔——」 */
+function crowdOoh(when,inten){when=when||0;inten=inten||1;
+ for(let i=0;i<6;i++){const f=280+Math.random()*240;
+  vTone({f:f*.82,slide:f*1.28,dur:.62,type:"sawtooth",vol:.030*inten,bp:640+Math.random()*320,Q:2.2,when:when+Math.random()*.09,attack:.14,hold:.22,pan:Math.random()*1.5-.75,verb:.45});}
+ fNoise({dur:.75,vol:.07*inten,type:"bandpass",freq:800,Q:.7,when:when,attack:.2,verb:.4});}
 const GAG_SFX={
- /* 💥 爆炸：起爆脆響＋低頻轟鳴＋碎片劈啪 */
- explosion(){fNoise({dur:.09,vol:.5,type:"highpass",freq:2500,attack:.002});
-  fNoise({dur:1.15,vol:.62,type:"lowpass",freq:900,freqEnd:70,attack:.006});
-  vTone({f:95,slide:28,dur:1.05,type:"sine",vol:.55,attack:.005});
-  for(let i=0;i<7;i++)fNoise({dur:.05,vol:.10+Math.random()*.12,type:"highpass",freq:3200,when:.12+Math.random()*.7,attack:.002});},
- /* 🚀 火箭發射：點火轟鳴＋上升呼嘯＋隆隆低頻 */
- rocket(){thump(0,.5,70,.5);
-  fNoise({dur:1.7,vol:.5,type:"lowpass",freq:500,freqEnd:160,attack:.12,hold:.5});
-  fNoise({dur:1.5,vol:.30,type:"bandpass",freq:420,freqEnd:2600,Q:1.1,when:.08,attack:.35});
-  vTone({f:52,slide:118,dur:1.6,type:"sawtooth",vol:.10,lp:320,attack:.15});
-  fNoise({dur:.8,vol:.14,type:"bandpass",freq:3000,freqEnd:5200,Q:2,when:.55,attack:.3});},
- /* ⚾ 全壘打：球棒脆響＋全場歡呼湧起＋口哨 */
- homerun(){fNoise({dur:.06,vol:.55,type:"highpass",freq:1800,attack:.001});
-  vTone({f:1900,slide:1200,dur:.14,type:"triangle",vol:.20,attack:.001});
-  [520,880,1350].forEach((f,i)=>fNoise({dur:1.9,vol:.20-i*.035,type:"bandpass",freq:f,Q:.7,when:.07,attack:.38,hold:.55}));
-  for(let i=0;i<9;i++)vTone({f:280+Math.random()*260,slide:200+Math.random()*160,dur:.22,type:"sawtooth",vol:.028,bp:950,Q:2.2,when:.25+Math.random()*.9,attack:.05});
-  vTone({f:2250,slide:2650,dur:.55,type:"sine",vol:.05,when:.55,attack:.06,vib:22,vibDepth:.02});},
- /* 🍠 五顆地瓜：五聲滑哨墜落＋逐顆落地悶響 */
- potato(){for(let i=0;i<5;i++){const w=i*.21;
-   vTone({f:1250-i*70,slide:480,dur:.30,type:"sine",vol:.11,when:w,attack:.02,vib:9,vibDepth:.015});
-   thump(w+.30,.34,150-i*8,.20);
-   fNoise({dur:.09,vol:.13,type:"lowpass",freq:700,when:w+.30,attack:.003});}},
- /* 🐶 狗叫：汪！汪！汪！（鋸齒波＋共振峰濾波） */
- dog(){[0,.30,.60].forEach((w,i)=>{const last=i===2;
-   vTone({f:last?560:520,slide:230,dur:last?.30:.19,type:"sawtooth",vol:.24,bp:880,Q:1.6,when:w,attack:.008,hold:.05});
-   vTone({f:last?1120:1040,slide:520,dur:last?.26:.16,type:"square",vol:.05,bp:1500,Q:2,when:w,attack:.008});
-   fNoise({dur:.10,vol:.10,type:"bandpass",freq:1200,Q:1,when:w,attack:.005});});},
- /* 🦍 猩猩吼叫：捶胸悶響＋低沉咆哮（AM 喉音調變） */
- gorilla(){[0,.17,.34,.51].forEach(w=>{thump(w,.48,105,.20);fNoise({dur:.10,vol:.16,type:"lowpass",freq:480,when:w,attack:.003});});
-  vTone({f:88,slide:52,dur:1.05,type:"sawtooth",vol:.34,bp:380,Q:1.1,when:.62,attack:.09,hold:.45,am:24});
-  vTone({f:176,slide:104,dur:1.05,type:"square",vol:.10,bp:720,Q:1.6,when:.62,attack:.09,hold:.45,am:24});
-  fNoise({dur:1.0,vol:.20,type:"lowpass",freq:650,freqEnd:220,when:.62,attack:.10,hold:.4});},
- /* 💪 健康健康：元氣體操小號 fanfare＋拍手 */
+ /* 💥 爆炸：起爆脆響＋巨大低頻轟鳴＋碎片劈啪＋群眾歡呼 */
+ explosion(){fNoise({dur:.09,vol:.6,type:"highpass",freq:2400,attack:.002,verb:.25});
+  fNoise({dur:1.45,vol:.78,type:"lowpass",freq:1100,freqEnd:60,attack:.006,verb:.4});
+  vTone({f:112,slide:24,dur:1.4,type:"sine",vol:.8,attack:.005,verb:.35});
+  vTone({f:56,slide:26,dur:1.2,type:"triangle",vol:.5,attack:.008,verb:.3});
+  for(let i=0;i<13;i++)fNoise({dur:.05,vol:.10+Math.random()*.16,type:"highpass",freq:3100,when:.1+Math.random()*.95,attack:.002,pan:Math.random()*1.6-.8,verb:.4});
+  crowdCheer(.5,1.9,1.1);crowdLaugh(.85,1.3,.8);},
+ /* 🚀 火箭發射：點火＋長轟鳴＋劈啪燃燒＋上升呼嘯＋群眾歡呼 */
+ rocket(){thump(0,.65,66,.6);
+  fNoise({dur:2.5,vol:.66,type:"lowpass",freq:560,freqEnd:140,attack:.14,hold:.9,verb:.42});
+  fNoise({dur:2.1,vol:.36,type:"bandpass",freq:400,freqEnd:3300,Q:1.1,when:.08,attack:.4,verb:.35});
+  vTone({f:48,slide:132,dur:2.3,type:"sawtooth",vol:.13,lp:340,attack:.16,verb:.3});
+  vTone({f:96,slide:264,dur:2.0,type:"triangle",vol:.07,lp:700,when:.1,attack:.2,verb:.3});
+  for(let i=0;i<20;i++)fNoise({dur:.04,vol:.06+Math.random()*.11,type:"bandpass",freq:900+Math.random()*2400,Q:1.4,when:.15+Math.random()*1.7,attack:.002,pan:Math.random()*1.4-.7,verb:.3});
+  fNoise({dur:1.0,vol:.16,type:"bandpass",freq:3200,freqEnd:5600,Q:2,when:.7,attack:.35,verb:.3});
+  crowdCheer(.85,2.0,1.0);},
+ /* ⚾ 全壘打：球棒脆響＋全場大歡呼 */
+ homerun(){fNoise({dur:.06,vol:.65,type:"highpass",freq:1700,attack:.001,verb:.3});
+  vTone({f:1950,slide:1150,dur:.16,type:"triangle",vol:.24,attack:.001,verb:.4});
+  thump(.02,.4,180,.16);
+  crowdCheer(.1,2.5,1.3);
+  vTone({f:2450,slide:2900,dur:.6,type:"sine",vol:.05,when:.8,attack:.06,vib:24,vibDepth:.02,pan:-.45,verb:.3});},
+ /* 🍠 五顆地瓜：滑哨墜落＋boing＋逐顆落地＋驚呼笑聲 */
+ potato(){for(let i=0;i<5;i++){const w=i*.22;
+   vTone({f:1320-i*75,slide:460,dur:.32,type:"sine",vol:.13,when:w,attack:.02,vib:9,vibDepth:.015,pan:-.5+i*.25,verb:.3});
+   thump(w+.32,.42,155-i*9,.22);
+   vTone({f:240,slide:520,dur:.18,type:"triangle",vol:.10,when:w+.32,attack:.01,vib:16,vibDepth:.05,pan:-.5+i*.25,verb:.35});
+   fNoise({dur:.09,vol:.15,type:"lowpass",freq:720,when:w+.32,attack:.003,verb:.3});}
+  crowdOoh(.55,.9);crowdLaugh(1.45,1.6,1.05);crowdCheer(1.7,1.5,.75);},
+ /* 🐶 狗叫：人聲問完，汪！汪！汪！回應＋群眾大笑 */
+ dog(){[.82,1.14,1.46].forEach((w,i)=>{const last=i===2;
+   vTone({f:last?590:545,slide:225,dur:last?.34:.21,type:"sawtooth",vol:.3,bp:780,Q:1.5,when:w,attack:.008,hold:.06,spread:true,verb:.32});
+   vTone({f:last?1180:1090,slide:500,dur:last?.28:.17,type:"square",vol:.06,bp:1420,Q:2,when:w,attack:.008,verb:.3});
+   vTone({f:last?295:272,slide:150,dur:last?.3:.18,type:"triangle",vol:.12,bp:520,Q:1.4,when:w,attack:.008,verb:.28});
+   fNoise({dur:.11,vol:.12,type:"bandpass",freq:1150,Q:1,when:w,attack:.005,verb:.28});});
+  crowdLaugh(1.85,1.7,1.15);crowdCheer(2.1,1.4,.7);},
+ /* 🦍 猩猩吼叫：捶胸＋更深沉咆哮＋群眾歡呼 */
+ gorilla(){[0,.17,.34,.51].forEach(w=>{thump(w,.6,100,.22);fNoise({dur:.11,vol:.2,type:"lowpass",freq:460,when:w,attack:.003,verb:.35});});
+  vTone({f:74,slide:42,dur:1.25,type:"sawtooth",vol:.42,bp:340,Q:1.1,when:.66,attack:.09,hold:.55,am:27,spread:true,verb:.42});
+  vTone({f:148,slide:86,dur:1.25,type:"square",vol:.13,bp:660,Q:1.6,when:.66,attack:.09,hold:.55,am:27,verb:.4});
+  vTone({f:52,slide:36,dur:1.15,type:"sine",vol:.4,when:.66,attack:.08,hold:.5,verb:.35});
+  fNoise({dur:1.15,vol:.24,type:"lowpass",freq:620,freqEnd:200,when:.66,attack:.1,hold:.45,verb:.4});
+  crowdCheer(1.35,1.8,.95);crowdLaugh(1.6,1.2,.7);},
+ /* 💪 健康健康：體操銅管 fanfare＋拍手＋群眾歡呼 */
  health(){const notes=[523,659,784,1047,784,1047];
-  notes.forEach((f,i)=>{const w=i*.13,dur=i===5?.55:.20;
-   vTone({f:f,dur:dur,type:"triangle",vol:.20,when:w,attack:.01});
-   vTone({f:f/2,dur:dur,type:"square",vol:.055,lp:1400,when:w,attack:.01});});
-  [0,.26,.52,.78].forEach(w=>fNoise({dur:.05,vol:.16,type:"bandpass",freq:1700,Q:1.2,when:w,attack:.002}));
-  vTone({f:2093,slide:2637,dur:.4,type:"sine",vol:.06,when:.68,attack:.03,vib:18,vibDepth:.015});},
- /* 清朝人：古風鑼聲（非諧和泛音）＋甩長髮呼嘯 */
- qing(){[196,331,523,784,1108].forEach((f,i)=>vTone({f:f,dur:1.5-i*.16,type:"sine",vol:.15/(i+1),when:0,attack:.004}));
-  fNoise({dur:.7,vol:.20,type:"bandpass",freq:700,freqEnd:3400,Q:1.6,when:.18,attack:.22});
-  fNoise({dur:.6,vol:.13,type:"bandpass",freq:3400,freqEnd:800,Q:1.6,when:.78,attack:.18});},
- /* 🔥 嗨嗨嗨嗨：祭典太鼓＋四聲齊喊＋人群熱氣 */
- hai(){[0,.22,.44,.66].forEach((w,i)=>{thump(w,.55,150,.28);fNoise({dur:.08,vol:.14,type:"bandpass",freq:900,when:w,attack:.003});
-   vTone({f:330+i*22,slide:240,dur:.20,type:"sawtooth",vol:.11,bp:1000,Q:2,when:w+.03,attack:.02,hold:.06});});
-  thump(.92,.62,135,.45);
-  vTone({f:440,slide:300,dur:.5,type:"sawtooth",vol:.13,bp:1050,Q:2,when:.95,attack:.03,hold:.2});
-  fNoise({dur:1.5,vol:.13,type:"bandpass",freq:950,Q:.7,when:.1,attack:.4,hold:.4});},
- /* 😐 OK嗎：先靜默，再烏鴉叫＋冷風 */
- ok(){fNoise({dur:1.9,vol:.07,type:"lowpass",freq:420,freqEnd:240,when:.15,attack:.7});
-  [.55,1.05].forEach(w=>{vTone({f:920,slide:560,dur:.30,type:"sawtooth",vol:.11,bp:1350,Q:2.4,when:w,attack:.02,hold:.08,am:38});
-   fNoise({dur:.26,vol:.07,type:"bandpass",freq:1600,Q:1.4,when:w,attack:.02});});},
- /* 🤡 啾啾哥哥：小丑喇叭＋馬戲團風琴小調 */
- clown(){[0,.42].forEach(off=>{tone(620,.34,"square",.13,off,940);tone(940,.2,"square",.1,off+.3,520);});
-  [784,659,784,1047,880,784,659,587].forEach((f,i)=>vTone({f:f,dur:.20,type:"triangle",vol:.13,when:.95+i*.17,attack:.012,vib:7,vibDepth:.008}));}
+  notes.forEach((f,i)=>{const w=i*.13,dur=i===5?.6:.22;
+   vTone({f:f,dur:dur,type:"sawtooth",vol:.13,lp:2400,when:w,attack:.012,spread:true,verb:.35});
+   vTone({f:f,dur:dur,type:"triangle",vol:.2,when:w,attack:.01,verb:.3});
+   vTone({f:f/2,dur:dur,type:"square",vol:.06,lp:1300,when:w,attack:.01,verb:.25});});
+  [0,.26,.52,.78,1.04].forEach(w=>fNoise({dur:.05,vol:.18,type:"bandpass",freq:1700,Q:1.2,when:w,attack:.002,pan:Math.random()*1.2-.6,verb:.32}));
+  vTone({f:2093,slide:2637,dur:.45,type:"sine",vol:.065,when:.72,attack:.03,vib:18,vibDepth:.015,verb:.3});
+  crowdCheer(.6,1.8,.95);},
+ /* 清朝人：長鑼聲＋甩長髮呼嘯＋群眾驚呼鼓掌 */
+ qing(){fNoise({dur:.07,vol:.22,type:"bandpass",freq:2600,Q:1.4,attack:.002,verb:.4});
+  [172,196,331,523,784,1108,1568].forEach((f,i)=>vTone({f:f,dur:2.5-i*.2,type:"sine",vol:.17/(1+i*.55),when:0,attack:.004,spread:i<3,verb:.55}));
+  fNoise({dur:.75,vol:.24,type:"bandpass",freq:650,freqEnd:3600,Q:1.6,when:.2,attack:.24,pan:-.4,verb:.35});
+  fNoise({dur:.65,vol:.16,type:"bandpass",freq:3600,freqEnd:750,Q:1.6,when:.85,attack:.2,pan:.4,verb:.35});
+  crowdOoh(.35,.95);crowdCheer(.95,1.6,.6);},
+ /* 🔥 嗨嗨嗨嗨：密集太鼓＋多人齊喊＋全場歡呼 */
+ hai(){[0,.22,.44,.66].forEach((w,i)=>{thump(w,.68,150,.3);
+   fNoise({dur:.08,vol:.16,type:"bandpass",freq:900,when:w,attack:.003,verb:.32});
+   [-.55,0,.55].forEach((pan,j)=>vTone({f:315+i*24+j*14,slide:235,dur:.22,type:"sawtooth",vol:.085,bp:1000,Q:2,when:w+.03+j*.015,attack:.02,hold:.07,pan:pan,verb:.42}));});
+  [.11,.33,.55,.77].forEach(w=>thump(w,.34,190,.16));
+  thump(.94,.75,132,.5);
+  [-.55,0,.55].forEach((pan,j)=>vTone({f:430+j*18,slide:295,dur:.55,type:"sawtooth",vol:.1,bp:1050,Q:2,when:.97+j*.02,attack:.03,hold:.24,pan:pan,verb:.45}));
+  crowdCheer(.15,2.3,1.2);},
+ /* 😐 OK嗎：靜默、冷風、烏鴉、咳嗽、一聲孤單拍手（冷場對比） */
+ ok(){fNoise({dur:2.3,vol:.08,type:"lowpass",freq:420,freqEnd:230,when:.15,attack:.75,verb:.3});
+  [.85,1.4].forEach(w=>{vTone({f:920,slide:545,dur:.32,type:"sawtooth",vol:.12,bp:1350,Q:2.4,when:w,attack:.02,hold:.09,am:38,pan:.5,verb:.4});
+   fNoise({dur:.27,vol:.075,type:"bandpass",freq:1600,Q:1.4,when:w,attack:.02,pan:.5,verb:.35});});
+  [1.95,2.12].forEach(w=>fNoise({dur:.09,vol:.09,type:"bandpass",freq:520,Q:1.3,when:w,attack:.008,pan:-.55,verb:.3}));
+  fNoise({dur:.05,vol:.07,type:"bandpass",freq:1700,Q:1.2,when:2.55,attack:.002,pan:.3,verb:.35});},
+ /* 🎭 歌劇嗎：人聲先問，歌劇唱腔接上，唱完全場歡呼 */
+ opera(){setTimeout(()=>{operaSing();},780);crowdOoh(.15,.7);crowdCheer(2.55,2.1,1.1);},
+ /* 🤡 啾啾哥哥：小丑喇叭＋馬戲團風琴＋群眾大笑歡呼 */
+ clown(){[0,.42].forEach(off=>{tone(620,.34,"square",.15,off,940);tone(940,.2,"square",.11,off+.3,520);});
+  [784,659,784,1047,880,784,659,587].forEach((f,i)=>{
+   vTone({f:f,dur:.22,type:"triangle",vol:.15,when:1.0+i*.17,attack:.012,vib:7,vibDepth:.008,spread:true,verb:.38});
+   vTone({f:f/2,dur:.22,type:"sine",vol:.08,when:1.0+i*.17,attack:.012,verb:.3});});
+  crowdLaugh(1.15,1.6,1.0);crowdCheer(1.5,1.8,.9);}
 };
 const GAGS=[
  {id:"ada",who:"阿達（達康.come）",line:"全壘達～⚾！！",fx:"sweep",pt:"⚾",shake:"gagShake",sound:()=>{GAG_SFX.homerun();}},
@@ -593,7 +717,7 @@ const GAGS=[
  {id:"aliang",who:"阿量（面白大丈夫）",line:"椅子推進器啟動！🪑🚀",fx:"launch",pt:"💨",sound:()=>{GAG_SFX.rocket();}},
  {id:"d瓜",who:"菜冠雙頭",line:"五顆地瓜！🍠🍠🍠🍠🍠",fx:"fall",pt:"🍠",sound:()=>{GAG_SFX.potato();}},
  {id:"dog",who:"菜冠雙頭",line:"狗會說話嗎？🐶",fx:"fall",pt:"❓",sound:()=>{GAG_SFX.dog();}},
- {id:"jing-opera",who:"靖兒（娛人時代）",line:"歌劇嗎？🎭",fx:"opera",pt:"🎵",sound:()=>{operaSing();}},
+ {id:"jing-opera",who:"靖兒（娛人時代）",line:"歌劇嗎？🎭",fx:"opera",pt:"🎵",sound:()=>{GAG_SFX.opera();}},
  {id:"jing-clown",who:"靖兒（娛人時代）",line:"大家好我是啾啾哥哥～🤡",fx:"clown",pt:"🎈",shake:"gagShake",sound:()=>{confetti(80);GAG_SFX.clown();}}
 ];
 function renderRescue(){
@@ -623,8 +747,8 @@ function drawGag(){
     +"<div class='sub'>"+(isNew?"✨ 新解鎖！圖鑑 "+P.gags.length+" / "+GAGS.length:"圖鑑 "+P.gags.length+" / "+GAGS.length)+(P.gags.length>=GAGS.length?"　🏅 一發藝圖鑑大師！":"")+"</div></div>";
   document.body.appendChild(fx);
   if(g.shake&&!reducedMotion){document.body.classList.remove("gagShake","gagShakeBig");void document.body.offsetWidth;document.body.classList.add(g.shake);}
-  try{g.sound();}catch(e){}
-  setTimeout(()=>{fx.remove();document.body.classList.remove("gagShake","gagShakeBig");},g.fx==="freeze"?2100:g.fx==="opera"?2900:1900);
+  try{g.sound();gagVoice(g.id);}catch(e){}
+  setTimeout(()=>{fx.remove();document.body.classList.remove("gagShake","gagShakeBig");},g.fx==="freeze"?2700:g.fx==="opera"?3600:2500);
 }
 
 function resultCard(title,scoreText,desc,shareText){
@@ -930,7 +1054,7 @@ function answerG1(i){
     endRound("😐 敷衍吐槽，觀眾禮貌性笑了一下。（+"+pts+" 分，Combo 保持）","",r.react);return;
   }
   const perfect=zone==="perfect";
-  G1.combo++;G1.maxCombo=Math.max(G1.maxCombo,G1.combo);if(G1.combo>=10)unlock("全壘達強打者");if(G1.combo>=5){unlock("狗真的會說話");if(Math.random()<.75)setTimeout(()=>{const cg=pick([["全壘達～⚾！","homerun"],["健康健康！💪","health"],["開開猩猩！🦍","gorilla"],["牙齒爆出來了～🦷！","explosion"],["嗨嗨嗨嗨雅塔剌嗨！🔥","hai"]]);bigWord(cg[0],1100);try{GAG_SFX[cg[1]]();}catch(e){}},perfect?1050:150);}
+  G1.combo++;G1.maxCombo=Math.max(G1.maxCombo,G1.combo);if(G1.combo>=10)unlock("全壘達強打者");if(G1.combo>=5){unlock("狗真的會說話");if(Math.random()<.75)setTimeout(()=>{const cg=pick([["全壘達～⚾！","homerun"],["健康健康！💪","health"],["開開猩猩！🦍","gorilla"],["牙齒爆出來了～🦷！","explosion"],["嗨嗨嗨嗨雅塔剌嗨！🔥","hai"]]);bigWord(cg[0],1100);try{GAG_SFX[cg[1]]();gagVoice(cg[1]);}catch(e){}},perfect?1050:150);}
   const pts=(perfect?300:180)+G1.combo*40;G1.score+=pts;
   G1.meter=Math.min(100,G1.meter+(perfect?22:13));
   SFX.slap();setTimeout(()=>SFX.laugh(),90);SFX.combo(G1.combo);
@@ -2226,10 +2350,10 @@ function renderG3Stage(){
   $("#ttsStop").addEventListener("click",ttsStop);
   $("#ttsNext").addEventListener("click",()=>{ttsStop();advanceG3Line();});
   document.querySelectorAll("[data-speed]").forEach(el=>el.addEventListener("click",()=>{G3.speed=+el.dataset.speed;renderG3StageKeep();}));
-  $("#sfxHai").addEventListener("click",()=>{bigWord("嗨嗨嗨嗨雅塔剌嗨！！🔥",1300);GAG_SFX.hai();confetti(80);});
-  $("#sfxOk").addEventListener("click",()=>{bigWord("……OK嗎？",1300);GAG_SFX.ok();});
-  $("#sfxAda").addEventListener("click",()=>{bigWord("全壘達～⚾！！",1300);GAG_SFX.homerun();confetti(70);});
-  $("#sfxHealth").addEventListener("click",()=>{bigWord("健康健康！💪",1300);GAG_SFX.health();confetti(50);});
+  $("#sfxHai").addEventListener("click",()=>{bigWord("嗨嗨嗨嗨雅塔剌嗨！！🔥",1300);GAG_SFX.hai();gagVoice("hai");confetti(80);});
+  $("#sfxOk").addEventListener("click",()=>{bigWord("……OK嗎？",1300);GAG_SFX.ok();gagVoice("ok");});
+  $("#sfxAda").addEventListener("click",()=>{bigWord("全壘達～⚾！！",1300);GAG_SFX.homerun();gagVoice("homerun");confetti(70);});
+  $("#sfxHealth").addEventListener("click",()=>{bigWord("健康健康！💪",1300);GAG_SFX.health();gagVoice("health");confetti(50);});
   $("#g3Copy").addEventListener("click",e=>{const txt=g3ScriptText();if(navigator.clipboard)navigator.clipboard.writeText(txt);e.target.textContent="✅ 已複製完整段子！";});
   $("#g3Poster").addEventListener("click",makeG3Poster);
   $("#g3StageArea").scrollIntoView({behavior:"smooth",block:"start"});
