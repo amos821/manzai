@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>漫才遊樂場 Manzai Arcade｜台灣漫才小遊戲</title>
-<meta name="description" content="漫才遊樂場：3秒精準吐槽、IPPON大喜利挑戰、詭辯段子產生器、每日一猜台灣漫才版Wordle。四款台灣在地漫才小遊戲。">
+<meta name="description" content="🚨 冷場急救！漫才遊樂場：3秒精準吐槽、IPPON大喜利、詭辯段子產生器、每日一猜，還能抽全壘達、開開猩猩、歌劇嗎等12種台灣漫才招牌一發藝。免費免註冊，手機打開就能玩，玩完一鍵分享戰績挑戰朋友！">
+<link rel="canonical" href="https://amos821.github.io/manzai/arcade.html">
+<meta name="theme-color" content="#f5c518">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="漫才遊樂場 Manzai Arcade">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://amos821.github.io/manzai/arcade.html">
+<meta property="og:title" content="🎮 漫才遊樂場｜3秒吐槽・IPPON大喜利・一發藝急救箱">
+<meta property="og:description" content="全壘達～⚾ 健康健康💪 開開猩猩🦍 歌劇嗎🎭——四款台灣漫才小遊戲＋12種招牌一發藝圖鑑。免費免註冊，你能拿幾分？抽到哪一發？">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="🎮 漫才遊樂場｜台灣漫才小遊戲">
+<meta name="twitter:description" content="3秒精準吐槽、IPPON大喜利、段子產生器、每日一猜＋一發藝急救箱。免費免註冊，玩完分享戰績挑戰朋友！">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--red:#7a0e14;--red2:#a31621;--gold:#ffd400;--gold2:#ffb300;--black:#0d0d0f;--panel:#17171c;--panel2:#1f1f27;--text:#fff8e6;--dim:#cbbf9e;--line:#3a2f18;--green:#2e9e4f;--ice:#7fd4ff}
@@ -979,6 +990,19 @@ body:after{background:linear-gradient(90deg,#241a12 0 18%,var(--yellow) 18% 38%,
 .opt.wrong{border-color:var(--vivid);color:#e8dcc4}
 .feedback.bad{color:var(--vivid)}
 @media(max-width:560px){.hero h1{text-shadow:3px 3px 0 var(--yellow),6px 6px 0 var(--vivid)}.rescue{box-shadow:7px 7px 0 var(--vivid),7px 7px 0 3px #241a12}}
+
+/* viral share bar */
+.shareBar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:14px}
+.shareBar .shareLabel{font-weight:900;font-size:14px;letter-spacing:.08em}
+.shareBtn{appearance:none;border:3px solid #241a12;border-radius:0;box-shadow:4px 4px 0 #241a12;color:#fff;font-weight:900;font-size:14.5px;padding:9px 14px;cursor:pointer;font-family:inherit;transition:transform .1s,box-shadow .1s}
+.shareBtn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #241a12}
+.shareBtn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #241a12}
+.shareBtn.line{background:#06c755}.shareBtn.threads{background:#000}.shareBtn.fb{background:#1877f2}.shareBtn.x{background:#333}.shareBtn.copy{background:#f5c518;color:#241a12}.shareBtn.native{background:#ff5a00}
+.shareHome{margin:16px 0;padding:14px 16px;text-align:center;background:#fbf4e2;border:3.5px solid #241a12;box-shadow:8px 8px 0 #241a12;color:#241a12}
+.shareHome h2{margin:0 0 4px;font-size:clamp(19px,3.6vw,25px);font-weight:900}
+.shareHome p{margin:0;color:#4a3f30;font-weight:700;line-height:1.6}
+.rescue .shareBar{margin-top:16px}
+@media(max-width:560px){.shareBtn{padding:8px 11px;font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -999,6 +1023,7 @@ body:after{background:linear-gradient(90deg,#241a12 0 18%,var(--yellow) 18% 38%,
   <div class="ticker" id="ticker" aria-live="polite"></div>
   <section class="rescue" id="rescueBox"></section>
   <nav class="menu" id="menu"></nav>
+  <section class="shareHome" id="shareHome" aria-label="分享漫才遊樂場"></section>
   <section class="profile" id="profileBox"></section>
   <main id="gameRoot"></main>
   <footer>漫才遊樂場 Manzai Arcade｜非官方粉絲遊戲，段子與題庫皆為原創台灣在地內容<br><a href="index.html">回漫才百科看圖鑑與演出資訊</a></footer>
@@ -1010,6 +1035,55 @@ body:after{background:linear-gradient(90deg,#241a12 0 18%,var(--yellow) 18% 38%,
 const $=s=>document.querySelector(s);
 function trackEvent(name,label){try{if(window.goatcounter&&typeof window.goatcounter.count==="function")window.goatcounter.count({path:"event/"+name,title:label,event:true});}catch(e){}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const SHARE_URL="https://amos821.github.io/manzai/arcade.html";
+const HOME_SHARE_TEXT="🎮【漫才遊樂場】台灣漫才小遊戲上線！\n⚡3秒精準吐槽 🃏IPPON大喜利 🎭詭辯段子產生器 🔍每日一猜\n🚨還有冷場急救箱：全壘達、健康健康、開開猩猩、歌劇嗎……12種招牌一發藝等你抽齊！\n免費免註冊，你能拿幾分？";
+function shareFullText(text){return text.includes(SHARE_URL)?text:text+"\n👉 "+SHARE_URL;}
+function shareBarHTML(text,label){
+  const enc=encodeURIComponent(shareFullText(text)).replace(/'/g,"%27");
+  return "<div class='shareBar'><span class='shareLabel'>"+esc(label||"📣 分享戰績")+"</span>"
+  +"<button type='button' class='shareBtn native' data-share-native='"+enc+"'>📲 分享</button>"
+  +"<button type='button' class='shareBtn line' data-share-net='line' data-share-text='"+enc+"'>LINE</button>"
+  +"<button type='button' class='shareBtn threads' data-share-net='threads' data-share-text='"+enc+"'>Threads</button>"
+  +"<button type='button' class='shareBtn fb' data-share-net='facebook' data-share-text='"+enc+"'>Facebook</button>"
+  +"<button type='button' class='shareBtn x' data-share-net='x' data-share-text='"+enc+"'>X</button>"
+  +"<button type='button' class='shareBtn copy' data-share-copy='"+enc+"'>🔗 複製連結</button></div>";
+}
+function copyShareText(txt,btn){
+  const done=()=>{if(btn){const o=btn.textContent;btn.textContent="✅ 已複製！";setTimeout(()=>btn.textContent=o,2200);}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(()=>{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}ta.remove();done();});
+  else{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}ta.remove();done();}
+}
+document.addEventListener("click",e=>{
+  const nb=e.target.closest("[data-share-net]");
+  if(nb){
+    const text=decodeURIComponent(nb.dataset.shareText),net=nb.dataset.shareNet;
+    trackEvent("share-"+net,"分享到"+net);
+    const u=encodeURIComponent(SHARE_URL),t=encodeURIComponent(text);
+    const urls={
+      line:"https://social-plugins.line.me/lineit/share?url="+u+"&text="+t,
+      threads:"https://www.threads.net/intent/post?text="+t,
+      facebook:"https://www.facebook.com/sharer/sharer.php?u="+u+"&quote="+t,
+      x:"https://twitter.com/intent/tweet?text="+t
+    };
+    window.open(urls[net],"_blank","noopener,noreferrer,width=640,height=560");
+    return;
+  }
+  const cb=e.target.closest("[data-share-copy]");
+  if(cb){trackEvent("share-copy","複製分享連結");copyShareText(decodeURIComponent(cb.dataset.shareCopy),cb);return;}
+  const sb=e.target.closest("[data-share-native]");
+  if(sb){
+    const text=decodeURIComponent(sb.dataset.shareNative);
+    trackEvent("share-native","系統分享");
+    if(navigator.share)navigator.share({title:"漫才遊樂場 Manzai Arcade",text:text,url:SHARE_URL}).catch(()=>{});
+    else copyShareText(text,sb);
+  }
+});
+function renderShareHome(){
+  const box=$("#shareHome");if(!box)return;
+  box.innerHTML="<h2>📣 好玩就傳出去，冷場算我的</h2><p>把遊樂場丟給朋友，挑戰誰的吐槽最精準、誰先抽齊 12 種一發藝！</p>"+shareBarHTML(HOME_SHARE_TEXT,"分享遊樂場");
+}
+let lastGagShare="";
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
@@ -1321,13 +1395,15 @@ function renderRescue(){
   box.innerHTML="<h2>🚨 台灣漫才一發藝急救箱</h2>"
   +"<p>已解鎖一發藝圖鑑：<b style='color:var(--gold)'>"+got+" / "+GAGS.length+"</b>"+(got>=GAGS.length?"　🏅 圖鑑全收集！":"")+"</p>"
   +"<button class='rescueBtn' type='button' id='rescueBtn'>🚨 現場冷場？按我抽一發藝！</button>"
-  +"<div class='gagGrid'>"+GAGS.map(g=>"<span class='gagChip"+(P.gags.includes(g.id)?" got":"")+"'>"+(P.gags.includes(g.id)?esc(g.line):"？？？")+"</span>").join("")+"</div>";
+  +"<div class='gagGrid'>"+GAGS.map(g=>"<span class='gagChip"+(P.gags.includes(g.id)?" got":"")+"'>"+(P.gags.includes(g.id)?esc(g.line):"？？？")+"</span>").join("")+"</div>"
+  +(lastGagShare?shareBarHTML(lastGagShare,"📣 分享這一發"):"");
   $("#rescueBtn").addEventListener("click",drawGag);
 }
 function drawGag(){
   trackEvent("gag-draw","一發藝急救箱抽取");
   touchStreak();
   const g=pick(GAGS);
+  lastGagShare="🚨【漫才遊樂場】一發藝急救箱\n我抽到 "+g.who+" 的招牌一發藝：「"+g.line+"」\n圖鑑進度 "+Math.min(P.gags.length+(P.gags.includes(g.id)?0:1),GAGS.length)+" / "+GAGS.length+"，你抽到哪一發？";
   const isNew=!P.gags.includes(g.id);
   if(isNew){P.gags.push(g.id);save();}
   if(P.gags.length>=GAGS.length)unlock("一發藝圖鑑大師");
@@ -1350,7 +1426,8 @@ function resultCard(title,scoreText,desc,shareText){
   return "<div class='result trophyShine'><h3>🏆 "+esc(title)+" 戰績卡</h3><div class='score'>"+esc(scoreText)+"</div><p>"+desc+"</p>"
   +"<textarea readonly id='shareText'>"+esc(shareText)+"</textarea>"
   +"<div class='row center'><button class='btn primary' type='button' id='copyBtn'>📋 一鍵複製戰績（貼 Threads／IG）</button>"
-  +"<button class='btn' type='button' onclick='showMenu()'>回遊戲選單</button></div></div>";
+  +"<button class='btn' type='button' onclick='showMenu()'>回遊戲選單</button></div>"
+  +shareBarHTML(shareText)+"</div>";
 }
 function bindCopy(){const b=$("#copyBtn");if(!b)return;b.addEventListener("click",()=>{const t=$("#shareText");t.select();const done=()=>{b.textContent="✅ 已複製！去貼上分享吧";};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(done).catch(()=>{document.execCommand("copy");done();});else{document.execCommand("copy");done();}});}
 
@@ -2088,14 +2165,12 @@ function showJudges(ans,pts,total,comments,bad,cardType){
     });
   }else{
     const nextFn=G2.kind==="card"?askCard:askOogiri;
-    html+="<div class='row'><button class='btn primary' type='button' id='nextQ'>下一題 ▶</button><button class='btn' type='button' id='shareG2'>📋 複製本局戰績</button></div>";
+    const shareTxt="💡【漫才遊樂場】IPPON大喜利"+(G2.kind==="card"?"梗卡對決":"自由創作")+"\n題目："+G2.cur.q+"\n"+(G2.kind==="card"?"我選的手牌":"我的神回覆")+"：「"+ans+"」\n得分："+total+" / 10"+(total===10?" IPPON!!":"")+"\n你能比我高分嗎？";
+    html+="<div class='row'><button class='btn primary' type='button' id='nextQ'>下一題 ▶</button><button class='btn' type='button' id='shareG2'>📋 複製本局戰績</button></div>"
+      +shareBarHTML(shareTxt,total===10?"📣 IPPON！快分享":"📣 分享本局");
     area.innerHTML=html;
     $("#nextQ").addEventListener("click",nextFn);
-    $("#shareG2").addEventListener("click",e=>{
-      const txt="💡【漫才遊樂場】IPPON大喜利"+(G2.kind==="card"?"梗卡對決":"自由創作")+"\n題目："+G2.cur.q+"\n"+(G2.kind==="card"?"我選的手牌":"我的神回覆")+"：「"+ans+"」\n得分："+total+" / 10"+(total===10?" IPPON!!":"");
-      if(navigator.clipboard)navigator.clipboard.writeText(txt);
-      e.target.textContent="✅ 已複製！";
-    });
+    $("#shareG2").addEventListener("click",e=>{copyShareText(shareFullText(shareTxt),e.target);});
   }
   area.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
@@ -3235,13 +3310,15 @@ function finishWordle(win){
   +"<textarea readonly id='shareText'>"+esc(share)+"</textarea>"
   +"<div class='row center'><button class='btn primary' type='button' id='copyBtn'>📋 複製 Emoji 戰績方塊</button>"
   +"<a class='btn' style='text-decoration:none' href='index.html#"+(a.region==="tw"?"taiwan":"japan")+"'>📖 前往圖鑑看完整介紹</a>"
-  +"<button class='btn' type='button' onclick='startG4()'>再玩一局</button></div></div>";
+  +"<button class='btn' type='button' onclick='startG4()'>再玩一局</button></div>"
+  +shareBarHTML(share)+"</div>";
   bindCopy();
   if(win){bigWord("猜中啦！",1200);confetti(170);}
 }
 /* ============ 啟動 ============ */
 updateSoundBtn();
 touchStreak();
+renderShareHome();
 showMenu();
 </script>
 <script data-goatcounter="https://amosmanzai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
