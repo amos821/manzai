@@ -564,6 +564,68 @@ body:after{background:linear-gradient(90deg,var(--terra) 0 20%,var(--ochre) 20% 
 .g3bubble{box-shadow:5px 5px 0 var(--deepteal)}
 footer a{color:var(--terra2)}
 @media(max-width:560px){.hero h1{text-shadow:3px 3px 0 var(--terra),6px 6px 0 rgba(185,130,46,.55)}}
+
+/* ===== SHARP / COOL OVERRIDE 2026-12-31 =====
+   Amos: too cute, too rounded. Kill pills & soft arcs; editorial street-poster:
+   square corners, diagonal cuts, heavy ink borders, hard offset shadows. */
+*,*::before,*::after{border-radius:0!important}
+.bulb,.dust,.audience .head,.starburst,.bigword .rays,.gagFx.hair .hairline{border-radius:50%!important}
+body{letter-spacing:.01em}
+h1,h2,h3,.card h3,.stage h2,.rescue h2{letter-spacing:-.03em;text-transform:none}
+.en,.homeTab,.btn,.opt .key,.handcard .hcnum,.badge,.gagChip,.card .best{text-transform:uppercase;letter-spacing:.12em}
+/* hero: poster block, left-aligned feel, vertical accent */
+.hero{position:relative;text-align:left;padding:34px 18px 8px 22px;border-left:10px solid var(--terra)}
+.hero .spot{display:none}
+.hero h1{font-size:clamp(44px,9vw,76px);line-height:.98}
+.hero .en{letter-spacing:.72em;margin-top:8px}
+.hero::after{content:"TAIWAN MANZAI — EST. 2026";position:absolute;right:2px;top:18px;writing-mode:vertical-rl;font-family:"Archivo",sans-serif;font-weight:800;font-size:11px;letter-spacing:.42em;color:var(--terra2);opacity:.85}
+.marquee:before{display:none}
+.ticker{max-width:none;text-align:left;justify-content:flex-start;border-left:10px solid var(--yellow);box-shadow:6px 6px 0 var(--ink);padding:10px 16px}
+/* rescue: cut corner, hazard stripes */
+.rescue{border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%);text-align:left;padding:20px 22px}
+.rescue:before{inset:8px;border:2px solid rgba(251,244,226,.5)}
+.rescue:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(45deg,var(--ink) 0 14px,var(--yellow) 14px 28px)}
+.rescueBtn{border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:15px 30px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.rescueBtn:active{box-shadow:2px 2px 0 var(--ink)}
+.gagChip{border:2px solid rgba(251,244,226,.65);padding:5px 10px}
+.gagChip.got{box-shadow:3px 3px 0 var(--ink)}
+/* cards: square, thick top band, diagonal corner tag */
+.card{border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:30px 16px 16px}
+.card:before{height:18px;border-bottom:4px solid var(--ink)}
+.card:after{content:"PLAY ▸";position:absolute;top:24px;right:0;background:var(--ink);color:var(--cream);font-family:"Archivo",sans-serif;font-weight:900;font-size:11px;letter-spacing:.2em;padding:4px 10px 4px 14px;clip-path:polygon(10px 0,100% 0,100% 100%,0 100%)}
+.card:hover{transform:translate(-3px,-3px);box-shadow:13px 13px 0 var(--ink)}
+.card .icon{font-size:34px}
+.card h3{font-size:22px}
+.card .best{border:2px solid var(--ink);padding:3px 10px;box-shadow:3px 3px 0 var(--ink)}
+/* buttons / tabs / badges: rectangular, hard shadow */
+.btn{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--terra);padding:9px 18px}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--terra)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--terra)}
+.homeTab{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ochre);padding:10px 8px}
+.badge{border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:3px 10px}
+.profile{border:4px solid var(--ink);box-shadow:8px 8px 0 var(--deepteal)}
+.profile .cell{border:2.5px solid var(--ink)}
+/* stage & game surfaces */
+.stage,.g3stage{border:4px solid var(--ink);box-shadow:0 0 0 5px var(--cream),0 0 0 9px var(--ink),16px 16px 0 rgba(36,26,18,.9)}
+.bubble,.g3bubble{border:3.5px solid var(--ink);box-shadow:7px 7px 0 var(--terra)}
+.g3bubble{box-shadow:6px 6px 0 var(--deepteal)}
+.opt{border:3.5px solid var(--ink);box-shadow:6px 6px 0 var(--ochre)}
+.opt:hover{box-shadow:9px 9px 0 var(--terra)}
+.opt .key{box-shadow:2px 2px 0 var(--ink)}
+.handcard,.choice,.qbox,.result,.g3field{border:3.5px solid var(--ink)}
+.handcard{box-shadow:7px 7px 0 var(--deepteal)}
+.qbox{box-shadow:9px 9px 0 var(--ochre)}
+.result{box-shadow:10px 10px 0 var(--terra)}
+.judge,.guessrow,.hintpanel,.hall{border:2.5px solid #3d554b;box-shadow:6px 6px 0 rgba(0,0,0,.85)}
+.flip{border:3.5px solid var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.85)}
+.feat span{border:2px solid rgba(251,244,226,.4)}
+.ans,.datalistwrap input,.g3inrow select,.result textarea{border:3px solid var(--ink)}
+.switch{border:3.5px solid var(--ink);box-shadow:5px 5px 0 var(--terra)}
+.meterwrap,.timing .track{border:3px solid var(--cream)}
+.gagFx .who{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--terra)}
+.gagFx .sub{border:2.5px solid var(--mustard)}
+footer{border-top:4px solid var(--ink);padding-top:14px;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+@media(max-width:560px){.hero{padding-left:14px;border-left-width:7px}.hero::after{display:none}.rescue{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}}
 </style>
 </head>
 <body>
