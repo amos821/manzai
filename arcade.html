@@ -94,6 +94,10 @@ input[type=text],textarea.ans,select{font-family:inherit}
 .judge p{color:var(--dim);font-size:14px;line-height:1.65;margin:6px 0 0}
 .qbox{background:#000;border:2px solid var(--gold);border-radius:16px;padding:20px;font-size:clamp(19px,4vw,26px);font-weight:900;line-height:1.65;text-align:center}
 .qbox svg{max-width:340px;width:100%;height:auto;display:block;margin:0 auto 10px}
+.qbox img.qimg{max-width:100%;max-height:320px;width:auto;height:auto;display:block;margin:0 auto 10px;border-radius:12px;object-fit:cover}
+.qbox .credit{font-size:11px;color:var(--dim);font-weight:400;margin-top:6px}
+.typeRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.typeRow .btn.sel{background:var(--gold);color:#111;font-weight:900}
 .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .choice{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;color:var(--text);font-family:inherit;text-align:left}
 .choice:hover,.choice.sel{border-color:var(--gold);background:#241d08}
@@ -246,6 +250,7 @@ table.rank tr:nth-child(2){animation-delay:.05s}table.rank tr:nth-child(3){anima
 <div class="wrap">
   <div class="topbar">
     <a class="btn" href="index.html" style="text-decoration:none">← 回漫才百科</a>
+    <button class="btn" id="bgmBtn" type="button">🎵 BGM 開</button>
     <button class="btn" id="soundBtn" type="button">🔊 音效開啟</button>
   </div>
   <header class="hero marquee">
@@ -272,7 +277,7 @@ function seedRand(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.cha
 const BADGES=["初登台","神吐槽","冷場倖存者","IPPON達成","大喜利職人","漫才王者","素人奇蹟","諧音梗之神","每日一猜達人","連勝玩家"];
 let P;
 try{P=JSON.parse(localStorage.getItem("manzaiArcade")||"null")||{};}catch(e){P={};}
-P.best=P.best||{};P.badges=P.badges||[];P.hall=P.hall||[];P.streak=P.streak||0;P.lastDay=P.lastDay||"";P.sound=P.sound!==false;P.wordle=P.wordle||{};
+P.best=P.best||{};P.badges=P.badges||[];P.hall=P.hall||[];P.streak=P.streak||0;P.lastDay=P.lastDay||"";P.sound=P.sound!==false;P.bgm=P.bgm!==false;P.wordle=P.wordle||{};
 function save(){try{localStorage.setItem("manzaiArcade",JSON.stringify(P));}catch(e){}}
 function touchStreak(){const t=todayStr();if(P.lastDay===t)return;const y=new Date(Date.now()-864e5);const ys=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");P.streak=(P.lastDay===ys)?P.streak+1:1;P.lastDay=t;if(P.streak>=3)unlock("連勝玩家");save();}
 function unlock(b){if(!P.badges.includes(b)){P.badges.push(b);save();renderProfile();return true;}return false;}
@@ -301,6 +306,57 @@ const SFX={
   combo(n){const base=[523,587,659,784,880,1047,1175,1319];tone(base[Math.min(n,7)],.22,"triangle",.18);},
   buzz(){tone(140,.35,"square",.16,0,90);}
 };
+/* ============ 漫才祭典 BGM（Web Audio 合成 loop） ============ */
+const BGM={on:false,step:0,nextT:0,timer:null,gain:null,
+ start(){const c=ac();if(!c||this.on)return;this.on=true;
+  if(!this.gain){this.gain=c.createGain();this.gain.gain.value=.13;this.gain.connect(c.destination);}
+  this.step=0;this.nextT=c.currentTime+.06;
+  const spb=60/132/2; /* 八分音符 */
+  const mel=[587,0,740,880,0,740,587,494,587,0,740,880,988,880,740,0, 659,0,784,988,0,784,659,587,659,740,587,0,494,0,0,0, 587,0,740,880,0,740,587,494,880,0,988,1175,988,880,740,659, 587,740,880,740,659,587,494,587,494,0,587,0,0,0,0,0];
+  const bassRoots=[147,147,196,147,131,131,220,147]; /* D D G D C C A D 每小節根音 */
+  const self=this;
+  const pluck=(f,t,v)=>{const o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter();
+    o.type="triangle";o.frequency.value=f;o2.type="square";o2.frequency.value=f*2;
+    fl.type="bandpass";fl.frequency.value=1800;fl.Q.value=.8;
+    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.28);
+    const g2=c.createGain();g2.gain.value=.25;o.connect(fl);o2.connect(g2).connect(fl);fl.connect(g).connect(self.gain);
+    o.start(t);o2.start(t);o.stop(t+.3);o2.stop(t+.3);};
+  const bass=(f,t)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;
+    g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.0001,t+.4);
+    o.connect(g).connect(self.gain);o.start(t);o.stop(t+.42);};
+  const taiko=(t,v)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";
+    o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(55,t+.18);
+    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);
+    o.connect(g).connect(self.gain);o.start(t);o.stop(t+.24);};
+  const shaker=(t,v)=>{const len=Math.floor(c.sampleRate*.05),buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+    const s=c.createBufferSource();s.buffer=buf;const f=c.createBiquadFilter();f.type="highpass";f.frequency.value=6000;
+    const g=c.createGain();g.gain.value=v;s.connect(f).connect(g).connect(self.gain);s.start(t);};
+  const brass=(t)=>{[587,740,880].forEach(f=>{const o=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter();
+    o.type="sawtooth";o.frequency.value=f;fl.type="lowpass";fl.frequency.value=2200;
+    g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+.32);
+    o.connect(fl).connect(g).connect(self.gain);o.start(t);o.stop(t+.34);});};
+  const tick=()=>{if(!self.on)return;
+    while(self.nextT<c.currentTime+.18){const s=self.step,t=self.nextT,bar=Math.floor(s/8)%8,beat=s%8;
+      if(mel[s])pluck(mel[s],t,.34);
+      if(beat%2===0)bass(bassRoots[bar]*[1,1.5,2,1.5][beat/2],t);
+      if(beat===0||beat===4)taiko(t,.55); if(beat===6)taiko(t,.28);
+      shaker(t,beat%2?.10:.05);
+      if(beat===0&&(bar===0||bar===4))brass(t);
+      self.step=(s+1)%64;self.nextT+=spb;}
+    /* 遊戲一吐槽條進行中自動降低音量 */
+    let duck=false;try{duck=typeof G1!=="undefined"&&G1&&G1.phase==="punch";}catch(e){}
+    self.gain.gain.setTargetAtTime(duck?.06:.13,c.currentTime,.15);
+    self.timer=setTimeout(tick,60);};
+  tick();},
+ stop(){this.on=false;if(this.timer)clearTimeout(this.timer);this.timer=null;}
+};
+function updateBgmBtn(){$("#bgmBtn").textContent=P.bgm?"🎵 BGM 開":"🎵 BGM 關";}
+function bgmKick(){if(P.bgm&&!document.hidden)BGM.start();}
+["pointerdown","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,bgmKick,{passive:true}));
+document.addEventListener("visibilitychange",()=>{if(document.hidden)BGM.stop();else bgmKick();});
+$("#bgmBtn").addEventListener("click",e=>{e.stopPropagation();P.bgm=!P.bgm;save();updateBgmBtn();if(P.bgm)BGM.start();else BGM.stop();});
+updateBgmBtn();
 function updateSoundBtn(){$("#soundBtn").textContent=P.sound?"🔊 音效開啟":"🔇 靜音";}
 $("#soundBtn").addEventListener("click",()=>{P.sound=!P.sound;save();updateSoundBtn();if(P.sound)SFX.ding(4);});
 function bigWord(text,ms){const b=$("#bigword");b.querySelector("span").textContent=text;b.classList.remove("hidden");const s=b.querySelector("span");s.style.animation="none";void s.offsetWidth;s.style.animation="";setTimeout(()=>b.classList.add("hidden"),ms||1100);}
@@ -565,8 +621,76 @@ const OOGIRI=[
  {q:"【看圖說故事】超商店員正在櫃檯幫客人做一件怪事，他在做什麼？",svg:"store"},
  {q:"【看圖說故事】這台機車後座載的東西不太對勁，載了什麼？",svg:"scooter"},
  {q:"【看圖說故事】阿嬤對著手機說了什麼，全家瞬間安靜？",svg:"grandma"},
- {q:"【看圖說故事】夜市攤販招牌上寫了什麼，客人看完轉頭就走？",svg:"sign"}
+ {q:"【看圖說故事】夜市攤販招牌上寫了什麼，客人看完轉頭就走？",svg:"sign"},
+ {q:"台灣人說「我先去洗澡」之後，通常還會做什麼才真的去洗？"},
+ {q:"這間手搖飲店的「隱藏版菜單」，點了會發生什麼事？"},
+ {q:"地震警報響起的瞬間，台灣人第一個動作是什麼？"},
+ {q:"這位房東帶看房時說「生活機能超好」，指的是什麼？"},
+ {q:"我阿嬤的冰箱裡，永遠有一樣放了三年還捨不得丟的東西，是什麼？"},
+ {q:"這場婚禮的喜酒菜單，出現什麼菜會讓全場賓客瞬間清醒？"},
+ {q:"台灣機車騎士的安全帽裡，通常藏著什麼秘密？"},
+ {q:"這間公司的春酒抽獎，主持人唸出什麼獎項會讓員工集體翻白眼？"},
+ {q:"颱風天超市貨架上最後一包泡麵，旁邊站著三個人，接下來發生什麼事？"},
+ {q:"這位鄰居每天半夜拖椅子，他的真實身分其實是什麼？"},
+ {q:"台灣人去日本旅遊行李箱塞爆，回程最佔空間的是什麼？"},
+ {q:"這隻貓半夜三點在走廊狂奔，牠到底在追什麼？"},
+ {q:"健身房教練說「最後一下」，實際上還剩幾下？請用一句話形容。"},
+ {q:"這場面試結束前，面試官問「你有什麼問題想問」，最不該問的是什麼？"},
+ {q:"台灣夜市套圈圈攤位，套中什麼獎品會讓老闆臉色大變？"},
+ {q:"我媽傳的長輩圖如果會說話，第一句話是什麼？"},
+ {q:"這台電梯裡貼著「限乘 8 人」，第 9 個人進來後發生什麼事？"},
+ {q:"台灣學生考試前拜文昌帝君，帶了什麼供品讓神明也傻眼？"},
+ {q:"這位直播主開台三小時只做一件事，觀眾還越來越多，他在做什麼？"},
+ {q:"網購下單後看到「已出貨」三個字，台灣人的心情變化是什麼？"},
+ {q:"這場棒球比賽九局下半滿壘，教練派上場的代打是誰？"},
+ {q:"廟會遶境經過你家樓下，你媽第一件事做什麼？"},
+ {q:"這間火鍋店的醬料區，出現什麼醬料會引發南北大戰？"},
+ {q:"台灣人說「不然你先忙」，翻譯成真心話是什麼？"},
+ {q:"這位外送員騎到你家樓下打電話，你接起來聽到什麼？"},
+ {q:"選舉造勢晚會的舞台上，候選人說了什麼讓支持者瞬間安靜？"},
+ {q:"這間超商的微波爐前，排隊的人都在等什麼？"},
+ {q:"我爸學會用 LINE 貼圖後，傳了什麼貼圖讓全家群組沉默？"},
+ {q:"這場電競比賽打到決勝局，選手的滑鼠突然沒電，接下來呢？"},
+ {q:"台灣夏天停電的晚上，全家人擠在客廳做什麼？"},
+ {q:"【看圖說故事】這隻貓鑽進容器裡出不來了，幫牠配一句內心獨白。",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Cat_inside_a_wong_container_funny_2025_sns_s_%282%29.jpg/960px-Cat_inside_a_wong_container_funny_2025_sns_s_%282%29.jpg",alt:"Cat inside a wong container funny 2025 sns s (2).jpg"},
+ {q:"【看圖說故事】這隻貓被打扮成蜜蜂女王，牠心裡在想什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Bubba_the_cat_in_a_crocheted_queen_bee_costume.jpg/960px-Bubba_the_cat_in_a_crocheted_queen_bee_costume.jpg",alt:"Bubba the cat in a crocheted queen bee costume.jpg"},
+ {q:"【看圖說故事】這隻企鵝站在路邊像在等公車，牠要去哪裡？幫牠說一句話。",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/African_penguin%2C_Cape_Town_%28_1050598%29.jpg/960px-African_penguin%2C_Cape_Town_%28_1050598%29.jpg",alt:"African penguin, Cape Town ( 1050598).jpg"},
+ {q:"【看圖說故事】這隻猴子吃東西的表情太投入了，牠剛剛吃到什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Golden_monkey_%28Cercopithecus_kandti%29_eating.jpg/960px-Golden_monkey_%28Cercopithecus_kandti%29_eating.jpg",alt:"Golden monkey (Cercopithecus kandti) eating.jpg"},
+ {q:"【看圖說故事】這頭驢子的眼神充滿故事，牠昨天經歷了什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Equus_asinus_Kadzid%C5%82owo_001.jpg/960px-Equus_asinus_Kadzid%C5%82owo_001.jpg",alt:"Equus asinus Kadzidłowo 001.jpg"},
+ {q:"【看圖說故事】這一大群羊擠在一起，牠們正在開什麼會議？會議結論是什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/20101020_Sheep_shepherd_at_Vistonida_lake_Glikoneri_Rhodope_Prefecture_Thrace_Greece.jpg/960px-20101020_Sheep_shepherd_at_Vistonida_lake_Glikoneri_Rhodope_Prefecture_Thrace_Greece.jpg",alt:"20101020 Sheep shepherd at Vistonida lake Glikoneri Rhodope Prefecture Thrace Greece.jpg"},
+ {q:"【看圖說故事】這頭牛直視鏡頭，牠想對人類說什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/CH_cow_2.jpg/960px-CH_cow_2.jpg",alt:"CH cow 2.jpg"},
+ {q:"【看圖說故事】這隻青蛙的表情像剛聽到八卦，牠聽到了什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Cuban_tree_frog_%28Osteopilus_septentrionalis%29_5.jpg/960px-Cuban_tree_frog_%28Osteopilus_septentrionalis%29_5.jpg",alt:"Cuban tree frog (Osteopilus septentrionalis) 5.jpg"},
+ {q:"【看圖說故事】這隻鴨子一臉厭世，牠今天上班發生什麼事？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Female_Mallard_Duck_Rest_3.jpg/960px-Female_Mallard_Duck_Rest_3.jpg",alt:"Female Mallard Duck Rest 3.jpg"},
+ {q:"【看圖說故事】這隻松鼠抱著食物不放，牠在防誰？幫牠配一句台詞。",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Eastern_Grey_Squirrel_in_St_James%27s_Park%2C_London_-_Nov_2006_edit.jpg/960px-Eastern_Grey_Squirrel_in_St_James%27s_Park%2C_London_-_Nov_2006_edit.jpg",alt:"Eastern Grey Squirrel in St James's Park, London - Nov 2006 edit.jpg"},
+ {q:"【看圖說故事】這隻長頸鹿伸舌頭舔自己的鼻子，牠在炫耀什麼技能？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/184_Angolan_giraffe_licking_its_nose_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg/960px-184_Angolan_giraffe_licking_its_nose_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",alt:"184 Angolan giraffe licking its nose in Etosha National Park Photo by Giles Laurent.jpg"},
+ {q:"【看圖說故事】兩隻小象黏在一起，牠們在講什麼悄悄話？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/004_Desert-adapted_baby_elephants_cuddling_in_Damaraland_Photo_by_Giles_Laurent.jpg/960px-004_Desert-adapted_baby_elephants_cuddling_in_Damaraland_Photo_by_Giles_Laurent.jpg",alt:"004 Desert-adapted baby elephants cuddling in Damaraland Photo by Giles Laurent.jpg"},
+ {q:"【看圖說故事】無尾熊媽媽背著寶寶，寶寶在媽媽耳邊說了什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Koala_and_joey.jpg/960px-Koala_and_joey.jpg",alt:"Koala and joey.jpg"},
+ {q:"【看圖說故事】這隻蝸牛走得這麼慢，牠遲到的理由是什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Common_snail.jpg/960px-Common_snail.jpg",alt:"Common snail.jpg"},
+ {q:"【看圖說故事】這隻蝴蝶停下來休息，牠剛剛飛去哪裡又回來？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Charaxes_brutus_natalensis.jpg/960px-Charaxes_brutus_natalensis.jpg",alt:"Charaxes brutus natalensis.jpg"},
+ {q:"【看圖說故事】這群羊駝集體看鏡頭，牠們對攝影師有什麼意見？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/D%C3%BClmen%2C_B%C3%B6rnste%2C_Alpakas_--_2020_--_5462.jpg/960px-D%C3%BClmen%2C_B%C3%B6rnste%2C_Alpakas_--_2020_--_5462.jpg",alt:"Dülmen, Börnste, Alpakas -- 2020 -- 5462.jpg"},
+ {q:"【看圖說故事】這隻貓頭鷹瞪大眼睛，牠半夜看到了什麼不該看的？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Eurasian_eagle-owl_%2844088%29.jpg/960px-Eurasian_eagle-owl_%2844088%29.jpg",alt:"Eurasian eagle-owl (44088).jpg"},
+ {q:"【看圖說故事】這幾隻豬擠在一起取暖，牠們在聊什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Pot-bellied_pigs_in_Lisbon_Zoo_2008.jpg/960px-Pot-bellied_pigs_in_Lisbon_Zoo_2008.jpg",alt:"Pot-bellied pigs in Lisbon Zoo 2008.jpg"},
+ {q:"【看圖說故事】這隻樹懶動作慢到極致，牠的人生座右銘是什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Bradypus.jpg/960px-Bradypus.jpg",alt:"Bradypus.jpg"},
+ {q:"【看圖說故事】這隻駱駝的側臉充滿自信，牠剛剛贏了什麼比賽？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/07._Camel_Profile%2C_near_Silverton%2C_NSW%2C_07.07.2007.jpg/960px-07._Camel_Profile%2C_near_Silverton%2C_NSW%2C_07.07.2007.jpg",alt:"07. Camel Profile, near Silverton, NSW, 07.07.2007.jpg"},
+ {q:"【看圖說故事】這隻熊貓一臉無辜，牠剛剛闖了什麼禍？",img:"https://upload.wikimedia.org/wikipedia/commons/8/8d/Lightmatter_panda.jpg",alt:"Lightmatter panda.jpg"},
+ {q:"【看圖說故事】這隻袋鼠站得直挺挺，牠口袋裡藏了什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Macropus_giganteus_-_Brunkerville.jpg/960px-Macropus_giganteus_-_Brunkerville.jpg",alt:"Macropus giganteus - Brunkerville.jpg"},
+ {q:"【看圖說故事】這張百年前的復古海報如果賣的是台灣夜市，會寫什麼標語？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Vintage_poster_for_Bridlington_-_Vanderbilt_Fine_Arts_Gallery_-_2007.066.jpg/960px-Vintage_poster_for_Bridlington_-_Vanderbilt_Fine_Arts_Gallery_-_2007.066.jpg",alt:"Vintage poster for Bridlington - Vanderbilt Fine Arts Gallery - 2007.066.jpg"},
+ {q:"【看圖說故事】這張老照片裡的火車站，如果廣播響起，會播什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Train_station_with_train_and_coal_depot_by_Gustave_Le_Gray1.jpg/960px-Train_station_with_train_and_coal_depot_by_Gustave_Le_Gray1.jpg",alt:"Train station with train and coal depot by Gustave Le Gray1.jpg"},
+ {q:"【看圖說故事】滿天熱氣球升空，坐在上面的人第一句話說什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Leon_hot_air_balloon_festival_2010.jpg/960px-Leon_hot_air_balloon_festival_2010.jpg",alt:"Leon hot air balloon festival 2010.jpg"},
+ {q:"【看圖說故事】這個魚市場攤位前，老闆正在用什麼話術賣魚？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Ensenada_fish_market_2.jpg/960px-Ensenada_fish_market_2.jpg",alt:"Ensenada fish market 2.jpg"},
+ {q:"【看圖說故事】這隻狗的表情太有戲，幫牠配一句台灣味台詞。",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/7-1-1000x680.jpg/960px-7-1-1000x680.jpg",alt:"7-1-1000x680.jpg"},
+ {q:"【看圖說故事】這隻山羊一臉若有所思，牠在煩惱什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/2025-10-19_-_Animals_-_15.jpg/960px-2025-10-19_-_Animals_-_15.jpg",alt:"2025-10-19 - Animals - 15.jpg"},
+ {q:"【看圖說故事】這匹馬在草原上放空，牠的退休計畫是什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/A_cheval_en_estivage_pr%C3%A8s_de_l%27Ar_du_Tsan_DSC_0766_%2851406676097%29.jpg/960px-A_cheval_en_estivage_pr%C3%A8s_de_l%27Ar_du_Tsan_DSC_0766_%2851406676097%29.jpg",alt:"A cheval en estivage près de l'Ar du Tsan DSC 0766 (51406676097).jpg"},
+ {q:"【看圖說故事】這隻螃蟹舉著螯，牠在跟誰嗆聲？說了什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/A_fresh_crab_%2815009043537%29.jpg/960px-A_fresh_crab_%2815009043537%29.jpg",alt:"A fresh crab (15009043537).jpg"},
+ {q:"【看圖說故事】這座雕像如果半夜會說話，第一句話是什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/A_statue_of_Anil_Bora.jpg/960px-A_statue_of_Anil_Bora.jpg",alt:"A statue of Anil Bora.jpg"},
+ {q:"【看圖說故事】這個小雪人站在路邊，路人經過時牠心裡在想什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Am_Kirschengarten_%28Tauberbischofsheim%29_kleines_Schneem%C3%A4nnchen_am_Stra%C3%9Fenrand_4.jpg/960px-Am_Kirschengarten_%28Tauberbischofsheim%29_kleines_Schneem%C3%A4nnchen_am_Stra%C3%9Fenrand_4.jpg",alt:"Am Kirschengarten (Tauberbischofsheim) kleines Schneemännchen am Straßenrand 4.jpg"},
+ {q:"【看圖說故事】這把傘下的人如果在台北下雨天，會說什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/2014-035-0016_-_Flickr_-_The_Sasson.jpg/960px-2014-035-0016_-_Flickr_-_The_Sasson.jpg",alt:"2014-035-0016 - Flickr - The Sasson.jpg"},
+ {q:"【看圖說故事】這台腳踏車如果會抱怨，它最想抱怨主人什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Cycling_Time_Academy.jpg/960px-Cycling_Time_Academy.jpg",alt:"Cycling Time Academy.jpg"},
+ {q:"【看圖說故事】這座燈塔守了這麼多年，它最想對船說什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Der_Leuchtturm_von_Tr%C3%A9zien_im_August_2025_07.jpg/960px-Der_Leuchtturm_von_Tr%C3%A9zien_im_August_2025_07.jpg",alt:"Der Leuchtturm von Trézien im August 2025 07.jpg"},
+ {q:"【看圖說故事】這座古堡如果改成台灣民宿，招牌會寫什麼？",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Secondo_Pia_-_Veduta_del_castello_di_Faule_-_F32680_-_Fondo_Pia_-_autocromo.jpg/960px-Secondo_Pia_-_Veduta_del_castello_di_Faule_-_F32680_-_Fondo_Pia_-_autocromo.jpg",alt:"Secondo Pia - Veduta del castello di Faule - F32680 - Fondo Pia - autocromo.jpg"}
 ];
+const OOGIRI_TEXT=OOGIRI.filter(x=>!x.img&&!x.svg);
+const OOGIRI_IMG=OOGIRI.filter(x=>x.img||x.svg);
 const JUDGES=[
  {name:"毒舌劇場老前輩",desc:"看重節奏俐落與反轉力道"},
  {name:"邏輯詭辯文青",desc:"偏愛正經胡說八道與獨特視角"},
@@ -722,9 +846,12 @@ function judgeComment(idx,pts,A,bad){
 let G2=null;
 function startG2(){
   $("#gameRoot").innerHTML=stageHead("💡 IPPON大喜利挑戰","五位台灣評審，每人最多 2 分，總分 10 分逐盞亮燈。寫出你的神回覆——太長鄉民王不愛、沒諧音狂魔不給分、亂打字直接 0 分。湊滿 10 分，IPPON！！");
-  $("#stageBody").innerHTML="<div class='choices'>"
-  +"<button class='choice' type='button' id='dailyBtn'><b>📅 每日挑戰</b><p>依今天日期固定 3 道題，全台灣玩家今天都答同一組。答完結算總分。</p></button>"
-  +"<button class='choice' type='button' id='freeBtn'><b>♾️ 無限練習</b><p>"+OOGIRI.length+" 道台灣在地題庫隨機出題，含看圖說故事，練到 IPPON 為止。</p></button></div>"
+  let g2type="mix";
+  $("#stageBody").innerHTML="<p style='text-align:center;color:var(--dim)'>題庫共 "+OOGIRI.length+" 題：文字 "+OOGIRI_TEXT.length+" 題・圖片 "+OOGIRI_IMG.length+" 題（看圖說故事，圖片來源 Wikimedia Commons）</p>"
+  +"<div class='typeRow' id='typeRow'><button class='btn' type='button' data-t='text'>✍️ 文字大喜利（"+OOGIRI_TEXT.length+"）</button><button class='btn' type='button' data-t='img'>🖼️ 圖片大喜利（"+OOGIRI_IMG.length+"）</button><button class='btn sel' type='button' data-t='mix'>🎲 混合挑戰（"+OOGIRI.length+"）</button></div>"
+  +"<div class='choices'>"
+  +"<button class='choice' type='button' id='dailyBtn'><b>📅 每日挑戰</b><p>依今天日期固定混合 3 道題（文字＋圖片），全台灣玩家今天都答同一組。答完結算總分。</p></button>"
+  +"<button class='choice' type='button' id='freeBtn'><b>♾️ 無限練習</b><p>依上方選的類型隨機出題，練到 IPPON 為止。</p></button></div>"
   +(P.hall.length?"<div class='hall'><h3 style='color:var(--gold);margin:0 0 6px'>🏛️ 個人神回覆殿堂（IPPON 作品）</h3><ul>"+P.hall.map(h=>"<li><b>"+esc(h.q)+"</b><br>「"+esc(h.a)+"」</li>").join("")+"</ul></div>":"");
   $("#dailyBtn").addEventListener("click",()=>{
     const rnd=seedRand("oogiri-"+todayStr());const idxs=new Set();
@@ -732,14 +859,15 @@ function startG2(){
     G2={mode:"daily",qs:[...idxs].map(i=>OOGIRI[i]),i:0,total:0,best:0};
     askOogiri();
   });
-  $("#freeBtn").addEventListener("click",()=>{G2={mode:"free",qs:null,i:0,total:0,best:0};askOogiri();});
+  document.querySelectorAll("#typeRow .btn").forEach(b=>b.addEventListener("click",()=>{g2type=b.dataset.t;document.querySelectorAll("#typeRow .btn").forEach(x=>x.classList.toggle("sel",x===b));SFX.ding(3);}));
+  $("#freeBtn").addEventListener("click",()=>{const pool=g2type==="text"?OOGIRI_TEXT:g2type==="img"?OOGIRI_IMG:OOGIRI;G2={mode:"free",qs:null,pool,i:0,total:0,best:0};askOogiri();});
 }
 function askOogiri(){
-  const q=G2.mode==="daily"?G2.qs[G2.i]:pick(OOGIRI);
+  const q=G2.mode==="daily"?G2.qs[G2.i]:pick(G2.pool||OOGIRI);
   G2.cur=q;
   $("#stageBody").innerHTML=
    "<p style='color:var(--dim)'>"+(G2.mode==="daily"?("每日挑戰 第 "+(G2.i+1)+" / 3 題｜目前總分 "+G2.total):"無限練習｜本局最佳 "+G2.best+" 分")+"</p>"
-  +"<div class='qbox'>"+(q.svg?svgScene(q.svg):"")+esc(q.q)+"</div>"
+  +"<div class='qbox'>"+(q.svg?svgScene(q.svg):"")+(q.img?"<img class='qimg' loading='lazy' src='"+q.img+"' alt='"+esc(q.alt||"看圖說故事")+"' onerror='this.style.display=\"none\"'><div class='credit'>圖片來源：Wikimedia Commons</div>":"")+esc(q.q)+"</div>"
   +"<div class='bulbs'>"+Array.from({length:10},()=>"<div class='bulb'></div>").join("")+"</div>"
   +"<textarea class='ans' id='ansBox' maxlength='120' placeholder='寫下你的神回覆…（短、狠、有畫面、有諧音，評審最愛）'></textarea>"
   +"<div class='row'><button class='btn primary' type='button' id='submitAns'>送出，評審亮燈！💡</button><button class='btn' type='button' onclick='startG2()'>換模式</button></div>"
