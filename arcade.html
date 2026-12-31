@@ -700,6 +700,133 @@ body:after{background:linear-gradient(90deg,var(--ink) 0 20%,var(--yellow) 20% 4
 .gagFx .line{text-shadow:5px 5px 0 var(--ochre2),-3px -3px 0 var(--deepteal)}
 footer a{color:var(--ochre2)}
 @media(max-width:560px){.hero h1{text-shadow:3px 3px 0 var(--yellow),6px 6px 0 rgba(150,104,31,.55)}.rescue{box-shadow:7px 7px 0 var(--yellow),7px 7px 0 3px var(--ink)}}
+
+/* ===== BBFFMF DARK TEAL OVERRIDE 2026-12-31 =====
+   Amos likes BBFFMF site look: deep teal-black base, dark teal cards with
+   thin teal/orange borders, Crash yellow buttons/badges, orange marquee
+   strip, cream text. Keep yellow+warm black+cream+deep teal+ochre/bronze;
+   red family minimal — orange only as thin accent/marquee. */
+:root{--bg:#0d1f1c;--bg2:#0a1715;--card:#122b28;--card2:#17332f;--teal-line:#2c4f49;--orange:#ff5a00;
+--ink:#f5ecd7;--cream:#f5ecd7;--paper:#122b28;--text:#f5ecd7;--dim:#b9c4b8;--line:#2c4f49;
+--yellow:#ffd400;--mustard:#e9a90c;--ochre:#c99a4a;--ochre2:#a97c34;--bronze:#b08a68;
+--deepteal:#0e4f4a;--deepteal2:#093833;--teal:#177a6e;--dark:#0d1f1c;--dark2:#0a1715;--sand:#cfd6c4}
+body{color:var(--cream);background:
+ radial-gradient(ellipse 85% 42% at 50% -8%,rgba(255,212,0,.13),transparent 62%),
+ radial-gradient(ellipse 55% 34% at 97% 8%,rgba(23,122,110,.20),transparent 60%),
+ radial-gradient(ellipse 55% 34% at 2% 24%,rgba(169,124,52,.12),transparent 60%),
+ linear-gradient(180deg,#10241f 0%,var(--bg) 46%,#081310 100%)}
+body:before{mix-blend-mode:overlay;opacity:.35}
+body:after{background:linear-gradient(90deg,var(--orange) 0 20%,var(--yellow) 20% 40%,var(--ochre) 40% 60%,var(--teal) 60% 80%,var(--bronze) 80% 100%);height:6px}
+::selection{background:var(--yellow);color:#171207}
+a{color:var(--yellow)}
+.curtain{background:repeating-linear-gradient(90deg,#0a1a17 0 14px,#12302b 14px 28px,#07120f 28px 42px);opacity:.5}
+/* hero */
+.hero{border-left-color:var(--yellow);box-shadow:-10px 0 0 -4px var(--orange)}
+.hero h1{color:var(--cream);text-shadow:4px 4px 0 rgba(255,90,0,.85),9px 9px 0 rgba(169,124,52,.45)}
+.hero .en{color:var(--yellow)}
+.hero .heroSub{color:#d8e0d2;background:linear-gradient(90deg,var(--orange),var(--yellow) 55%,var(--ochre)) left bottom/100% 5px no-repeat}
+.hero::after{color:var(--ochre)}
+/* ticker: orange marquee strip like BBFFMF */
+.ticker{background:var(--orange);border:3px solid #171207;color:#171207;border-left:10px solid #171207;box-shadow:6px 6px 0 rgba(0,0,0,.85);font-weight:900}
+/* rescue: dark teal card, orange thin border, yellow button */
+.rescue{background:linear-gradient(140deg,#173a34 0%,var(--card) 55%,#0a1c19 100%);border:2px solid var(--orange);color:var(--cream);box-shadow:10px 10px 0 rgba(0,0,0,.85)}
+.rescue:before{border-color:rgba(255,212,0,.4)}
+.rescue h2{color:var(--yellow);text-shadow:3px 3px 0 rgba(0,0,0,.85)}
+.rescue p{color:#d8e0d2}
+.rescue:after{background:repeating-linear-gradient(45deg,#171207 0 14px,var(--yellow) 14px 28px)}
+.rescueBtn{background:var(--yellow);color:#171207;border-color:#171207;box-shadow:6px 6px 0 rgba(0,0,0,.85)}
+.gagChip{background:rgba(245,236,215,.06);border:1.5px solid var(--teal-line);color:#aebbae}
+.gagChip.got{background:var(--yellow);color:#171207;border-color:#171207;box-shadow:3px 3px 0 rgba(0,0,0,.85)}
+/* game cards: dark teal, thin borders, identity top band */
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:2px solid var(--teal-line);color:var(--cream);box-shadow:8px 8px 0 rgba(0,0,0,.8)}
+.card:before{border-bottom:2px solid rgba(0,0,0,.6);height:10px}
+.menu .card:nth-child(1):before{background:var(--yellow)}
+.menu .card:nth-child(2):before{background:var(--teal)}
+.menu .card:nth-child(3):before{background:var(--ochre)}
+.menu .card:nth-child(4):before{background:var(--orange)}
+.menu .card:nth-child(1),.menu .card:nth-child(2),.menu .card:nth-child(3),.menu .card:nth-child(4){box-shadow:8px 8px 0 rgba(0,0,0,.8)}
+.card:hover{border-color:var(--yellow);box-shadow:13px 13px 0 rgba(0,0,0,.85)}
+.card:after{background:var(--yellow);color:#171207}
+.card h3{color:var(--cream)}
+.card p{color:#c3cec0}
+.card .best{border:2px solid #171207;box-shadow:3px 3px 0 rgba(0,0,0,.8)}
+.menu .card:nth-child(1) .best{background:var(--yellow);color:#171207}
+.menu .card:nth-child(2) .best{background:var(--teal);color:var(--cream)}
+.menu .card:nth-child(3) .best{background:var(--ochre);color:#171207}
+.menu .card:nth-child(4) .best{background:var(--orange);color:#171207}
+/* buttons: yellow primary, dark secondary */
+.btn{border:2px solid var(--teal-line);background:#0f2420;color:var(--cream);box-shadow:5px 5px 0 rgba(0,0,0,.8)}
+.btn:hover{background:var(--yellow);color:#171207;border-color:#171207;box-shadow:8px 8px 0 rgba(0,0,0,.85)}
+.btn:active{box-shadow:1px 1px 0 rgba(0,0,0,.8)}
+.btn.primary{background:var(--yellow);color:#171207;border-color:#171207;box-shadow:5px 5px 0 var(--orange)}
+.btn.primary:hover{background:#ffe45c;color:#171207;box-shadow:8px 8px 0 var(--orange)}
+.btn:focus-visible,.opt:focus-visible,.card:focus-visible,.homeTab:focus-visible,.rescueBtn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.homeTab{border:2px solid var(--teal-line);background:#0f2420;color:#c3cec0;box-shadow:4px 4px 0 rgba(0,0,0,.8)}
+.homeTab.sel{background:var(--yellow);color:#171207;border-color:#171207;box-shadow:4px 4px 0 var(--orange)}
+.profile{background:var(--card);border:2px solid var(--teal-line);box-shadow:8px 8px 0 rgba(0,0,0,.8);color:var(--cream)}
+.profile h2{color:var(--yellow)}
+.profile .cell{background:#0f2420;border:1.5px solid var(--teal-line);color:#c3cec0}
+.profile .cell b{color:var(--yellow)}
+.badge{background:var(--yellow);color:#171207;border:2px solid #171207;box-shadow:3px 3px 0 rgba(0,0,0,.8)}
+.badge.locked{background:#1a2f2b;color:#7d8b80;border-color:var(--teal-line);box-shadow:none}
+.homeHelp b{color:var(--yellow)}
+.homeNote{color:#aebbae}
+/* stage & game surfaces */
+.stage,.g3stage{background:radial-gradient(ellipse 80% 50% at 50% 0,rgba(255,212,0,.14),transparent 60%),linear-gradient(180deg,#17332f,#0a1c19);border:2px solid var(--teal-line);box-shadow:0 0 0 5px rgba(245,236,215,.08),16px 16px 0 rgba(0,0,0,.8);color:var(--cream)}
+.stage h2,.g3stage h3{color:var(--cream);text-shadow:3px 3px 0 rgba(255,90,0,.7)}
+.stage .sub{color:#c3cec0}
+.bubble,.g3bubble{background:var(--cream);color:#211a10;border:3px solid #171207;box-shadow:7px 7px 0 var(--orange)}
+.g3bubble{box-shadow:6px 6px 0 var(--teal)}
+.bubble.punch,.g3line.tsuk .g3bubble,.g3line.kimura .g3bubble{background:var(--yellow);color:#171207;border-color:#171207}
+.opt{border:2px solid var(--teal-line);background:#0f2420;color:var(--cream);box-shadow:6px 6px 0 rgba(0,0,0,.8)}
+.opt:hover{border-color:var(--yellow);background:#17332f;box-shadow:9px 9px 0 rgba(0,0,0,.85)}
+.opt .key{background:var(--yellow);color:#171207;box-shadow:2px 2px 0 rgba(0,0,0,.8)}
+.opt.correct{background:var(--teal);border-color:var(--cream);color:var(--cream)}
+.opt.wrong{background:#171207;border-color:var(--orange);color:#aebbae}
+.feedback.bad{color:var(--yellow)}
+.result{background:var(--card);border:2px solid var(--yellow);box-shadow:10px 10px 0 rgba(0,0,0,.85);color:var(--cream)}
+.result h3{color:var(--yellow)}
+.result p{color:#d8e0d2}
+.result textarea,.ans,.datalistwrap input,.g3inrow select{background:#0a1c19;border:2px solid var(--teal-line);color:var(--cream)}
+.ans:focus,.datalistwrap input:focus{outline:3px solid var(--yellow);outline-offset:2px}
+.judge,.guessrow,.hintpanel,.hall{background:#122b28;border:1.5px solid var(--teal-line);box-shadow:6px 6px 0 rgba(0,0,0,.8);color:var(--cream)}
+.judge b,.hintpanel h4{color:var(--yellow)}
+.judge p{color:#c3cec0}
+.judge.two{border:2px solid var(--yellow);box-shadow:5px 5px 0 rgba(0,0,0,.8)}
+.handcard,.choice,.qbox,.g3field{background:linear-gradient(180deg,var(--card2),var(--card));color:var(--cream);border:2px solid var(--teal-line)}
+.handcard{box-shadow:7px 7px 0 rgba(0,0,0,.8)}
+.handcard:hover:not(:disabled){border-color:var(--yellow);box-shadow:10px 12px 0 rgba(0,0,0,.85)}
+.handcard .hcnum,.choice b,.g3field>span:first-child{color:var(--yellow)}
+.choice{box-shadow:5px 5px 0 rgba(0,0,0,.8)}
+.choice:hover,.choice.sel{border-color:var(--yellow);background:#1a3a34;box-shadow:7px 7px 0 rgba(0,0,0,.85)}
+.choice p{color:#c3cec0}
+.qbox{box-shadow:9px 9px 0 rgba(0,0,0,.85);border-color:var(--yellow)}
+.qbox .credit{color:#aebbae}
+.g3field{box-shadow:5px 5px 0 rgba(0,0,0,.8)}
+.g3inrow optgroup{background:#0f2420;color:var(--yellow)}
+.g3inrow option{background:#0a1c19;color:var(--cream)}
+.switch{border:2px solid var(--teal-line);box-shadow:5px 5px 0 rgba(0,0,0,.8)}
+.switch button{background:#0f2420;color:var(--cream)}
+.switch button.on{background:var(--yellow);color:#171207}
+.typeRow .btn.sel{background:var(--yellow);color:#171207;border-color:#171207}
+.flip{background:var(--deepteal);border:2px solid var(--teal-line);box-shadow:6px 6px 0 rgba(0,0,0,.85);color:var(--cream)}
+.flip.reveal{background:var(--yellow);color:#171207}
+.flip.reveal .name{color:#171207}
+.feat span{background:rgba(245,236,215,.07);color:var(--cream);border:1.5px solid var(--teal-line)}
+.feat span.g{background:var(--teal);border-color:var(--cream);color:var(--cream)}
+.feat span.y{background:var(--yellow);color:#171207;border-color:#171207}
+table.rank td,table.rank th{border-bottom:1px solid var(--teal-line);color:var(--cream)}
+table.rank tr.me{background:rgba(255,212,0,.18);color:var(--cream)}
+.meter{background:linear-gradient(90deg,var(--bronze),var(--ochre),var(--yellow),var(--teal))}
+.zone.good{background:var(--ochre)}
+.bigword span,.kuji{color:var(--cream);text-shadow:5px 5px 0 rgba(255,90,0,.85),-3px -3px 0 var(--deepteal)}
+.gagFx .who{background:var(--cream);color:#171207;border-color:#171207;box-shadow:5px 5px 0 var(--orange)}
+.gagFx .line{color:var(--cream);text-shadow:5px 5px 0 rgba(255,90,0,.85),-3px -3px 0 var(--deepteal)}
+.gagFx .sub{background:#0a1c19;color:var(--cream);border:2px solid var(--mustard)}
+footer{border-top:3px solid var(--teal-line);color:#aebbae}
+footer a{color:var(--yellow)}
+@media(max-width:560px){.hero h1{text-shadow:3px 3px 0 rgba(255,90,0,.85),6px 6px 0 rgba(169,124,52,.45)}.rescue{box-shadow:7px 7px 0 rgba(0,0,0,.85)}.stage,.g3stage{box-shadow:0 0 0 4px rgba(245,236,215,.08),8px 9px 0 rgba(0,0,0,.8)}}
+
 </style>
 </head>
 <body>
