@@ -378,6 +378,7 @@ footer{margin-top:22px}
 "use strict";
 /* ============ 工具與玩家檔案 ============ */
 const $=s=>document.querySelector(s);
+function trackEvent(name,label){try{if(window.goatcounter&&typeof window.goatcounter.count==="function")window.goatcounter.count({path:"event/"+name,title:label,event:true});}catch(e){}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -519,6 +520,7 @@ function renderRescue(){
   $("#rescueBtn").addEventListener("click",drawGag);
 }
 function drawGag(){
+  trackEvent("gag-draw","一發藝急救箱抽取");
   touchStreak();
   const g=pick(GAGS);
   const isNew=!P.gags.includes(g.id);
@@ -759,6 +761,7 @@ function startG1(){
   renderScripts("全部");
 }
 function playScript(idx){
+  trackEvent("game-start-tsukkomi","3秒精準吐槽開始");
   const s=SCRIPTS[idx];
   G1={s,round:0,score:0,combo:0,maxCombo:0,meter:50,phase:"setup",timer:null,raf:null,startAt:0,opts:[]};
   $("#stageBody").innerHTML=
@@ -1111,9 +1114,9 @@ function startG2(){
     $("#cardDaily").addEventListener("click",()=>{
       const rnd=seedRand("carddaily-"+todayStr());const idxs=new Set();
       while(idxs.size<3)idxs.add(Math.floor(rnd()*CARD_Q.length));
-      G2={kind:"card",mode:"daily",qs:[...idxs].map(i=>CARD_Q[i]),i:0,total:0,best:0};askCard();
+      trackEvent("game-start-ippon-card","IPPON梗卡對決開始");G2={kind:"card",mode:"daily",qs:[...idxs].map(i=>CARD_Q[i]),i:0,total:0,best:0};askCard();
     });
-    $("#cardFree").addEventListener("click",()=>{G2={kind:"card",mode:"free",qs:null,i:0,total:0,best:0,lastQ:null};askCard();});
+    $("#cardFree").addEventListener("click",()=>{trackEvent("game-start-ippon-card","IPPON梗卡對決開始");G2={kind:"card",mode:"free",qs:null,i:0,total:0,best:0,lastQ:null};askCard();});
   };
   const panelFree=()=>{
     let g2type="mix";
@@ -1121,7 +1124,7 @@ function startG2(){
     +"<div class='typeRow' id='typeRow'><button class='btn' type='button' data-t='text'>✍️ 文字（"+OOGIRI_TEXT.length+"）</button><button class='btn' type='button' data-t='img'>🖼️ 圖片（"+OOGIRI_IMG.length+"）</button><button class='btn sel' type='button' data-t='mix'>🎲 混合（"+OOGIRI.length+"）</button></div>"
     +"<div class='choices'><button class='choice' type='button' id='freeBtn'><b>♾️ 自由創作練習</b><p>隨機出題自己寫。敷衍短字會被多數評審打 0 分，寫出反轉跟畫面才有機會 IPPON。</p></button></div>";
     document.querySelectorAll("#typeRow .btn").forEach(b=>b.addEventListener("click",()=>{g2type=b.dataset.t;document.querySelectorAll("#typeRow .btn").forEach(x=>x.classList.toggle("sel",x===b));SFX.ding(3);}));
-    $("#freeBtn").addEventListener("click",()=>{const pool=g2type==="text"?OOGIRI_TEXT:g2type==="img"?OOGIRI_IMG:OOGIRI;G2={kind:"free",mode:"free",qs:null,pool,i:0,total:0,best:0};askOogiri();});
+    $("#freeBtn").addEventListener("click",()=>{trackEvent("game-start-ippon-free","IPPON自由創作開始");const pool=g2type==="text"?OOGIRI_TEXT:g2type==="img"?OOGIRI_IMG:OOGIRI;G2={kind:"free",mode:"free",qs:null,pool,i:0,total:0,best:0};askOogiri();});
   };
   panelCard();
   document.querySelectorAll("#modeRow .btn").forEach(b=>b.addEventListener("click",()=>{
@@ -1254,6 +1257,7 @@ function showJudges(ans,pts,total,comments,bad,cardType){
   if(pts.some(p=>p>=2)&&total<10)setTimeout(()=>SFX.ding(7),150);
   if(bad)html+="<p class='feedback bad'>🚫 評審一致認定："+esc(bad)+"，0 分。認真寫一句啦！</p>";
   else if(total===10){
+    trackEvent("ippon-ippon","IPPON達成（10分）");
     bigWord("IPPON!!",1800);confetti(220);SFX.bell();setTimeout(()=>SFX.cheer(),250);
     unlock("IPPON達成");unlock("椅子推進器駕駛員");
     if(!P.hall.some(h=>h.a===ans)){P.hall.unshift({q:G2.cur.q,a:ans});P.hall=P.hall.slice(0,20);save();}
@@ -2062,6 +2066,7 @@ const TEMPLATES=[
 ];
 let G3=null;
 function startG3(){
+  trackEvent("game-start-generator","詭辯段子產生器開始");
   if(window.speechSynthesis)try{speechSynthesis.cancel();}catch(e){}
   G3={tpl:0,vals:{},lines:[],idx:-1,playing:false,speed:1,paused:false,takurouMode:"party"};
   $("#gameRoot").innerHTML=stageHead("🌀 詭辯段子產生器","選一個經典漫才模板，從下拉選單選台灣關鍵字（懶得選就按🎲隨機、⚡一鍵全隨機），一鍵生成荒謬段子，登上 M-1 舞台雙聲道開演。生成超過 3 次解鎖🏅五顆地瓜守護者。");
@@ -2096,6 +2101,7 @@ function renderG3Form(){
 }
 function collectG3(){g3Fields().forEach(f=>{const el=$("#g3_"+f.k);if(el&&poolWords(f.cat).includes(el.value))G3.vals[f.k]=el.value;});}
 function generateG3(){
+  trackEvent("generator-generate","段子生成");
   collectG3();
   const v={};
   g3Fields().forEach(f=>{v[f.k]=poolWords(f.cat).includes(G3.vals[f.k])?G3.vals[f.k]:pickFromPool(f.cat);G3.vals[f.k]=v[f.k];const el=$("#g3_"+f.k);if(el)el.value=v[f.k];});
@@ -2314,6 +2320,7 @@ function autoUnlockHints(){
   renderHints();
 }
 function newWordle(answer,pool,mode,daily){
+  trackEvent("game-start-wordle","每日一猜開始");
   G4={answer,pool,mode,daily,guesses:[],done:false,hints:buildHints(answer),hintsOpen:0,manualHints:0};
   $("#wordleArea").innerHTML=
    "<p style='color:var(--dim)'>"+(daily?"📅 今日挑戰（"+todayStr()+"）":"🎲 練習模式")+"｜"+(mode==="tw"?"台灣漫才模式":mode==="jp"?"日本漫才模式":"台日混合模式")+"｜剩餘機會 <b id='triesLeft'>"+G4_MAX+"</b> 次</p>"
@@ -2407,7 +2414,7 @@ function finishWordle(win){
   renderHints();
   P.wordle=P.wordle||{wins:0,plays:0};
   P.wordle.plays++;
-  if(win){P.wordle.wins++;if(G4.guesses.length<=3){unlock("每日一猜達人");unlock("哈姆認證：這很OK");}}
+  if(win){trackEvent("wordle-win","每日一猜猜中");P.wordle.wins++;if(G4.guesses.length<=3){unlock("每日一猜達人");unlock("哈姆認證：這很OK");}}
   save();renderProfile();
   const ACT_GAG={"達康.come":"⚾ 全壘達～！！💪 健康健康！阿達與康康的一發藝連發！","福狸男孩":"🦍 開開猩猩！😐 ……OK嗎？劉向與哈姆，動靜之間全是梗。","好竹弋":"清朝人！（甩長頭髮）大弋的招牌一發藝，頭髮就是道具。","暴羅WALK":"🦷💥 牙齒爆出來了～！暴牙的牙齒，今天也很有精神。","漫才少爺":"🔥 嗨嗨嗨嗨雅塔剌嗨！氣氛先炒起來再說！","面白大丈夫":"🪑🚀 椅子推進器啟動！阿量的椅子，今天也飛出去了。","菜冠雙頭":"🍠🍠🍠🍠🍠 五顆地瓜！🐶 狗會說話嗎？誰是插頭啊？！名梗三連發。","娛人時代":"🎭 歌劇嗎？🤡 大家好我是啾啾哥哥～靖兒的一發藝雙連發！"};
   const actGag=ACT_GAG[a.name]||"";
