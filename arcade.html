@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>漫才遊樂場 Manzai Arcade｜台灣漫才小遊戲</title>
-<meta name="description" content="漫才遊樂場：0.5秒精準吐槽、IPPON大喜利挑戰、台灣漫才王者模擬器、每日一猜台灣漫才版Wordle。四款台灣在地漫才小遊戲。">
+<meta name="description" content="漫才遊樂場：1.5秒精準吐槽、IPPON大喜利挑戰、台灣漫才王者模擬器、每日一猜台灣漫才版Wordle。四款台灣在地漫才小遊戲。">
 <style>
 :root{--red:#7a0e14;--red2:#a31621;--gold:#ffd400;--gold2:#ffb300;--black:#0d0d0f;--panel:#17171c;--panel2:#1f1f27;--text:#fff8e6;--dim:#cbbf9e;--line:#3a2f18;--green:#2e9e4f;--ice:#7fd4ff}
 *{box-sizing:border-box}
@@ -127,15 +127,128 @@ table.rank tr.me{background:#2a2103;font-weight:900;color:var(--gold)}
 .hall li{line-height:1.8}
 footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px;line-height:1.8}
 @media(max-width:620px){.stage{padding:16px 13px}.bulb{width:26px;height:26px}.opt{font-size:16px}}
+
+/* ===== 動畫升級 ===== */
+body{overflow-x:hidden}
+.backdrop{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.wrap{position:relative;z-index:1}
+.curtain{position:absolute;top:0;bottom:0;width:9vw;min-width:44px;background:repeating-linear-gradient(90deg,#3d0207 0 14px,#6d0a12 14px 28px,#4a060b 28px 42px);box-shadow:inset -18px 0 30px rgba(0,0,0,.65);transform-origin:top center;animation:sway 7s ease-in-out infinite alternate}
+.curtain.r{right:0;transform:scaleX(-1);animation-delay:-3.5s}
+.curtain.l{left:0}
+@keyframes sway{from{transform:rotate(.6deg)}to{transform:rotate(-.8deg)}}
+.curtain.r{animation-name:swayR}
+@keyframes swayR{from{transform:scaleX(-1) rotate(.6deg)}to{transform:scaleX(-1) rotate(-.8deg)}}
+.spotcone{position:absolute;top:-12vh;width:44vw;height:95vh;background:linear-gradient(180deg,rgba(255,230,150,.30),rgba(255,212,0,.05) 70%,transparent);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);transform-origin:50% 0;mix-blend-mode:screen}
+.spotcone.a{left:2vw;animation:sweep 9s ease-in-out infinite alternate}
+.spotcone.b{right:2vw;animation:sweep 11s ease-in-out infinite alternate-reverse}
+@keyframes sweep{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+.dust{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffeeb0,rgba(255,212,0,0) 70%);animation:floatUp linear infinite;opacity:0}
+@keyframes floatUp{0%{transform:translateY(105vh) translateX(0);opacity:0}12%{opacity:.85}85%{opacity:.5}100%{transform:translateY(-6vh) translateX(4vw);opacity:0}}
+.marquee{position:relative}
+.marquee:before{content:"";position:absolute;inset:-7px;border-radius:24px;padding:5px;background:radial-gradient(circle,#ffe45c 3.2px,#7a4d00 3.6px,transparent 4.2px);background-size:26px 26px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:chase 1s steps(2) infinite;pointer-events:none}
+@keyframes chase{0%{background-position:0 0;filter:brightness(1.25)}50%{background-position:13px 0;filter:brightness(.75)}100%{background-position:26px 0;filter:brightness(1.25)}}
+.hero .spot{display:inline-block;animation:micBounce 1.6s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+@keyframes micBounce{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-13px) rotate(6deg)}}
+.hero h1{background:linear-gradient(100deg,#ffd400 30%,#fffbe0 48%,#ffd400 62%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shineMove 3.2s linear infinite}
+@keyframes shineMove{from{background-position:180% 0}to{background-position:-60% 0}}
+.card{transition:transform .25s cubic-bezier(.2,1.6,.4,1),border-color .2s,box-shadow .25s;transform-style:preserve-3d;will-change:transform}
+.card:hover{box-shadow:0 18px 38px rgba(0,0,0,.55),0 0 0 2px rgba(255,212,0,.35)}
+.card .icon{display:inline-block;transition:transform .3s}
+.card:hover .icon{animation:iconPop .6s ease-in-out infinite alternate}
+@keyframes iconPop{from{transform:scale(1) rotate(-6deg)}to{transform:scale(1.22) rotate(7deg)}}
+.btn,.opt,.choice{position:relative;overflow:hidden;transition:transform .1s,background .15s}
+.btn:active,.opt:active,.choice:active{transform:scale(.94)}
+.btn:after,.opt:after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .45s}
+.btn:hover:after,.opt:hover:after{left:120%}
+.stage{animation:sceneIn .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes sceneIn{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+.menu .card{animation:cardIn .5s cubic-bezier(.2,1.4,.4,1) both}
+.menu .card:nth-child(2){animation-delay:.07s}.menu .card:nth-child(3){animation-delay:.14s}.menu .card:nth-child(4){animation-delay:.21s}
+@keyframes cardIn{from{opacity:0;transform:translateY(34px) rotate(-2deg)}to{opacity:1;transform:none}}
+/* 遊戲一 */
+.bokebox svg{animation:bob 1.5s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-7px) scale(.985,1.02)}55%{transform:translateY(2px) scale(1.02,.965)}}
+.bokebox .eye{transform-origin:center;transform-box:fill-box;animation:blink 3.4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.bokebox.talking .mouth{transform-origin:center;transform-box:fill-box;animation:talk .22s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.55)}to{transform:scaleY(1.35)}}
+.bokebox.hit svg{animation:squashHit .5s cubic-bezier(.2,2.2,.4,1)}
+@keyframes squashHit{0%{transform:scale(1)}30%{transform:scale(1.18,.72) rotate(-5deg)}60%{transform:scale(.9,1.14) rotate(4deg)}100%{transform:scale(1)}}
+.bubble{animation:bubblePop .38s cubic-bezier(.2,1.8,.4,1)}
+@keyframes bubblePop{from{transform:scale(.7) translateX(-14px);opacity:0}to{transform:none;opacity:1}}
+.bubble.punch{animation:punchPulse .5s ease-in-out infinite alternate}
+@keyframes punchPulse{from{box-shadow:0 0 0 0 rgba(255,212,0,.0)}to{box-shadow:0 0 26px 4px rgba(255,212,0,.75)}}
+.meter{background:linear-gradient(90deg,#ff5a00,#ffd400,#ffe45c,#ff5a00);background-size:220% 100%;animation:meterFlow 1.1s linear infinite}
+@keyframes meterFlow{from{background-position:0 0}to{background-position:220% 0}}
+.combo .flame{display:inline-block;animation:flameWig .32s ease-in-out infinite alternate}
+@keyframes flameWig{from{transform:scale(1) rotate(-7deg)}to{transform:scale(1.3) rotate(8deg)}}
+.audience{display:flex;justify-content:space-around;align-items:flex-end;height:52px;margin-top:14px;overflow:hidden;border-top:2px dashed rgba(255,212,0,.3);padding-top:6px}
+.audience .head{width:30px;height:30px;border-radius:50% 50% 42% 42%;background:#05050a;box-shadow:0 -3px 0 rgba(255,212,0,.25) inset;animation:audBounce .9s ease-in-out infinite}
+.audience.hot .head{animation-duration:.34s}
+.audience.cold .head{animation:none;background:#16324a;transform:translateY(7px)}
+@keyframes audBounce{0%,100%{transform:translateY(8px)}50%{transform:translateY(-7px)}}
+.zone.perfect{background:linear-gradient(90deg,#ffb300,#ffe45c,#fffbe0,#ffe45c,#ffb300);background-size:200% 100%;animation:meterFlow .8s linear infinite}
+.needle{box-shadow:0 0 10px #fff}
+.opt{animation:optIn .4s cubic-bezier(.2,1.5,.4,1) both}
+.opt:nth-child(2){animation-delay:.08s}.opt:nth-child(3){animation-delay:.16s}
+@keyframes optIn{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+.slaphand{position:fixed;z-index:70;font-size:110px;pointer-events:none;left:16%;top:26%;animation:slapIn .55s cubic-bezier(.2,1.8,.4,1) both;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+@keyframes slapIn{0%{transform:translate(46vw,-16vh) rotate(58deg) scale(1.5);opacity:0}45%{opacity:1}62%{transform:translate(0,0) rotate(-14deg) scale(1)}100%{transform:translate(-4vw,3vh) rotate(-24deg);opacity:0}}
+.starburst{position:fixed;z-index:69;left:24%;top:32%;width:190px;height:190px;pointer-events:none;background:conic-gradient(from 0deg,rgba(255,212,0,.95) 0 9deg,transparent 9deg 24deg,rgba(255,140,0,.9) 24deg 33deg,transparent 33deg 48deg,rgba(255,212,0,.95) 48deg 57deg,transparent 57deg 72deg,rgba(255,140,0,.9) 72deg 81deg,transparent 81deg 96deg,rgba(255,212,0,.95) 96deg 105deg,transparent 105deg 120deg,rgba(255,140,0,.9) 120deg 129deg,transparent 129deg 144deg,rgba(255,212,0,.95) 144deg 153deg,transparent 153deg 168deg,rgba(255,140,0,.9) 168deg 177deg,transparent 177deg 192deg,rgba(255,212,0,.95) 192deg 201deg,transparent 201deg 216deg,rgba(255,140,0,.9) 216deg 225deg,transparent 225deg 240deg,rgba(255,212,0,.95) 240deg 249deg,transparent 249deg 264deg,rgba(255,140,0,.9) 264deg 273deg,transparent 273deg 288deg,rgba(255,212,0,.95) 288deg 297deg,transparent 297deg 312deg,rgba(255,140,0,.9) 312deg 321deg,transparent 321deg 336deg,rgba(255,212,0,.95) 336deg 345deg,transparent 345deg 360deg);border-radius:50%;animation:burst .6s ease-out both}
+@keyframes burst{from{transform:translate(-50%,-50%) scale(.2) rotate(0);opacity:1}to{transform:translate(-50%,-50%) scale(1.7) rotate(38deg);opacity:0}}
+.crowfly{position:fixed;z-index:70;top:18%;left:-12%;font-size:56px;pointer-events:none;animation:crowFly 2.6s linear both}
+@keyframes crowFly{0%{transform:translateX(0) translateY(0) scaleX(-1)}25%{transform:translateX(32vw) translateY(-34px) scaleX(-1) rotate(-6deg)}55%{transform:translateX(62vw) translateY(16px) scaleX(-1) rotate(5deg)}100%{transform:translateX(118vw) translateY(-22px) scaleX(-1)}}
+.bigword .rays{position:absolute;width:150vmax;height:150vmax;border-radius:50%;background:repeating-conic-gradient(rgba(255,212,0,.20) 0 7deg,transparent 7deg 16deg);animation:raysSpin 7s linear infinite}
+@keyframes raysSpin{to{transform:rotate(360deg)}}
+/* 遊戲二 */
+.bulb.on{animation:bulbPulse .55s ease-in-out infinite alternate}
+@keyframes bulbPulse{from{transform:scale(1);box-shadow:0 0 14px rgba(255,212,0,.7)}to{transform:scale(1.18);box-shadow:0 0 30px rgba(255,212,0,1)}}
+.qbox{animation:qFlip .55s cubic-bezier(.2,1.4,.4,1);transform-origin:top center}
+@keyframes qFlip{from{opacity:0;transform:perspective(700px) rotateX(-72deg) translateY(-18px)}to{opacity:1;transform:none}}
+.judge{animation:judgeIn .5s cubic-bezier(.2,1.6,.4,1) both}
+.judge:nth-child(2){animation-delay:.09s}.judge:nth-child(3){animation-delay:.18s}.judge:nth-child(4){animation-delay:.27s}.judge:nth-child(5){animation-delay:.36s}
+@keyframes judgeIn{from{opacity:0;transform:translateY(30px) scale(.85)}to{opacity:1;transform:none}}
+.judge .face{font-size:34px;display:inline-block}
+.judge.cheer .face{animation:cheerBounce .45s ease-in-out infinite alternate}
+@keyframes cheerBounce{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-11px) rotate(8deg) scale(1.15)}}
+.judge.boo .face{animation:booShake .5s ease-in-out infinite}
+@keyframes booShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+/* 遊戲三 */
+.kuji.rolling{animation:kujiSpin .16s linear infinite}
+@keyframes kujiSpin{0%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(7deg) scale(1.14)}100%{transform:rotate(-7deg) scale(1)}}
+.kuji.revealed{animation:kujiPop .65s cubic-bezier(.2,2.4,.4,1)}
+@keyframes kujiPop{0%{transform:scale(.3) rotate(-16deg)}60%{transform:scale(1.35) rotate(5deg)}100%{transform:scale(1)}}
+.flip{transform-style:preserve-3d}
+.flip.reveal{animation:flip3d .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes flip3d{from{transform:perspective(650px) rotateY(88deg) scale(.9)}60%{transform:perspective(650px) rotateY(-14deg) scale(1.07)}to{transform:none}}
+table.rank tr{animation:rowIn .45s ease-out both}
+table.rank tr:nth-child(2){animation-delay:.05s}table.rank tr:nth-child(3){animation-delay:.12s}table.rank tr:nth-child(4){animation-delay:.19s}table.rank tr:nth-child(5){animation-delay:.26s}table.rank tr:nth-child(6){animation-delay:.33s}table.rank tr:nth-child(7){animation-delay:.4s}table.rank tr:nth-child(8){animation-delay:.47s}table.rank tr:nth-child(9){animation-delay:.54s}table.rank tr:nth-child(10){animation-delay:.61s}table.rank tr:nth-child(11){animation-delay:.68s}
+@keyframes rowIn{from{opacity:0;transform:translateX(-44px)}to{opacity:1;transform:none}}
+.result h3{position:relative;display:inline-block}
+.result .score{animation:scorePop .7s cubic-bezier(.2,2,.4,1)}
+@keyframes scorePop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.trophyShine{position:relative;overflow:hidden}
+.trophyShine:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.5) 48%,transparent 62%);background-size:240% 100%;animation:shineMove 2.4s linear infinite;pointer-events:none}
+/* 遊戲四 */
+.guessrow{animation:sceneIn .4s ease-out}
+.feat span{animation:tileFlip .55s cubic-bezier(.2,1.5,.4,1) both;transform-origin:center}
+.feat span:nth-child(2){animation-delay:.1s}.feat span:nth-child(3){animation-delay:.2s}.feat span:nth-child(4){animation-delay:.3s}.feat span:nth-child(5){animation-delay:.4s}
+@keyframes tileFlip{from{opacity:0;transform:perspective(500px) rotateX(88deg) scale(.8)}to{opacity:1;transform:none}}
+.switch button{transition:all .25s}
+.switch button.on{transform:scale(1.06);box-shadow:0 0 16px rgba(255,212,0,.8)}
+#confettiCv{position:fixed;inset:0;pointer-events:none;z-index:80}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true"><div class="spotcone a"></div><div class="spotcone b"></div><div class="curtain l"></div><div class="curtain r"></div><div id="dustBox"></div></div>
+<canvas id="confettiCv" aria-hidden="true"></canvas>
 <div class="wrap">
   <div class="topbar">
     <a class="btn" href="index.html" style="text-decoration:none">← 回漫才百科</a>
     <button class="btn" id="soundBtn" type="button">🔊 音效開啟</button>
   </div>
-  <header class="hero">
+  <header class="hero marquee">
     <div class="spot">🎙️</div>
     <h1>漫才遊樂場</h1>
     <div class="en">MANZAI ARCADE</div>
@@ -146,7 +259,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px;line-he
   <main id="gameRoot"></main>
   <footer>漫才遊樂場 Manzai Arcade｜非官方粉絲遊戲，段子與題庫皆為原創台灣在地內容<br><a href="index.html">回漫才百科看圖鑑與演出資訊</a></footer>
 </div>
-<div class="bigword hidden" id="bigword"><span></span></div>
+<div class="bigword hidden" id="bigword"><div class="rays"></div><span></span></div>
 <script>
 "use strict";
 /* ============ 工具與玩家檔案 ============ */
@@ -192,15 +305,34 @@ function updateSoundBtn(){$("#soundBtn").textContent=P.sound?"🔊 音效開啟"
 $("#soundBtn").addEventListener("click",()=>{P.sound=!P.sound;save();updateSoundBtn();if(P.sound)SFX.ding(4);});
 function bigWord(text,ms){const b=$("#bigword");b.querySelector("span").textContent=text;b.classList.remove("hidden");const s=b.querySelector("span");s.style.animation="none";void s.offsetWidth;s.style.animation="";setTimeout(()=>b.classList.add("hidden"),ms||1100);}
 function resultCard(title,scoreText,desc,shareText){
-  return "<div class='result'><h3>🏆 "+esc(title)+" 戰績卡</h3><div class='score'>"+esc(scoreText)+"</div><p>"+desc+"</p>"
+  return "<div class='result trophyShine'><h3>🏆 "+esc(title)+" 戰績卡</h3><div class='score'>"+esc(scoreText)+"</div><p>"+desc+"</p>"
   +"<textarea readonly id='shareText'>"+esc(shareText)+"</textarea>"
   +"<div class='row center'><button class='btn primary' type='button' id='copyBtn'>📋 一鍵複製戰績（貼 Threads／IG）</button>"
   +"<button class='btn' type='button' onclick='showMenu()'>回遊戲選單</button></div></div>";
 }
 function bindCopy(){const b=$("#copyBtn");if(!b)return;b.addEventListener("click",()=>{const t=$("#shareText");t.select();const done=()=>{b.textContent="✅ 已複製！去貼上分享吧";};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(done).catch(()=>{document.execCommand("copy");done();});else{document.execCommand("copy");done();}});}
+
+/* ============ 動畫 helpers：金粉 / confetti / 巴掌 / 烏鴉 ============ */
+(function(){const box=$("#dustBox");if(!box)return;let h="";for(let i=0;i<26;i++){const s=4+Math.random()*9;h+="<span class='dust' style='left:"+(Math.random()*100)+"%;top:0;width:"+s+"px;height:"+s+"px;animation-duration:"+(9+Math.random()*11)+"s;animation-delay:-"+(Math.random()*14)+"s'></span>";}box.innerHTML=h;})();
+const reducedMotion=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function confetti(n){if(reducedMotion)return;const cv=$("#confettiCv"),ctx=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+  const colors=["#ffd400","#ffe45c","#ff5a00","#a31621","#fff8e6","#4ade80"];
+  const parts=Array.from({length:n||130},()=>({x:Math.random()*cv.width,y:-30-Math.random()*cv.height*.35,w:6+Math.random()*8,h:8+Math.random()*10,vy:2.2+Math.random()*3.6,vx:-1.6+Math.random()*3.2,rot:Math.random()*Math.PI,vr:-.16+Math.random()*.32,c:colors[Math.floor(Math.random()*colors.length)]}));
+  const t0=performance.now();
+  (function frame(now){const el=now-t0;ctx.clearRect(0,0,cv.width,cv.height);
+    parts.forEach(pt=>{pt.x+=pt.vx+Math.sin((el/300)+pt.rot)*1.1;pt.y+=pt.vy;pt.rot+=pt.vr;
+      ctx.save();ctx.translate(pt.x,pt.y);ctx.rotate(pt.rot);ctx.fillStyle=pt.c;ctx.globalAlpha=Math.max(0,1-el/3400);ctx.fillRect(-pt.w/2,-pt.h/2,pt.w,pt.h);ctx.restore();});
+    if(el<3400)requestAnimationFrame(frame);else ctx.clearRect(0,0,cv.width,cv.height);})(t0);}
+function slapFx(){if(reducedMotion)return;
+  const hand=document.createElement("div");hand.className="slaphand";hand.textContent="🖐️";document.body.appendChild(hand);
+  const burst=document.createElement("div");burst.className="starburst";document.body.appendChild(burst);
+  setTimeout(()=>{hand.remove();burst.remove();},680);}
+function crowFx(){if(reducedMotion)return;
+  const c=document.createElement("div");c.className="crowfly";c.textContent="🐦‍⬛";document.body.appendChild(c);
+  setTimeout(()=>c.remove(),2700);}
 /* ============ 選單 ============ */
 const GAMES=[
- {id:"g1",icon:"🎙️",name:"0.5秒精準吐槽！",desc:"裝傻鋪梗、你來吐槽。抓住黃金時機一巴掌打下去，太早太晚都冷場。四套台灣在地腳本等你挑戰。",best:()=>P.best.g1?("最高分 "+P.best.g1):"尚未挑戰"},
+ {id:"g1",icon:"🎙️",name:"1.5秒精準吐槽！",desc:"裝傻鋪梗、你來吐槽。抓住黃金時機一巴掌打下去，太早太晚都冷場。四套台灣在地腳本等你挑戰。",best:()=>P.best.g1?("最高分 "+P.best.g1):"尚未挑戰"},
  {id:"g2",icon:"💡",name:"IPPON大喜利挑戰",desc:"黑底黃燈泡、五位台灣評審。寫出神回覆，逐盞亮燈，湊滿10分就是 IPPON！！",best:()=>P.best.g2?("最高分 "+P.best.g2+" / 10"):"尚未挑戰"},
  {id:"g3",icon:"👑",name:"台灣漫才王者模擬器",desc:"組隊、出道、抽笑神籤、決賽四回合策略戰。從 Open Mic 一路殺進最終決戰，封王還是結冰？",best:()=>P.best.g3?("最佳名次 第 "+P.best.g3+" 名"):"尚未挑戰"},
  {id:"g4",icon:"🔤",name:"每日一猜：台灣漫才版",desc:"每天一組神秘漫才組合，六次機會猜出來。台日混合模式給高手加菜。",best:()=>P.wordle&&P.wordle.wins?("已猜中 "+P.wordle.wins+" 次"):"尚未挑戰"}
@@ -209,13 +341,14 @@ function showMenu(){
   $("#gameRoot").innerHTML="";
   $("#menu").innerHTML=GAMES.map(g=>"<button class='card' type='button' data-game='"+g.id+"'><div class='icon'>"+g.icon+"</div><h3>"+g.name+"</h3><p>"+g.desc+"</p><div class='best'>⭐ "+g.best()+"</div></button>").join("");
   document.querySelectorAll("[data-game]").forEach(el=>el.addEventListener("click",()=>{touchStreak();unlock("初登台");({g1:startG1,g2:startG2,g3:startG3,g4:startG4})[el.dataset.game]();window.scrollTo({top:$("#gameRoot").offsetTop-10,behavior:"smooth"});}));
+  document.querySelectorAll(".card").forEach(card=>{card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform="perspective(700px) rotateY("+(x*13)+"deg) rotateX("+(-y*11)+"deg) translateY(-5px) scale(1.02)";});card.addEventListener("pointerleave",()=>{card.style.transform="";});});
   renderProfile();
 }
 function stageHead(title,sub){return "<section class='stage'><h2>"+title+"</h2><p class='sub'>"+sub+"</p><div id='stageBody'></div></section>";}
 
-/* ============ 遊戲一：0.5秒精準吐槽 ============ */
+/* ============ 遊戲一：1.5秒精準吐槽 ============ */
 const SCRIPTS=[
-{title:"台灣早餐店阿姨的神秘記憶力",diff:"入門",time:2000,rounds:[
+{title:"台灣早餐店阿姨的神秘記憶力",diff:"入門",time:4000,rounds:[
  {setup:["我跟你說，我家巷口那間早餐店的阿姨，記憶力超強。","我三個月沒去，她一看到我就說——"],punch:"「帥哥！你上次那個蛋餅還沒付錢！」",opts:[{t:"那是記憶力強嗎？那是討債系統好嗎！",q:2},{t:"好喔，阿姨記性真好。",q:1},{t:"蛋餅加起司多少錢？",q:0}],react:"三個月前的帳都記得，她根本是行走的雲端發票。"},
  {setup:["而且阿姨叫每個人都叫帥哥美女。","我阿公八十歲去買，她也喊——"],punch:"「帥哥！你的豆漿要溫的齁！」",opts:[{t:"阿公那天回家，拐杖都走出風來了。",q:2},{t:"太誇張了吧。",q:1},{t:"豆漿要加糖嗎？",q:0}],react:"阿姨一句帥哥，勝過十帖補藥。"},
  {setup:["她還會預測我的點餐。我還沒開口，她就說——"],punch:"「今天失戀齁？蘿蔔糕加兩顆蛋，心比較不會空。」",opts:[{t:"她是早餐店阿姨還是命理老師啦！",q:2},{t:"好喔，好準。",q:1},{t:"蘿蔔糕要加醬油膏。",q:0}],react:"我什麼都沒說，她連我昨天被已讀不回都知道。"},
@@ -224,7 +357,7 @@ const SCRIPTS=[
  {setup:["最扯的是，她連我公司的事都知道。","我只是說今天比較忙，她回——"],punch:"「你主管昨天又在群組罵人齁？來，奶茶大杯的，壓壓驚。」",opts:[{t:"她是不是在我手機裡裝了竊聽器啊！",q:2},{t:"太誇張了吧，真的。",q:1},{t:"奶茶要去冰。",q:0}],react:"早餐店阿姨的情報網，比公司人資還靈通。"},
  {setup:["所以我現在每天準時報到，不敢缺席。","為什麼？因為阿姨說——"],punch:"「你一天沒來，我就以為你被裁員了，會幫你留一份員工餐。」",opts:[{t:"這哪是早餐店，這是我的第二個家啊！",q:2},{t:"好喔，好溫馨。",q:1},{t:"員工餐多少錢？",q:0}],react:"全台灣最強的不是記憶力，是阿姨的人情味啦。"}
 ]},
-{title:"手搖飲微糖去冰的終極哲學",diff:"進階",time:2000,rounds:[
+{title:"手搖飲微糖去冰的終極哲學",diff:"進階",time:4000,rounds:[
  {setup:["我研究手搖飲十年了，得出一個結論。","微糖去冰，其實是一種人生態度。"],punch:"「不全糖，是我對世界最後的溫柔；去冰，是我不想讓感情稀釋。」",opts:[{t:"你只是怕胖，講得跟哲學家一樣！",q:2},{t:"好喔，好有道理。",q:1},{t:"那我要半糖少冰。",q:0}],react:"一杯飲料被你講成論文，店員都想幫你裱框。"},
  {setup:["而且糖度是有階級的。全糖是暴發戶，半糖是中產階級。"],punch:"「微糖，是低調的貴族；無糖，是已經看破紅塵的出家人。」",opts:[{t:"那我點無糖，是不是要先剃度？",q:2},{t:"太誇張了吧。",q:1},{t:"貴族都喝什麼茶？",q:0}],react:"照你這樣分，飲料店櫃檯根本是社會階級的縮影。"},
  {setup:["我還發現，冰塊量跟一個人的安全感有關。","正常冰的人，內心都很堅強。"],punch:"「去冰的人，是曾經被生活稀釋過的人。」",opts:[{t:"你再講下去，店員要幫你掛號身心科了！",q:2},{t:"好喔，好深刻。",q:1},{t:"冰塊可以另外裝嗎？",q:0}],react:"一杯去冰，你讀出了人家的一生。"},
@@ -233,7 +366,7 @@ const SCRIPTS=[
  {setup:["後來店員直接幫我決定了，她說——"],punch:"「先生，你的微糖去冰加珍珠，好了。哲學的部分，下次再聊。」",opts:[{t:"連店員都學會吐槽你了，你看你多煩！",q:2},{t:"好喔，店員好厲害。",q:1},{t:"哲學下次聊什麼？",q:0}],react:"全台灣的店員，都被你訓練成吐槽役了。"},
  {setup:["所以我決定出書，書名就叫——"],punch:"《微糖去冰：一個台灣人的靈魂重量》",opts:[{t:"書名不錯，但內容是不是只有飲料單？",q:2},{t:"好喔，我會買。",q:1},{t:"書要去哪裡買？",q:0}],react:"台灣人的靈魂重量，大概就是七百毫升，微糖去冰。"}
 ]},
-{title:"過年親戚拷問攻防戰",diff:"台灣日常",time:2000,rounds:[
+{title:"過年親戚拷問攻防戰",diff:"台灣日常",time:4000,rounds:[
  {setup:["過年回鄉下，我做了萬全準備。","我先發制人，一進門就問我阿姨——"],punch:"「阿姨，你今年年終領多少？」",opts:[{t:"你這是先下手為強，還是先找死？",q:2},{t:"好喔，好勇敢。",q:1},{t:"阿姨年終很多嗎？",q:0}],react:"結果阿姨愣住三秒，全場安靜，我贏了第一回合。"},
  {setup:["我叔叔問我薪水多少，我回答他——"],punch:"「叔叔，我的薪水跟你的頭髮一樣，越來越少，但我不提，你也別提。」",opts:[{t:"這招叫互相傷害，過年限定版！",q:2},{t:"太誇張了吧。",q:1},{t:"叔叔頭髮怎麼了？",q:0}],react:"叔叔摸了摸頭，默默去廚房幫忙洗碗了。"},
  {setup:["我姑姑問我什麼時候結婚，我說——"],punch:"「姑姑，我的姻緣跟你的減肥計畫一樣，喊了很多年，還在路上。」",opts:[{t:"你這張嘴，過年是來結仇的吧！",q:2},{t:"哈哈，好喔。",q:1},{t:"姑姑減肥成功了嗎？",q:0}],react:"姑姑笑著笑著，把雞腿夾給了別人。"},
@@ -242,7 +375,7 @@ const SCRIPTS=[
  {setup:["吃完年夜飯，我表妹問我工作累不累，我差點哭出來。"],punch:"「終於有人問我累不累，不是問我賺多少了。」",opts:[{t:"這句才是過年最想聽到的話啊！",q:2},{t:"好喔，好感動。",q:1},{t:"你工作累嗎？",q:0}],react:"那一刻我決定，明年紅包包大包一點給表妹。"},
  {setup:["所以我今年的過年心得只有一句話——"],punch:"「親戚的拷問是免費的，阿嬤的紅包是無價的。」",opts:[{t:"總結得好，明年繼續回鄉下戰鬥！",q:2},{t:"好喔，好有道理。",q:1},{t:"明年什麼時候過年？",q:0}],react:"過年嘛，吵吵鬧鬧才是台灣人的年味啦。"}
 ]},
-{title:"台北通勤地獄：捷運讓座與機車待轉",diff:"魔鬼難度",time:1500,rounds:[
+{title:"台北通勤地獄：捷運讓座與機車待轉",diff:"魔鬼難度",time:3000,rounds:[
  {setup:["台北通勤是一種修行。捷運上我看到一個空位，我衝過去——"],punch:"結果旁邊阿伯用包包佔位，說「我兒子下一站上車」。",opts:[{t:"你兒子下一站，你包包先坐捷運喔！",q:2},{t:"好喔，讓給他。",q:1},{t:"下一站是哪一站？",q:0}],react:"包包都有座位，我沒有，這就是台北。"},
  {setup:["我好不容易坐下，閉上眼睛，旁邊的人拍我——"],punch:"「先生，你坐到我的外套了。」外套還沒上車欸！",opts:[{t:"外套是自己刷悠遊卡進來的嗎！",q:2},{t:"太誇張了吧。",q:1},{t:"外套什麼顏色？",q:0}],react:"台北捷運，連外套都有自己的通勤人生。"},
  {setup:["下捷運騎機車，待轉區擠得像沙丁魚。","綠燈一亮——"],punch:"五十台機車同時起步，像在拍玩命關頭台北篇。",opts:[{t:"待轉區根本是機車界的起跑線！",q:2},{t:"好喔，好壯觀。",q:1},{t:"玩命關頭幾集了？",q:0}],react:"每天早上，我都在參加一場沒有獎品的比賽。"},
@@ -257,20 +390,20 @@ function bokeSVG(expr){
   const mouth=expr==="proud"?"M70 108 Q100 128 130 108":expr==="panic"?"M78 118 Q100 102 122 118":"M78 112 Q100 118 122 112";
   const eyes=expr==="panic"?"<circle cx='72' cy='78' r='10' fill='#fff'/><circle cx='128' cy='78' r='10' fill='#fff'/><circle cx='72' cy='78' r='4' fill='#111'/><circle cx='128' cy='78' r='4' fill='#111'/>"
     :expr==="proud"?"<path d='M56 80 Q72 66 88 80' stroke='#111' stroke-width='6' fill='none' stroke-linecap='round'/><path d='M112 80 Q128 66 144 80' stroke='#111' stroke-width='6' fill='none' stroke-linecap='round'/>"
-    :"<circle cx='72' cy='78' r='6' fill='#111'/><circle cx='128' cy='78' r='6' fill='#111'/>";
+    :"<circle class='eye' cx='72' cy='78' r='6' fill='#111'/><circle class='eye' cx='128' cy='78' r='6' fill='#111'/>";
   const sweat=expr==="panic"?"<path d='M162 52 q10 16 0 24 q-10 -8 0 -24' fill='#7fd4ff'/>":"";
   return "<svg viewBox='0 0 200 210' width='100%' role='img' aria-label='裝傻角色'>"
   +"<rect x='94' y='150' width='12' height='52' fill='#333'/><circle cx='100' cy='146' r='15' fill='#111'/><rect x='96' y='126' width='8' height='12' fill='#ffd400'/>"
   +"<path d='M38 210 Q44 158 100 154 Q156 158 162 210 Z' fill='#a31621'/>"
   +"<circle cx='100' cy='88' r='58' fill='#ffd9b3'/>"
   +"<path d='M42 82 Q48 24 100 24 Q152 24 158 82 Q130 48 100 52 Q70 48 42 82' fill='#222'/>"
-  +eyes+"<path d='"+mouth+"' stroke='#111' stroke-width='6' fill='none' stroke-linecap='round'/>"
+  +eyes+"<path class='mouth' d='"+mouth+"' stroke='#111' stroke-width='6' fill='none' stroke-linecap='round'/>"
   +"<circle cx='52' cy='102' r='10' fill='#ffb3a0' opacity='.8'/><circle cx='148' cy='102' r='10' fill='#ffb3a0' opacity='.8'/>"+sweat+"</svg>";
 }
 let G1=null;
 function startG1(){
-  $("#gameRoot").innerHTML=stageHead("🎙️ 0.5秒精準吐槽！","裝傻一句一句鋪梗，包袱句出現的瞬間，黃金吐槽條開始倒數——在 PERFECT 區按下神級吐槽，爆笑量表直接衝頂。太早按會被罵，超時全場結冰。可用鍵盤 1／2／3。");
-  $("#stageBody").innerHTML="<div class='choices'>"+SCRIPTS.map((s,i)=>"<button class='choice' type='button' data-script='"+i+"'><b>"+esc(s.title)+"</b><p>難度："+s.diff+"｜"+s.rounds.length+" 個吐槽回合｜吐槽條 "+(s.time/1000)+" 秒</p></button>").join("")+"</div>";
+  $("#gameRoot").innerHTML=stageHead("🎙️ 1.5秒精準吐槽！","裝傻一句一句鋪梗，包袱句出現的瞬間，黃金吐槽條開始倒數（全長 4 秒、魔鬼難度 3 秒，⭐ PERFECT 黃金區寬達 1.5 秒）——在黃金區按下神級吐槽，爆笑量表直接衝頂。太早按會被罵，超時全場結冰。可用鍵盤 1／2／3。");
+  $("#stageBody").innerHTML="<div class='choices'>"+SCRIPTS.map((s,i)=>"<button class='choice' type='button' data-script='"+i+"'><b>"+esc(s.title)+"</b><p>難度："+s.diff+"｜"+s.rounds.length+" 個吐槽回合｜吐槽條 "+(s.time/1000)+" 秒（黃金區 "+(s.time===3000?"1.2":"1.5")+" 秒）</p></button>").join("")+"</div>";
   document.querySelectorAll("[data-script]").forEach(el=>el.addEventListener("click",()=>playScript(+el.dataset.script)));
 }
 function playScript(idx){
@@ -281,11 +414,13 @@ function playScript(idx){
   +"<div class='meterlabel'><span>😶 現場爆笑量表 <b id='meterNum'>50%</b></span><span class='combo' id='comboBox'>COMBO 0</span><span id='roundBox'></span></div>"
   +"<div class='duostage'><div class='bokebox'><div id='bokeFace'>"+bokeSVG("normal")+"</div><div class='who'>🤪 裝傻擔當</div></div>"
   +"<div><div class='bubble' id='bubble'>準備好了嗎？</div><div id='playArea'></div></div></div>"
+  +"<div class='audience' id='audience'>"+Array.from({length:12},(_,i)=>"<div class='head' style='animation-delay:-"+(i*0.13)+"s'></div>").join("")+"</div>"
   +"<div class='feedback' id='feedback'></div>";
   nextRound();
 }
 function g1UI(){
   $("#meter").style.width=G1.meter+"%";$("#meterNum").textContent=Math.round(G1.meter)+"%";
+  const aud=$("#audience");if(aud)aud.className="audience"+(G1.meter>=68?" hot":G1.meter<=32?" cold":"");
   $("#comboBox").innerHTML="COMBO "+G1.combo+(G1.combo>=3?" <span class='flame'>🔥🔥</span>":G1.combo>=1?" <span class='flame'>🔥</span>":"");
   $("#roundBox").textContent="第 "+Math.min(G1.round+1,G1.s.rounds.length)+" / "+G1.s.rounds.length+" 回合｜分數 "+G1.score;
 }
@@ -294,7 +429,7 @@ function nextRound(){
   const r=G1.s.rounds[G1.round];G1.phase="setup";g1UI();
   $("#bokeFace").innerHTML=bokeSVG("normal");
   const bubble=$("#bubble");bubble.className="bubble";
-  let i=0;bubble.textContent=r.setup[0];
+  let i=0;bubble.textContent=r.setup[0];const bb=document.querySelector(".bokebox");if(bb)bb.classList.add("talking");
   $("#playArea").innerHTML="<div class='row'><button class='btn primary' type='button' id='nextLine'>▶ 繼續聽他鋪梗</button></div>";
   $("#feedback").textContent="";$("#feedback").className="feedback";
   $("#nextLine").addEventListener("click",()=>{
@@ -304,14 +439,17 @@ function nextRound(){
   });
 }
 function punchMoment(r){
-  G1.phase="punch";G1.opts=shuffle(r.opts);
+  G1.phase="punch";G1.opts=shuffle(r.opts);const bb2=document.querySelector(".bokebox");if(bb2)bb2.classList.remove("talking");
   const bubble=$("#bubble");bubble.className="bubble punch";bubble.textContent=r.punch;
   $("#bokeFace").innerHTML=bokeSVG("proud");
   const total=G1.s.time;
+  const goldSec=total===3000?1.2:1.5;
+  const zE=10,zP=Math.round(goldSec/(total/1000)*1000)/10,zL=20,zG=Math.round((100-zE-zP-zL)*10)/10;
+  G1.zones={early:zE/100,perfect:(zE+zP)/100,good:(zE+zP+zG)/100};
   $("#playArea").innerHTML=
-   "<div class='timing'><div class='track'><div class='zone early' style='width:18%'></div><div class='zone perfect' style='width:34%'></div><div class='zone good' style='width:28%'></div><div class='zone late' style='width:20%'></div></div>"
+   "<div class='timing'><div class='track'><div class='zone early' style='width:"+zE+"%'></div><div class='zone perfect' style='width:"+zP+"%'></div><div class='zone good' style='width:"+zG+"%'></div><div class='zone late' style='width:"+zL+"%'></div></div>"
   +"<div class='needlewrap'><div class='needle' id='needle'></div></div>"
-  +"<div class='labels'><span style='width:18%'>太早</span><span style='width:34%'>⭐ PERFECT</span><span style='width:28%'>GOOD</span><span style='width:20%'>冷場區</span></div></div>"
+  +"<div class='labels'><span style='width:"+zE+"%'>太早</span><span style='width:"+zP+"%'>⭐ PERFECT 黃金區 "+goldSec+" 秒</span><span style='width:"+zG+"%'>GOOD</span><span style='width:"+zL+"%'>冷場區</span></div></div>"
   +"<div class='opts'>"+G1.opts.map((o,i)=>"<button class='opt' type='button' data-opt='"+i+"'><span class='key'>"+(i+1)+"</span>"+esc(o.t)+"</button>").join("")+"</div>";
   document.querySelectorAll("[data-opt]").forEach(el=>el.addEventListener("click",()=>answerG1(+el.dataset.opt)));
   G1.startAt=performance.now();
@@ -324,7 +462,7 @@ function punchMoment(r){
   };
   G1.raf=requestAnimationFrame(step);
 }
-function zoneOf(){const p=(performance.now()-G1.startAt)/G1.s.time;return p<.18?"early":p<.52?"perfect":p<.80?"good":"late";}
+function zoneOf(){const p=(performance.now()-G1.startAt)/G1.s.time,z=G1.zones||{early:.10,perfect:.475,good:.80};return p<z.early?"early":p<z.perfect?"perfect":p<z.good?"good":"late";}
 function endRound(feedback,cls,react){
   G1.phase="done";if(G1.raf)cancelAnimationFrame(G1.raf);g1UI();
   const fb=$("#feedback");fb.className="feedback "+cls;fb.innerHTML=feedback+(react?"<br><span style='color:var(--dim);font-size:15px'>裝傻："+esc(react)+"</span>":"");
@@ -355,15 +493,15 @@ function answerG1(i){
   const pts=(perfect?300:180)+G1.combo*40;G1.score+=pts;
   G1.meter=Math.min(100,G1.meter+(perfect?22:13));
   SFX.slap();setTimeout(()=>SFX.laugh(),90);SFX.combo(G1.combo);
-  if(perfect){bigWord(pick(["啪！！","這什麼鬼啦！","是在哈囉！"]),1000);const st=$(".stage");st.classList.remove("shake");void st.offsetWidth;st.classList.add("shake");}
-  $("#bokeFace").innerHTML=bokeSVG("panic");
+  slapFx();if(perfect){confetti(90);bigWord(pick(["啪！！","這什麼鬼啦！","是在哈囉！"]),1000);const st=$(".stage");st.classList.remove("shake");void st.offsetWidth;st.classList.add("shake");}
+  $("#bokeFace").innerHTML=bokeSVG("panic");const bb3=document.querySelector(".bokebox");if(bb3){bb3.classList.remove("hit");void bb3.offsetWidth;bb3.classList.add("hit");}
   endRound((perfect?"⭐ PERFECT！黃金壓線神吐槽！":"👍 GOOD！精準打臉！")+"（+"+pts+" 分，Combo "+G1.combo+"）","good",r.react);
 }
 function timeoutG1(){
   if(!G1||G1.phase!=="punch")return;
   const r=G1.s.rounds[G1.round];
   G1.combo=0;G1.meter=Math.max(0,G1.meter-20);
-  $("#bubble").className="bubble ice";$("#bokeFace").innerHTML=bokeSVG("panic");SFX.cold();
+  $("#bubble").className="bubble ice";$("#bokeFace").innerHTML=bokeSVG("panic");SFX.cold();crowFx();
   document.querySelectorAll("[data-opt]").forEach(el=>el.disabled=true);
   endRound("🐦‍⬛ 超時未按……現場結冰了，烏鴉都飛過去了。（Combo 中斷）","ice",r.react);
 }
@@ -378,10 +516,10 @@ function finishG1(){
   else if(G1.score>=700)rank="及格吐槽役";
   else{rank="冷場倖存者";badge="冷場倖存者";}
   const got=badge&&unlock(badge);
-  SFX.cheer();
-  $("#stageBody").innerHTML=resultCard("0.5秒精準吐槽",G1.score+" 分",
+  SFX.cheer();if(G1.score>=700)confetti(150);
+  $("#stageBody").innerHTML=resultCard("1.5秒精準吐槽",G1.score+" 分",
     "腳本《"+esc(s.title)+"》完成！最高 Combo <b>"+G1.maxCombo+"</b>，最終爆笑量表 <b>"+Math.round(G1.meter)+"%</b>，稱號：<b>"+rank+"</b>"+(got?"<br>🏅 解鎖徽章「"+badge+"」！":""),
-    "🎙️【漫才遊樂場】0.5秒精準吐槽\n腳本：《"+s.title+"》\n分數："+G1.score+" 分｜最高 Combo："+G1.maxCombo+"\n稱號："+rank+"\n你也來試試你的吐槽速度！");
+    "🎙️【漫才遊樂場】1.5秒精準吐槽\n腳本：《"+s.title+"》\n分數："+G1.score+" 分｜最高 Combo："+G1.maxCombo+"\n稱號："+rank+"\n你也來試試你的吐槽速度！");
   bindCopy();G1=null;
 }
 
@@ -517,11 +655,11 @@ function showJudges(ans,pts,total,bad){
   let html="<div class='judges'>"+JUDGES.map((j,i)=>{
     const tier=bad?"lo":pts[i]>=2?"hi":pts[i]===1?"mid":"lo";
     const comment=bad&&i===2?"這是在湊字數嗎？":pick(j[tier]);
-    return "<div class='judge'><b>"+j.name+"</b><div class='pts'>"+pts[i]+" 分</div><p>"+esc(comment)+"</p></div>";
+    return "<div class='judge "+(pts[i]>=2?"cheer":pts[i]===0?"boo":"")+"'><span class='face'>"+["🧓","📚","💻","🎤","🌀"][i]+"</span> <b>"+j.name+"</b><div class='pts'>"+pts[i]+" 分</div><p>"+esc(comment)+"</p></div>";
   }).join("")+"</div>";
   if(bad)html+="<p class='feedback bad'>🚫 評審一致認定："+esc(bad)+"，0 分。認真寫一句台灣味的神回覆吧！</p>";
   else if(total===10){
-    bigWord("IPPON!!",1800);SFX.bell();setTimeout(()=>SFX.cheer(),250);
+    bigWord("IPPON!!",1800);confetti(220);SFX.bell();setTimeout(()=>SFX.cheer(),250);
     unlock("IPPON達成");
     if(!P.hall.some(h=>h.a===ans.trim())){P.hall.unshift({q:G2.cur.q,a:ans.trim()});P.hall=P.hall.slice(0,20);save();}
     html+="<p class='feedback good'>🎉 IPPON！！滿分 10 分！這句已收入你的神回覆殿堂。</p>";
@@ -625,10 +763,10 @@ function drawKuji(){
   +"<div class='kuji' id='kujiBox'>🎋</div><p style='text-align:center;color:var(--dim)' id='kujiMsg'>笑神籤筒搖晃中……</p>"
   +"<div class='row center'><button class='btn primary' type='button' id='drawBtn'>抽籤！</button></div>";
   $("#drawBtn").addEventListener("click",e=>{
-    e.target.disabled=true;SFX.drumroll(1.6);
+    e.target.disabled=true;SFX.drumroll(1.6);$("#kujiBox").classList.add("rolling");
     let n=0;const iv=setInterval(()=>{$("#kujiBox").textContent=1+Math.floor(Math.random()*10);n++;if(n>16){clearInterval(iv);
       G3.order=1+Math.floor(Math.random()*10);
-      $("#kujiBox").textContent=G3.order;
+      const kb=$("#kujiBox");kb.classList.remove("rolling");kb.classList.add("revealed");kb.textContent=G3.order;confetti(70);
       let msg;
       if(G3.order===1){msg="😱 第 1 順位！開場冰山魔咒啟動：觀眾剛坐下還沒熱開，首回合爆笑率 -20%。";SFX.cold();}
       else if(G3.order>=7&&G3.order<=9){msg="🔥 第 "+G3.order+" 順位！黃金溫熱區：觀眾已經笑開了，全程加成。";G3.meter=62;SFX.cheer();}
@@ -759,7 +897,7 @@ function finishG3(votes){
   else if(BACKGROUNDS[G3.bg].name.includes("Open Mic"))title="Open Mic 不死鳥";
   else title="明年再戰的挑戰者";
   const got=badge&&unlock(badge);
-  if(G3.champion)SFX.cheer();else if(G3.rank<=3)SFX.laugh();
+  if(G3.champion){SFX.cheer();confetti(240);}else if(G3.rank<=3)SFX.laugh();
   const resultText=G3.champion?("冠軍！最終決戰 "+votes+" 票"):G3.rank<=3?("最終決戰 "+votes+" 票，決賽第 "+G3.rank+" 名"):("決賽第 "+G3.rank+" 名");
   $("#stageBody").innerHTML=resultCard("台灣漫才王者模擬器",title,
     "「"+esc(G3.name)+"」"+resultText+"，評審總分 <b>"+G3.judgeTotal+"</b>，出場順位第 "+G3.order+" 號，最終爆笑量表 <b>"+Math.round(G3.meter)+"%</b>。"+(got?"<br>🏅 解鎖徽章「"+badge+"」！":"")
@@ -882,7 +1020,7 @@ function finishWordle(win){
   +"<a class='btn' style='text-decoration:none' href='index.html#"+(a.region==="tw"?"taiwan":"japan")+"'>📖 前往圖鑑看完整介紹</a>"
   +"<button class='btn' type='button' onclick='startG4()'>再玩一局</button></div></div>";
   bindCopy();
-  if(win)bigWord("猜中啦！",1200);
+  if(win){bigWord("猜中啦！",1200);confetti(170);}
 }
 /* ============ 啟動 ============ */
 updateSoundBtn();
