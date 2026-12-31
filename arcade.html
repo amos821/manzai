@@ -313,6 +313,34 @@ body.gagShake{animation:shake .5s}
 body.gagShakeBig{animation:gagShakeBig .8s}
 @keyframes gagShakeBig{0%,100%{transform:translate(0)}15%{transform:translate(-14px,7px) rotate(-.6deg)}35%{transform:translate(13px,-8px) rotate(.6deg)}55%{transform:translate(-10px,-5px)}75%{transform:translate(9px,6px)}}
 .coldbox{display:inline-block;background:#dff4ff;color:#123;border-radius:12px;padding:6px 14px;margin-top:8px;font-weight:900}
+
+/* === 首頁簡化 === */
+.wrap{padding-top:8px}
+.topbar{padding:4px 0;gap:6px}
+.topbar .btn{padding:6px 12px;font-size:13px}
+.hero{padding:10px 10px 2px}
+.hero .spot{font-size:26px}
+.hero h1{font-size:clamp(28px,6vw,42px);margin:2px 0 0}
+.hero .en{font-size:11px}
+.hero .heroSub{color:#ffe9b0;margin:6px auto 0;font-size:14px}
+.ticker{margin-top:10px;padding:6px 14px;font-size:13px;min-height:34px}
+.rescue{margin-top:12px}
+.menu{grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+@media(max-width:560px){.menu{grid-template-columns:1fr 1fr}.card{padding:13px 11px}.card .icon{font-size:26px}.card h3{font-size:16px;margin:5px 0 3px}.card p{font-size:12.5px;line-height:1.5}.card .best{margin-top:6px;font-size:12px}}
+.card{padding:16px 14px;border-radius:15px}
+.card .icon{font-size:30px}
+.card h3{font-size:18px;margin:6px 0 4px}
+.card p{line-height:1.55}
+.card .best{margin-top:7px}
+.profile{margin:14px 0 0;padding:10px 12px}
+.homeTabs{display:flex;gap:7px;flex-wrap:wrap}
+.homeTab{flex:1;min-width:100px;appearance:none;border:2px solid var(--line);background:#101014;color:var(--dim);font-weight:800;padding:9px 8px;border-radius:999px;cursor:pointer;font-size:14px;font-family:inherit}
+.homeTab.sel{border-color:var(--gold);background:var(--gold);color:#000}
+.homePanel{margin-top:12px}
+.homeNote{color:var(--dim);font-size:13px;margin:8px 0 0}
+.homeHelp p{margin:7px 0;line-height:1.65;font-size:14px;color:var(--text)}
+.homeHelp b{color:var(--gold)}
+footer{margin-top:22px}
 </style>
 </head>
 <body>
@@ -328,12 +356,12 @@ body.gagShakeBig{animation:gagShakeBig .8s}
     <div class="spot">🎙️</div>
     <h1>漫才遊樂場</h1>
     <div class="en">MANZAI ARCADE</div>
-    <p>深紅布幕拉開，聚光燈打下來——這裡是台灣漫才迷的遊樂場。精準吐槽、大喜利、詭辯段子、每日一猜，四款遊戲全部台灣在地梗，笑到冷場算我的。</p>
+    <p class="heroSub">四款台灣在地漫才小遊戲，笑到冷場算我的。</p>
   </header>
   <div class="ticker" id="ticker" aria-live="polite"></div>
   <section class="rescue" id="rescueBox"></section>
-  <section class="profile" id="profileBox"></section>
   <nav class="menu" id="menu"></nav>
+  <section class="profile" id="profileBox"></section>
   <main id="gameRoot"></main>
   <footer>漫才遊樂場 Manzai Arcade｜非官方粉絲遊戲，段子與題庫皆為原創台灣在地內容<br><a href="index.html">回漫才百科看圖鑑與演出資訊</a></footer>
 </div>
@@ -355,13 +383,31 @@ function save(){try{localStorage.setItem("manzaiArcade",JSON.stringify(P));}catc
 function touchStreak(){const t=todayStr();if(P.lastDay===t)return;const y=new Date(Date.now()-864e5);const ys=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");P.streak=(P.lastDay===ys)?P.streak+1:1;P.lastDay=t;if(P.streak>=3){unlock("連勝玩家");unlock("嗨嗨嗨嗨氣氛王");}save();}
 function unlock(b){if(!P.badges.includes(b)){P.badges.push(b);save();renderProfile();return true;}return false;}
 function setBest(game,score){if(score>(P.best[game]||0)){P.best[game]=score;save();renderProfile();}}
+let homeTab=null;
 function renderProfile(){
-  $("#profileBox").innerHTML="<h2>🎭 玩家檔案</h2><div class='grid'>"
-  +"<div class='cell'>精準吐槽最高分<b>"+(P.best.g1||0)+"</b></div>"
-  +"<div class='cell'>大喜利最高分<b>"+(P.best.g2||0)+" / 10</b></div>"
-  +"<div class='cell'>詭辯劇本生成數<b>"+(P.g3count||0)+" 段</b></div>"
-  +"<div class='cell'>連續遊玩天數<b>"+P.streak+" 天</b></div></div>"
-  +"<div class='badges'>🏅 台灣搞笑稱號徽章："+BADGES.map(b=>"<span class='badge"+(P.badges.includes(b)?"":" locked")+"'>"+(P.badges.includes(b)?"":"🔒 ")+b+"</span>").join("")+"</div>";
+  const box=$("#profileBox");if(!box)return;
+  const tabs=[["badges","🏅 稱號牆"],["record","📊 我的紀錄"],["help","ℹ️ 玩法說明"]];
+  let h="<div class='homeTabs' role='tablist'>"+tabs.map(t=>"<button type='button' class='homeTab"+(homeTab===t[0]?" sel":"")+"' data-htab='"+t[0]+"' aria-expanded='"+(homeTab===t[0])+"'>"+t[1]+"</button>").join("")+"</div>";
+  if(homeTab==="badges"){
+    h+="<div class='homePanel'><div class='badges'>"+BADGES.map(b=>"<span class='badge"+(P.badges.includes(b)?"":" locked")+"'>"+(P.badges.includes(b)?"":"🔒 ")+b+"</span>").join("")+"</div>"
+      +"<p class='homeNote'>已解鎖 "+P.badges.length+" / "+BADGES.length+" 枚稱號，玩遊戲、抽一發藝都能解鎖。</p></div>";
+  }else if(homeTab==="record"){
+    h+="<div class='homePanel'><div class='grid'>"
+      +"<div class='cell'>精準吐槽最高分<b>"+(P.best.g1||0)+"</b></div>"
+      +"<div class='cell'>大喜利最高分<b>"+(P.best.g2||0)+" / 10</b></div>"
+      +"<div class='cell'>詭辯劇本生成數<b>"+(P.g3count||0)+" 段</b></div>"
+      +"<div class='cell'>一發藝圖鑑<b>"+P.gags.length+" / "+GAGS.length+"</b></div>"
+      +"<div class='cell'>連續遊玩天數<b>"+P.streak+" 天</b></div></div></div>";
+  }else if(homeTab==="help"){
+    h+="<div class='homePanel homeHelp'>"
+      +"<p><b>🎙️ 3秒精準吐槽</b>：裝傻鋪梗後選吐槽，抓住黃金區按下，太早太晚都冷場。</p>"
+      +"<p><b>💡 IPPON大喜利</b>：梗卡對決選答案，或自由創作自己寫，五位評審給分，10 分 IPPON。</p>"
+      +"<p><b>🌀 詭辯段子產生器</b>：選模板與詞彙生成段子，可語音朗讀、做海報分享。</p>"
+      +"<p><b>🔤 每日一猜</b>：十次機會猜漫才組合，線索與提示會漸進解鎖。</p>"
+      +"<p><b>🚨 一發藝急救箱</b>：冷場時抽一發招牌一發藝，收集圖鑑解鎖稱號。</p></div>";
+  }
+  box.innerHTML=h;
+  box.querySelectorAll("[data-htab]").forEach(el=>el.addEventListener("click",()=>{homeTab=homeTab===el.dataset.htab?null:el.dataset.htab;renderProfile();}));
 }
 const TICKER=["提示：遇到冷場時，大喊一聲『嗨嗨嗨嗨雅塔剌嗨』可能會稍微回溫","系統確認中……OK嗎？","正在幫你的吐槽裝上椅子推進器…","五顆地瓜已就位，守護者請待命","狗到底會不會說話？本遊樂場保持開放態度","哈姆認證：這個遊樂場，這很OK","椅子推進器燃料補給中，請繫好安全帶","冷場不可怕，可怕的是冷場還要反問OK嗎","今日地瓜新鮮，數量剛好五顆，不多不少","嗨嗨嗨嗨雅塔剌嗨！氣氛先炒起來再說","全壘達～⚾！今天也要把冷場打出場外","健康健康！💪 笑之前先把身體顧好","開開猩猩！🦍 本園區禁止餵食裝傻","清朝人提醒您：長頭髮上台前請先綁好","牙齒爆出來了～🦷 本遊樂場不負責牙科","誰是插頭啊？！菜頭表示他已經解釋十年了","冷場急救箱在首頁，抽一發藝，馬上回溫"];
 (function(){const el=$("#ticker");if(!el)return;let i=Math.floor(Math.random()*TICKER.length);
@@ -455,7 +501,7 @@ function renderRescue(){
   const box=$("#rescueBox");if(!box)return;
   const got=P.gags.length;
   box.innerHTML="<h2>🚨 台灣漫才一發藝急救箱</h2>"
-  +"<p>現場冷場了嗎？按下去隨機抽一發台灣漫才師的招牌一發藝，氣氛直接救回來。<br>已解鎖一發藝圖鑑：<b style='color:var(--gold)'>"+got+" / "+GAGS.length+"</b>"+(got>=GAGS.length?"　🏅 圖鑑全收集！":"")+"</p>"
+  +"<p>已解鎖一發藝圖鑑：<b style='color:var(--gold)'>"+got+" / "+GAGS.length+"</b>"+(got>=GAGS.length?"　🏅 圖鑑全收集！":"")+"</p>"
   +"<button class='rescueBtn' type='button' id='rescueBtn'>🚨 現場冷場？按我抽一發藝！</button>"
   +"<div class='gagGrid'>"+GAGS.map(g=>"<span class='gagChip"+(P.gags.includes(g.id)?" got":"")+"'>"+(P.gags.includes(g.id)?esc(g.line):"？？？")+"</span>").join("")+"</div>";
   $("#rescueBtn").addEventListener("click",drawGag);
@@ -509,10 +555,10 @@ function crowFx(){if(reducedMotion)return;
   setTimeout(()=>c.remove(),2700);}
 /* ============ 選單 ============ */
 const GAMES=[
- {id:"g1",icon:"🎙️",name:"3秒精準吐槽！",desc:"裝傻鋪梗、你來吐槽。先好好享受包袱，再抓住 3 秒黃金區一巴掌打下去，太早太晚都冷場。多套台灣在地腳本等你挑戰。",best:()=>P.best.g1?("最高分 "+P.best.g1):"尚未挑戰"},
- {id:"g2",icon:"💡",name:"IPPON大喜利挑戰",desc:"黑底黃燈泡、五位台灣評審。梗卡對決選神牌，或自由創作自己寫，湊滿10分就是 IPPON！！",best:()=>P.best.g2?("最高分 "+P.best.g2+" / 10"):"尚未挑戰"},
- {id:"g3",icon:"🌀",name:"詭辯段子產生器",desc:"六大經典模板＋台灣詞庫骰子，一鍵生成荒謬段子，登上 M-1 舞台雙聲道語音開演。",best:()=>P.g3count?("已生成 "+P.g3count+" 段劇本"):"尚未挑戰"},
- {id:"g4",icon:"🔤",name:"每日一猜：台灣漫才版",desc:"每天一組神秘漫才組合，十次機會猜出來，猜越多提示越多。台日混合模式給高手加菜。",best:()=>P.wordle&&P.wordle.wins?("已猜中 "+P.wordle.wins+" 次"):"尚未挑戰"}
+ {id:"g1",icon:"🎙️",name:"3秒精準吐槽！",desc:"抓住 3 秒黃金區，一巴掌精準吐槽！",best:()=>P.best.g1?("最高分 "+P.best.g1):"尚未挑戰"},
+ {id:"g2",icon:"💡",name:"IPPON大喜利挑戰",desc:"選神牌或自己寫，湊滿 10 分就是 IPPON！",best:()=>P.best.g2?("最高分 "+P.best.g2+" / 10"):"尚未挑戰"},
+ {id:"g3",icon:"🌀",name:"詭辯段子產生器",desc:"選詞一鍵生成荒謬段子，還能語音開演。",best:()=>P.g3count?("已生成 "+P.g3count+" 段劇本"):"尚未挑戰"},
+ {id:"g4",icon:"🔤",name:"每日一猜：台灣漫才版",desc:"十次機會猜出今天的神秘漫才組合。",best:()=>P.wordle&&P.wordle.wins?("已猜中 "+P.wordle.wins+" 次"):"尚未挑戰"}
 ];
 function showMenu(){
   $("#gameRoot").innerHTML="";
