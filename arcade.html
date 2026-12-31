@@ -272,11 +272,11 @@ table.rank tr:nth-child(2){animation-delay:.05s}table.rank tr:nth-child(3){anima
 .g3mic{text-align:center;font-size:44px;animation:micBounce 1.6s ease-in-out infinite}
 @keyframes micBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .g3line{display:flex;gap:10px;margin:10px 0;align-items:flex-start;opacity:.55;transition:opacity .3s}
-.g3line.tsuk{flex-direction:row-reverse;text-align:right}
+.g3line.tsuk,.g3line.kimura{flex-direction:row-reverse;text-align:right}
 .g3line.active{opacity:1}
 .g3who{flex:0 0 auto;font-size:13px;color:var(--dim);padding-top:12px;font-weight:800}
 .g3bubble{background:#fff8e6;color:#1c1607;border-radius:16px;padding:12px 16px;font-size:clamp(16px,3.2vw,20px);line-height:1.6;font-weight:700;max-width:78%}
-.g3line.tsuk .g3bubble{background:var(--gold)}
+.g3line.tsuk .g3bubble,.g3line.kimura .g3bubble{background:var(--gold)}
 .g3line.active .g3bubble{box-shadow:0 0 0 3px #ff5a00,0 0 26px rgba(255,212,0,.85);transform:scale(1.03)}
 .g3poster{text-align:center;margin-top:14px}.g3poster img{max-width:min(420px,100%);border-radius:14px;border:2px solid var(--gold)}
 .coldbox{display:inline-block;background:#dff4ff;color:#123;border-radius:12px;padding:6px 14px;margin-top:8px;font-weight:900}
@@ -1478,213 +1478,65 @@ function sideSkillTsuk(S,skillNoun){
   if(/師傅/.test(S))return S+"啊。嗯，聽聲音就知道哪裡壞，確實是功力。";
   return S+"啊。嗯，把"+skillNoun+"顧好、順便記住每個客人的口味，確實是功力。";
 }
-function tutorialBuild(v){
-  const M=v.main,cm=isPossessivePerson(M)?"person":classifyWord(M),S=v.side,cs=classifyWord(S),P=v.place,cp=classifyWord(P),F=v.food,cf=classifyWord(F);
-  const ft=foodTrait(M),dt=drinkTrait(M);
-  const appTrait=/冰箱|冷凍/.test(M)?"門一關就開始嗡嗡響，半夜聽得一清二楚":/冷氣|電風扇|空氣清淨機/.test(M)?"風一吹出來，整個房間馬上不一樣":/洗衣機|烘衣機|洗碗機/.test(M)?"一轉起來就停不下來，震動還很有節奏":/掃地機器人|吸塵器/.test(M)?"會自己到處跑，撞到牆還知道轉彎":/微波爐|烤箱|電鍋|氣炸鍋|電磁爐/.test(M)?"按下去就開始加熱，香味先跑出來":"按下去就開始運轉，聲音很穩定";
-  const aniFish=/金魚|魚/.test(M),aniBird=/鴿|八哥|鸚鵡|鳥/.test(M),aniDog=/狗|柴犬/.test(M);
-  const aniTerr=aniFish?"牠的領地就是那個魚缸，繞一圈只要三秒，巡視得非常勤勞。":aniBird?"牠的領地是那根欄杆，站上去俯瞰眾生，氣勢十足。":aniDog?"牠每天清晨醒來，第一件事是巡視巷口，領地範圍整條巷子。":"牠每天清晨醒來，第一件事是巡視領地。領地範圍，大概三個榻榻米。";
-  const aniHunt=aniFish?"牠的獵物，是水面上的飼料。為了獵食，牠可以浮在那邊等很久，一動也不動。":aniBird?"牠的獵物，是地上掉的"+F+"。為了獵食，牠會假裝散步，慢慢靠近。":aniDog?"牠的獵物，是"+F+"。只要聞到味道，尾巴就先投降了。":"牠的獵物，是"+F+"。為了獵食，牠可以等待三個小時，一動也不動。";
-  const vehPublic=/公車|捷運|火車|高鐵|計程車/.test(M),vehBike=/腳踏車|自行車/.test(M);
-  const sportWater=/游泳|衝浪|潛水|泛舟|划船/.test(M),sportStrength=/健身|舉重|拳擊|瑜珈|深蹲|重訓|伏地挺身/.test(M),sportSkill=/釣魚|射箭|高爾夫|保齡球|滑板|滑雪|攀岩|擊劍/.test(M);
-  const sportMove=sportWater?"入水姿勢很標準，水花壓得剛剛好":sportStrength?"這個出力，肌肉線條都出來了":sportSkill?"這個姿勢，穩定到像釘在原地":"這個動作，節奏抓得剛剛好";
-  /* たくろう式節奏：吐槽（赤木式）出情境與題目 → 裝傻（木村式）一本正經給大喜利回答。
-     吐槽每一句都是下一題的題目，溫和接受、不糾正；裝傻不解釋笑點。 */
-  const selfA=["boke","我嘛，本區的納稅人。繳稅嘛……一點點。一點點、一點點嘛。多少還是有幫上一點忙的吧。"];
-  const actQ=["tsuk","那等一下的談話，主題是什麼呢。"];
-  const L={
-  person:[
-  ["tsuk","今天要介紹一位貴賓。來，你介紹一下，這位是誰。"],
-  ["boke","這位是"+M+"，本區最有影響力的人物，地位大概跟州長差不多。"],
-  ["tsuk","喔，州長啊。那他的影響力，是怎麼看出來的呢。"],
-  ["boke","影響力這種事，不看職稱，看氣場。他一走進"+P+"，全場的人都會自動讓出一條路。"],
-  ["tsuk","嗯，讓路的人確實不少。那旁邊這位，又是誰呢。"],
-  ["boke","這位是"+S+"，是他的左右手，負責所有重要事務。"],
-  ["tsuk","左右手啊。重要事務，是指哪一方面呢。"],
-  ["boke","訂便當也是國政等級的大事。訂錯主菜，整個團隊士氣直接崩盤。"],
-  ["tsuk","原來如此。主菜，確實不能訂錯。那你自己，是什麼身分呢。"],
-  selfA,
-  ["tsuk","嗯……一點點，也是有在繳的嘛。那今晚的宴席，菜色是什麼呢。"],
-  ["boke","今晚"+M+"要宴請大家，菜色是"+F+"，國宴等級。"],
-  ["tsuk","國宴是"+F+"啊。嗯，我平常也常吃。那吃的時候，有什麼規矩呢。"],
-  ["boke","你平常吃的是日常，他吃的是象徵。象徵這種東西，重點不在味道，在於誰先動筷子。等，也是一種禮數。"],
-  actQ,
-  ["boke","主題是"+v.act+"。偉大的人物，連"+v.act+"都充滿哲理。我們這些納稅人，在旁邊聽就好，一點點、一點點地聽。"],
-  ["tsuk","嗯……一點點地聽，也是一種參與嘛。",1]],
-  appliance:[
-  ["tsuk","今天要發表一台新機器。來，你說明一下，這台是做什麼的。"],
-  ["boke","這台是"+M+"，本年度的旗艦機種，地位大概跟國家級設備差不多。"],
-  ["tsuk","喔，國家級設備啊。那它的規格，厲害在哪裡呢。"],
-  ["boke","規格這種事，不看外型，看氣場。"+appTrait+"。"],
-  ["tsuk","嗯，氣場確實跟一般的家電不一樣。那旁邊這位，是誰呢。"],
-  ["boke","這位是"+S+"，是它的研發長，負責所有重要事務。"],
-  ["tsuk","研發長啊。重要事務，是指哪一方面呢。"],
-  ["boke","說明書也是國家級文件。找不到的時候，整個團隊士氣直接崩盤。"],
-  ["tsuk","原來如此。說明書，確實不能弄不見。那你自己，是什麼身分呢。"],
-  selfA,
-  ["tsuk","嗯……一點點，也是有在繳的嘛。那發表會的場地，選在哪裡呢。"],
-  ["boke","發表會場地選在"+P+"，象徵科技走入日常。現場備有"+F+"，供貴賓享用。"],
-  ["tsuk","現場還有"+F+"啊。嗯，貴賓的待遇確實不錯。那售價，是怎麼定的呢。"],
-  ["boke","售價跟上個月電費差不多。因為買了它，你每個月都會想起它。它很耗電，電費單來全家都知道是它的功勞——這叫存在感。"],
-  ["tsuk","嗯，每個月想起一次，也是一種忠誠嘛。那等一下的示範，主題是什麼呢。"],
-  ["boke","主題是"+v.act+"。我們這些納稅人，在旁邊看就好，一點點、一點點地看。"],
-  ["tsuk","嗯……一點點地看，也是一種參與嘛。",1]],
-  food:[
-  ["tsuk","今天要評鑑一道菜。來，你講一下，這道是什麼來歷。"],
-  ["boke","這道是"+M+"，國宴主廚等級的作品，地位大概跟傳說差不多。"],
-  ["tsuk","喔，傳說啊。那它厲害在哪裡呢。"],
-  ["boke","買得到，不代表吃得懂。我在"+P+"買到的時候就知道不簡單。"+ft.obs],
-  ["tsuk","嗯……還沒吃，光看就知道這麼多。那主廚，是哪一位呢。"],
-  ["boke","主廚是"+S+"，三十年功力，全部濃縮在這一份裡。"],
-  ["tsuk",sideSkillTsuk(S,ft.skillNoun)+"那他的功力，是怎麼練出來的呢。"],
-  ["boke",ft.skill],
-  ["tsuk","原來如此。吃個"+M+"，也能吃出人生哲學呢。那你自己，是什麼身分呢。"],
-  selfA,
-  ["tsuk","嗯……一點點，也是有在繳的嘛。那搭配的，是什麼呢。"],
-  ["boke","搭配的"+F+"更是神來一筆，一口接一口，節奏剛剛好。"],
-  ["tsuk","順便買的啊。嗯，順便，有時候確實是最好的搭配。那分數，給幾分呢。"],
-  ["boke","九點九分。扣零點一，是因為排隊排太久。等越久，期待越高，第一口越感動。這叫時間的調味。"],
-  actQ,
-  ["boke","主題是"+v.act+"。我們這些納稅人，在旁邊聽就好，一點點、一點點地聽。"],
-  ["tsuk","嗯……一點點地聽，也是一種參與嘛。",1]],
-  drink:[
-  ["tsuk","今天要品飲一杯飲料。來，你講一下，這杯是什麼來歷。"],
-  ["boke","這杯是"+M+"，冠軍調飲師等級的作品，地位大概跟傳說差不多。"],
-  ["tsuk","喔，傳說啊。那它厲害在哪裡呢。"],
-  ["boke","買得到，不代表喝得懂。我在"+P+"買到的時候就知道不簡單。"+dt.obs],
-  ["tsuk","嗯……還沒喝，光看就知道這麼多。那調飲師，是哪一位呢。"],
-  ["boke","調飲師是"+S+"，三十年功力，全部濃縮在這一杯裡。"],
-  ["tsuk",sideSkillTsuk(S,dt.skillNoun)+"那他的功力，是怎麼練出來的呢。"],
-  ["boke",dt.skill],
-  ["tsuk","原來如此。喝個"+M+"，也能喝出人生哲學呢。那你自己，是什麼身分呢。"],
-  selfA,
-  ["tsuk","嗯……一點點，也是有在繳的嘛。那搭配的，是什麼呢。"],
-  ["boke","搭配的"+F+"更是神來一筆，一口飲料一口點心，節奏剛剛好。"],
-  ["tsuk","順便買的啊。嗯，順便，有時候確實是最好的搭配。那分數，給幾分呢。"],
-  ["boke","九點九分。扣零點一，是因為排隊排太久，冰塊都快融化了。等越久，第一口越感動。這叫時間的調味。"],
-  actQ,
-  ["boke","主題是"+v.act+"。我們這些納稅人，在旁邊聽就好，一點點、一點點地聽。"],
-  ["tsuk","嗯……一點點地聽，也是一種參與嘛。",1]],
-  sport:[
-  ["tsuk","今天有一場比賽。來，你介紹一下，這是什麼賽事。"],
-  ["boke","這是"+M+"的賽事，本區最受矚目的對決，地位大概跟決賽差不多。"],
-  ["tsuk","喔，決賽啊。那選手，是哪一位呢。"],
-  ["boke","選手"+S+"已經就定位，眼神中燃燒著鬥志。剛睡醒的樣子，是放鬆戰術。"],
-  ["tsuk","嗯，放鬆戰術。那比賽開始之後，狀況怎麼樣呢。"],
-  ["boke","比賽開始。哇，"+sportMove+"。身體在抗議，但意志力不允許。"],
-  ["tsuk","這樣啊。姿勢有點歪，不過精神確實不錯。那他還撐得下去嗎。"],
-  ["boke","他還在撐，全場起立鼓掌。"],
-  ["tsuk","嗯，起立的人……大概就是你一個吧。那你自己，是什麼身分呢。"],
-  selfA,
-  ["tsuk","嗯……一點點，也是有在繳的嘛。那中場補給，是什麼呢。"],
-  ["boke","中場補給是"+F+"，這是冠軍的燃料。真正的冠軍，靠的是信念，信念加上"+F+"，無敵。"],
-  ["tsuk","原來如此。信念加上"+F+"，確實是很穩的組合。那最後階段，主題是什麼呢。"],
-  ["boke","主題是"+v.act+"。他做到了，雖然姿勢有點歪，但精神滿分。地點就在"+P+"，見證歷史。"],
-  ["tsuk","在"+P+"見證歷史啊。嗯，那痠痛的部分呢。"],
-  ["boke","痠痛三天，那是勳章。我們這些納稅人，在旁邊看就好，一點點、一點點地看。"],
-  ["tsuk","嗯……一點點地看，也是一種參與嘛。",1]],
-  animal:[
-  ["tsuk","今天要解說一種生物。來，你介紹一下，這位是誰。"],
-  ["boke","這位是"+M+"，"+P+"的傳奇獵手，地位大概跟叢林之王差不多。"],
-  ["tsuk","喔，叢林之王啊。那牠的領地，在哪裡呢。"],
-  ["boke","領地這種事，不看大小，看氣場。"+aniTerr],
-  ["tsuk","嗯，巡視得確實很勤勞。那牠的獵物，是什麼呢。"],
-  ["boke",aniHunt],
-  ["tsuk","這樣啊。等待，確實是獵手的偽裝。那旁邊出現的，又是誰呢。"],
-  ["boke","另一位生物"+S+"出現了，局勢瞬間緊張。"],
-  ["tsuk",S+"啊。嗯，他應該只是路過倒垃圾吧。那你自己，是什麼身分呢。"],
-  selfA,
-  ["tsuk","嗯……一點點，也是有在繳的嘛。那牠半夜的行為，有什麼特別的呢。"],
-  ["boke","半夜三點，牠會突然"+v.act+"，彷彿在回應遠古的呼喚。科學家至今無法解釋這個行為。"],
-  ["tsuk","原來如此。半夜三點的呼喚，確實不太好解釋。那下一集，預告什麼呢。"],
-  ["boke","下集預告："+M+"與"+S+"的宿命對決，將在"+P+"上演。"],
-  ["tsuk","宿命對決啊。嗯，內容大概是搶同一個位置睡覺吧。"],
-  ["boke","我們的星球，我們的"+M+"。我們這些納稅人，在旁邊看就好，一點點、一點點地看。"],
-  ["tsuk","嗯……一點點地看，也是一種參與嘛。",1]],
-  place:[
-  ["tsuk","今天要導覽一個景點。來，你介紹一下，這裡是哪裡。"],
-  ["boke","這裡是"+M+"，本市最具代表性的景點，地位大概跟世界遺產差不多。"],
-  ["tsuk","喔，世界遺產啊。那它特別在哪裡呢。"],
-  ["boke","每天經過，才叫深入人心。這裡的每一塊地磚，都有故事。"],
-  ["tsuk","嗯，地磚上個月才換新的，故事確實很新。那在地職人，是哪一位呢。"],
-  ["boke","在地職人是"+S+"，守護這裡三十年。位置就是文化據點。"],
-  ["tsuk",S+"啊。嗯，他守護的，應該也包括自己的位置吧。那他賣的，是什麼呢。"],
-  ["boke","他賣的"+F+"，是遊客必吃、本地人也排隊。"],
-  ["tsuk","這樣啊。排隊排得久，應該是因為他動作比較慢吧。那你自己，是什麼身分呢。"],
-  selfA,
-  ["tsuk","嗯……一點點，也是有在繳的嘛。那建議行程，是怎麼安排的呢。"],
-  ["boke","早上來"+M+"散步，中午吃"+F+"，下午"+v.act+"，完美的一天。"],
-  ["tsuk","原來如此。"+v.act+"，也算是行程的一部分嘛。那離開之前，要做什麼呢。"],
-  ["boke","離開前記得拍照打卡，讓世界看見我們。觀光的真諦，就是接受一切。"],
-  ["tsuk","嗯，世界看見的第一個反應，大概是這不就我家附近嗎。"],
-  ["boke","對，這就是我們的驕傲——世界級的日常。我們這些納稅人，在旁邊看就好，一點點、一點點地看。"],
-  ["tsuk","嗯……一點點地看，也是一種參與嘛。",1]],
-  vehicle:[
-  ["tsuk","今天要介紹一款車。來，你講一下，這"+(vehPublic?"班":"台")+"是什麼來歷。"],
-  ["boke","這"+(vehPublic?"班":"台")+"是"+M+"，本市交通的傳奇，地位大概跟旗艦車款差不多。"],
-  ["tsuk","喔，傳奇啊。那它的資歷，怎麼看出來呢。"],
-  ["boke","年份是資歷。"+(vehPublic?"這班車的每一個座位，都坐過趕時間的人。":"這台車的每一個刮痕，都是戰績。")],
-  ["tsuk","嗯，刮痕確實不少呢。那旁邊這位，是誰呢。"],
-  ["boke","這位是"+(vehPublic?"首席乘客":"首席試車手")+S+"，他對這台車的性能瞭若指掌。"],
-  ["tsuk",S+"啊。嗯，他瞭若指掌的，應該也包括哪裡有便宜的停車位吧。那性能的部分呢。"],
-  ["boke",(vehPublic?"上車也是性能的一部分。能在"+P+"準時上車，就是頂級操控。":"停車也是性能的一部分。能在"+P+"找到位置，就是頂級操控。")],
-  ["tsuk","這樣啊。找位置找半小時，也算是操控的一部分吧。那你自己，是什麼身分呢。"],
-  selfA,
-  ["tsuk","嗯……一點點，也是有在繳的嘛。那置物箱裡，放的是什麼呢。"],
-  ["boke","置物箱裡放著"+F+"，長途駕駛的靈魂補給。它載過夢想，也載過宵夜。"],
-  ["tsuk","原來如此。宵夜的次數，應該比夢想多一點吧。那價格，是怎麼定的呢。"],
-  ["boke","價格是無價。因為它陪我"+v.act+"，那段回憶買不到。所以今天只是展示，不開放訂購。"],
-  ["tsuk","不開放訂購啊。嗯，展示本身，也是一種參與嘛。"],
-  ["boke","來讓大家見證傳奇。我們這些納稅人，在旁邊看就好，一點點、一點點地看。"],
-  ["tsuk","嗯……一點點地看，也是一種參與嘛。",1]],
-  item:[
-  ["tsuk","今天要開箱一個東西。來，你介紹一下，這個是什麼。"],
-  ["boke","這個是"+M+"，年度開箱的焦點，地位大概跟劃時代的發明差不多。"],
-  ["tsuk","喔，劃時代啊。那它厲害在哪裡呢。"],
-  ["boke","用了幾年只是熱身。你看這個質感、這個做工，拿在手上就是不一樣。被摸到發亮的部分，是歲月的包漿。"],
-  ["tsuk","嗯，包漿確實很有質感。那設計的人，是哪一位呢。"],
-  ["boke","設計總監是"+S+"，這個造型就是他拍板的。"],
-  ["tsuk",S+"啊。嗯，他上次把包裝盒弄不見的事，我還記得。那包裝盒的部分呢。"],
-  ["boke","包裝盒不見，正是我們設計的起點。因為沒有盒子，所以本體必須自己好看。"],
-  ["tsuk","原來如此。缺點講成設計故事，也是一種才能嘛。那你自己，是什麼身分呢。"],
-  selfA,
-  ["tsuk","嗯……一點點，也是有在繳的嘛。那發表會的場地，選在哪裡呢。"],
-  ["boke","發表會場地選在"+P+"，象徵設計走入日常。現場備有"+F+"，供貴賓享用。"],
-  ["tsuk","現場還有"+F+"啊。嗯，貴賓的待遇確實不錯。那售價，是怎麼定的呢。"],
-  ["boke","售價跟上個月的生活費差不多。它每天都要用，弄丟了全家都知道——這叫存在感。"],
-  ["tsuk","這樣啊。每天找它找半天，也算是想起它的一種方式吧。那等一下的示範，主題是什麼呢。"],
-  ["boke","主題是"+v.act+"。我們這些納稅人，在旁邊看就好，一點點、一點點地看。"],
-  ["tsuk","嗯……一點點地看，也是一種參與嘛。",1]],
-  abstract:[
-  ["tsuk","今天要發表一項研究。來，你講一下，主題是什麼。"],
-  ["boke","今天的主題是"+M+"，本年度研討會的核心，地位大概跟重大發現差不多。"],
-  ["tsuk","喔，重大發現啊。那研究的發現，是什麼呢。"],
-  ["boke","我的研究發現，"+M+"看不到摸不到，但弄丟的時候，每個人都知道。"],
-  ["tsuk","嗯，這一點，確實大家都知道。那共同作者，是哪一位呢。"],
-  ["boke","共同作者"+S+"提供了關鍵田野資料。慘痛經驗就是第一手資料。"],
-  ["tsuk",S+"啊。嗯，他提供的，應該是自己的慘痛經驗吧。那觀察，是怎麼進行的呢。"],
-  ["boke","我們在"+P+"進行了長期觀察，記錄了"+F+"出現時的變化。"],
-  ["tsuk","這樣啊。觀察的時候配"+F+"，經費花得確實很實際。那你自己，是什麼身分呢。"],
-  selfA,
-  ["tsuk","嗯……一點點，也是有在繳的嘛。那結論，是什麼呢。"],
-  ["boke","結論是："+M+"越想找回來，越找不回來；不想的時候，它自己出現。"],
-  ["tsuk","原來如此。跟找鑰匙，確實是一樣的道理。那鑰匙的部分呢。"],
-  ["boke","鑰匙也是"+M+"的一種隱喻。學術就是這樣，萬物皆可隱喻。論文全文將發表在我的限時動態。"],
-  ["tsuk","嗯，限時動態啊。那最後開放提問，圍繞什麼主題呢。"],
-  ["boke","問題請圍繞"+v.act+"。我們這些納稅人，在旁邊看就好，一點點、一點點地看。"],
-  ["tsuk","嗯……一點點地看，也是一種參與嘛。",1]]
-  };
-  const lines=(L[cm]||L.abstract).map(l=>l.slice());
-  /* 錯置不點破：赤木式溫和接受，荒謬就讓它站著；插在該詞首次被提及之後，維持出題→回答交替 */
-  const mild=[];
-  if(cp!=="place")mild.push({word:P,tsuk:"喔，在"+P+"旁邊啊。嗯，氣氛確實比較特別呢。",boke:"地點是象徵。重點是氣氛，氣氛到了，"+P+"旁邊就是會場。"});
-  else if(["transit","tiny"].includes(placeSubtype(P)))mild.push({word:P,tsuk:"喔，在"+P+"啊。嗯，曝光率確實比較高呢。",boke:"人來人往，每個人都會停下來看一眼，這叫通路經濟學。"});
-  if(cs!=="person")mild.push({word:S,tsuk:"喔，"+S+"啊。嗯，往那邊一站，氣場確實就出來了。",boke:"配角不看物種，看氣場。這一點，"+S+"做得很好。"});
-  if(!edible(cf))mild.push({word:F,tsuk:"喔，"+F+"啊。嗯，擺在桌上，象徵意義確實先到位了。",boke:"宴席吃的是象徵。"+F+"擺在那裡，就是一道菜。"});
-  const inserts=mild.map(c=>({at:lines.findIndex(l=>l[0]==="boke"&&l[1].includes(c.word)),c})).filter(x=>x.at>=0).sort((a,b)=>b.at-a.at);
-  for(const{at,c}of inserts)lines.splice(at+1,0,["tsuk",c.tsuk],["boke",c.boke]);
-  return lines;
+/* ---- たくろう真實代表作雙模板 ----
+   A《ビバリーヒルズ》派對：木村浮誇介紹名流→指向赤木逼自我介紹→赤木報微不足道日常頭銜
+     →木村溫和接受→赤木「一點點」心虛打折→連跑3輪逼問，落差越拉越大。
+   B《リングアナ》格鬥司儀：木村拉滿熱血氣場遞麥→赤木司儀腔喊沒氣勢稱號/戰績
+     →木村溫和肯定步步進逼→卑微必殺技+限制條件，3輪進逼。
+   說話者標籤 木村/赤木，專屬 TTS 參數見 ttsPlay。 */
+const TAK_BANKS={
+ vip:["俄亥俄州州長凱特","好萊塢電影大亨","矽谷科技新貴","華爾街金融巨鱷","英國皇室遠房親戚","奧斯卡影帝","葛萊美獎得主","太空站站長","諾貝爾獎得主","世界首富的鄰居","百老匯音樂劇製作人","F1賽車冠軍","米其林三星主廚","奧運金牌教練"],
+ title:["新北市的普通納稅人","全聯福利卡普卡會員","7-11友善時光常客","悠遊卡自動加值使用者","巷口早餐店的熟客","社區大樓的住戶","捷運月票持有者","圖書館借書證持有人","超商集點卡快集滿的人","大樓管理費有準時繳的人","全家會員點數快到期的人","ubike會員","停車場月租戶","健身房有在繳月費的人"],
+ contrib:["發票都有存載具","買飲料有自備環保杯","搭捷運有確實往車廂裡面走","看到地上有衛生紙會猶豫要不要撿","垃圾都有分類","買東西有自備購物袋","坐博愛座旁邊會假裝睡覺","手扶梯都有靠右站","倒垃圾都有準時下樓","冷氣都開二十八度","洗澡水有接起來沖馬桶","看到鄰居有點頭打招呼","電梯門有幫忙按著等一下","下雨天有把傘收好不滴水"],
+ ringTitle:["平常在超商都會主動說不用袋子","等紅燈都站在斑馬線後面","買飲料都點微糖去冰","排隊從來不插隊","看到流浪貓會蹲下來打招呼","電梯裡都站在角落","吃火鍋都先下青菜","手機電量都維持在五十趴以上","出門都有檢查瓦斯","會議都提早五分鐘到","垃圾車音樂一響就衝下樓","看到蟑螂會先深呼吸"],
+ ringRecord:["身高一百六十八公分、體重昨晚量稍微多了一點點","出道以來勝率大概一半、一半嘛","去年參加社區路跑，跑了三公里","伏地挺身一次可以做十下，休息一下再做十下","握力測量是普通人的平均值","百米速度跟騎ubike差不多","深蹲姿勢被教練說還可以","拳頭大小跟饅頭差不多","反應速度比樹懶快一點點","耐力很好，排隊排兩小時都不抱怨","跳繩可以連跳三十下","仰臥起坐做到肚子痠就停"],
+ move:["假裝沒事地走過去","先道歉再出拳","用眼神拜託對方手下留情","把對手的鞋帶綁在一起","突然說要去上廁所","拿出手機假裝有重要電話","蹲下來綁鞋帶綁很久","對裁判微笑點頭","喊暫停喊得特別大聲","把護齒拿出來擦一擦","繞著擂台慢慢走一圈","出拳之前先說不好意思"],
+ limit:["只能在對方沒睡飽的時候用","用之前要先暖身二十分鐘","一天只能用一次，用完要休息","對方有戴眼鏡的話不能用","場地太滑的話會先跌倒","肚子餓的時候完全使不出來","要先確認對方心情還不錯","用完之後腰會痠三天","旁邊有人看的話會害羞","只能在室內用，戶外風太大","發動之前要先喝一口水","對方比自己高太多的話先不算"]
+};
+function takPickEx(bank,exclude){const pool=bank.filter(x=>!exclude.includes(x));return pick(pool.length?pool:bank);}
+function takurouPartyBuild(v){
+  const vip2=(v.vip2&&v.vip2!==v.vip)?v.vip2:takPickEx(TAK_BANKS.vip,[v.vip]);
+  const title2=takPickEx(TAK_BANKS.title,[v.title]);
+  const contrib2=takPickEx(TAK_BANKS.contrib,[v.contrib]);
+  const contrib3=takPickEx(TAK_BANKS.contrib,[v.contrib,contrib2]);
+  const guestName=pick(["湯姆","傑克","麥克","史蒂夫","大衛"]);
+  return [
+  ["kimura","來來來，歡迎來到比佛利山莊的派對！今晚的賓客可不得了——這位是"+v.vip+"！掌聲歡迎！"],
+  ["akagi","喔、喔喔……好厲害……"],
+  ["kimura","這位是"+vip2+"！大家都認識吧！今晚的派對，真是星光熠熠呢！"],
+  ["akagi","嗯、嗯嗯……"],
+  ["kimura","然後這位是……？"],
+  ["akagi","呃……那個……我是"+v.title+"，喬治。",1],
+  ["kimura","喔喔，原來是這樣啊！真是了不起呢！"],
+  ["akagi","嘛，雖然只有一點點啦……一點點、一點點嘛……我"+v.contrib+"，多少還是有幫上一點忙的吧？",1],
+  ["kimura","了不起、了不起！那麼旁邊這位，也請你介紹一下？"],
+  ["akagi","呃……那個……他是"+title2+"，"+guestName+"。"],
+  ["kimura","喔喔！原來如此！真是了不起呢！"],
+  ["akagi","嘛，他也只有一點點啦……一點點、一點點嘛……他"+contrib2+"，多少有幫上一點忙的吧？"],
+  ["kimura","那麼最後，請問你對今晚的派對，有什麼貢獻呢？"],
+  ["akagi","呃……那個……我剛剛"+contrib3+"……只有一點點啦……"],
+  ["kimura","一點點也是貢獻嘛！大家掌聲歡迎——"+v.title+"，喬治！"],
+  ["akagi","嘛……一點點、一點點嘛……謝謝大家……",1]
+  ];
 }
+function takurouRingBuild(v){
+  const record2=takPickEx(TAK_BANKS.ringRecord,[v.record]);
+  return [
+  ["kimura","各位觀眾！氣氛已經熱到最高點了！接下來登場的這位選手，請用最有氣勢的方式介紹他！來，麥克風給你！"],
+  ["akagi","呃……那個……"+v.record+"——！"+v.ringTitle+"——！",1],
+  ["kimura","很有氣勢喔！那他的必殺技呢？"],
+  ["akagi","必殺技是——"+v.move+"——！",1],
+  ["kimura","喔喔！聽起來很厲害呢！那這一招，有什麼限制條件嗎？"],
+  ["akagi","呃……那個……"+v.limit+"……只有一點點啦……"],
+  ["kimura","原來如此！限制也是一種浪漫呢！那他的戰績呢？"],
+  ["akagi","戰績是——"+record2+"——！嘛，大概就是這樣，一半、一半嘛……"],
+  ["kimura","一半也是很了不起呢！最後，請用最有氣勢的方式，喊出他的稱號！"],
+  ["akagi",v.ringTitle+"——！嘛，雖然只有一點點啦……一點點、一點點嘛……",1],
+  ["kimura","掌聲歡迎——一點點的男人——！"],
+  ["akagi","謝謝……一點點、一點點嘛……",1]
+  ];
+}
+function takurouBuild(v){return v.mode==="ring"?takurouRingBuild(v):takurouPartyBuild(v);}
 /* ---- 模板三：量子力學分析（證據鏈） ---- */
 function quantumBuild(v){
   const ct=classifyWord(v.thing),cp=classifyWord(v.person),cf=classifyWord(v.food),p=pron(ct);
@@ -2028,6 +1880,13 @@ function poolGroups(cat){
     {label:"🍢 食物",words:byCat(WORDBANK.food,"food")},
     {label:"🧋 飲料",words:byCat(WORDBANK.food,"drink")}];
   else if(cat==="person")groups=[{label:"🧑 人物",words:byCat(WORDBANK.person,"person")}];
+  else if(cat==="takVIP")groups=[{label:"🥂 派對名流",words:TAK_BANKS.vip}];
+  else if(cat==="takTitle")groups=[{label:"🫥 微不足道的日常頭銜",words:TAK_BANKS.title}];
+  else if(cat==="takContrib")groups=[{label:"🤏 微不足道的貢獻",words:TAK_BANKS.contrib}];
+  else if(cat==="takRingTitle")groups=[{label:"🥊 沒氣勢的稱號",words:TAK_BANKS.ringTitle}];
+  else if(cat==="takRecord")groups=[{label:"📏 沒氣勢的戰績",words:TAK_BANKS.ringRecord}];
+  else if(cat==="takMove")groups=[{label:"💥 卑微的必殺技",words:TAK_BANKS.move}];
+  else if(cat==="takLimit")groups=[{label:"⚠️ 必殺技的限制條件",words:TAK_BANKS.limit}];
   else groups=[{label:CAT_NAME[cat]||cat,words:WORDBANK[cat]||[]}];
   const seen=new Set();
   return groups.map(g=>({label:g.label,words:g.words.filter(w=>!seen.has(w)&&seen.add(w))})).filter(g=>g.words.length);
@@ -2038,9 +1897,11 @@ const TEMPLATES=[
 {id:"milk",name:"【牛奶男孩式詭辯】我媽忘記那個東西叫什麼了",desc:"媽媽忘記名字，特徵在同一維度兩極來回跳，吐槽在「就是它／就不是它」之間荒謬輪迴。食物、家電、運動各走各的模式。",
  fields:[{k:"a",label:"那個東西（食物／家電／運動／動物都可以）",cat:"milkA"},{k:"e",label:"媽媽在哪裡看到／買到（地點）",cat:"place"}],
  build:v=>milkBuild(v)},
-{id:"takurou",name:"【たくろう式大喜利・隆重介紹】一本正經介紹大人物",desc:"たくろう《ビバリーヒルズ》式大喜利：吐槽先講出情境、一題一題逼問（這位是誰？旁邊這位呢？那你自己是？），裝傻一本正經給出隆重頭銜的大喜利回答，吐槽幾乎不吐槽、溫和接受，自謙一句「一點點」貫穿全段，笑點全在落差。",
- fields:[{k:"main",label:"主角（人物／房東的兒子／家電／食物／運動都可以）",cat:"milkA"},{k:"side",label:"配角人物（左右手／研發長／主廚）",cat:"person"},{k:"act",label:"日常小事（演講主題／行程）",cat:"action"}],
- build:v=>tutorialBuild({place:pick(["阿嬤家客廳","熱炒店包廂","廟口廣場","河濱公園","公司茶水間","夜市套圈圈攤位"]),food:pick(["滷肉飯加半熟蛋","鹽酥雞加九層塔","蚵仔煎","牛肉麵","大腸包小腸","臭豆腐"].filter(x=>x!==v.main)),...v})},
+{id:"takurou",name:"【たくろう式大喜利・隆重介紹】一本正經介紹大人物",desc:"たくろう真實代表作雙模板：《ビバリーヒルズ》派對——木村浮誇介紹名流，突然把球丟給赤木逼他自我介紹，赤木報出微不足道的日常頭銜，木村溫和接受、「一點點」貫穿全段；《リングアナ》格鬥司儀——木村拉滿熱血氣場遞麥，赤木用司儀腔喊出沒氣勢的稱號、戰績與卑微必殺技。卡片內可切換兩套。",
+ fields:[{k:"vip",label:"大人物（第一位名流）",cat:"takVIP"},{k:"vip2",label:"大人物（第二位名流）",cat:"takVIP"},{k:"title",label:"赤木的日常頭銜",cat:"takTitle"},{k:"contrib",label:"微不足道的貢獻",cat:"takContrib"}],
+ variants:{party:{label:"🥂《ビバリーヒルズ》比佛利山莊派對",fields:[{k:"vip",label:"大人物（第一位名流）",cat:"takVIP"},{k:"vip2",label:"大人物（第二位名流）",cat:"takVIP"},{k:"title",label:"赤木的日常頭銜",cat:"takTitle"},{k:"contrib",label:"微不足道的貢獻",cat:"takContrib"}]},
+ ring:{label:"🥊《リングアナ》格鬥賽司儀",fields:[{k:"ringTitle",label:"沒氣勢的稱號",cat:"takRingTitle"},{k:"record",label:"沒氣勢的戰績",cat:"takRecord"},{k:"move",label:"卑微的必殺技",cat:"takMove"},{k:"limit",label:"必殺技的限制條件",cat:"takLimit"}]}},
+ build:v=>takurouBuild(v)},
 {id:"quantum",name:"【正經胡說八道】台灣日常的量子力學分析",desc:"用科學理論硬凹台灣日常：現象→假設→實驗→數據→結論，證據全部從選的詞的類別特徵長出來，吐槽一路打臉。",
  fields:[{k:"thing",label:"台灣日常鳥事／物品（家電／運動也可以）",cat:"thingPlus"},{k:"place",label:"事發地點",cat:"place"},{k:"person",label:"幕後黑手（人物）",cat:"person"}],
  build:v=>quantumBuild({food:pick(["五顆地瓜","臭豆腐","滷肉飯加半熟蛋","雞排切塊不加辣","地瓜球"]),emo:pick(WORDBANK.emotion),...v})},
@@ -2057,15 +1918,15 @@ const TEMPLATES=[
 let G3=null;
 function startG3(){
   if(window.speechSynthesis)try{speechSynthesis.cancel();}catch(e){}
-  G3={tpl:0,vals:{},lines:[],idx:-1,playing:false,speed:1,paused:false};
+  G3={tpl:0,vals:{},lines:[],idx:-1,playing:false,speed:1,paused:false,takurouMode:"party"};
   $("#gameRoot").innerHTML=stageHead("🌀 詭辯段子產生器","選一個經典漫才模板，從下拉選單選台灣關鍵字（懶得選就按🎲隨機、⚡一鍵全隨機），一鍵生成荒謬段子，登上 M-1 舞台雙聲道開演。生成超過 3 次解鎖🏅五顆地瓜守護者。");
   renderG3Form();
 }
-function g3Fields(){return TEMPLATES[G3.tpl].fields;}
+function g3Fields(){const t=TEMPLATES[G3.tpl];return t.variants?t.variants[G3.takurouMode].fields:t.fields;}
 function renderG3Form(){
   const t=TEMPLATES[G3.tpl];
   /* 預設先隨機選好一組合法組合，按生成就能直接開演；切換模板保留還在池裡的選擇 */
-  t.fields.forEach(f=>{if(!poolWords(f.cat).includes(G3.vals[f.k]))G3.vals[f.k]=pickFromPool(f.cat);});
+  g3Fields().forEach(f=>{if(!poolWords(f.cat).includes(G3.vals[f.k]))G3.vals[f.k]=pickFromPool(f.cat);});
   const fieldHtml=f=>{
     const groups=poolGroups(f.cat);
     const opts=groups.length>1
@@ -2077,10 +1938,12 @@ function renderG3Form(){
    "<div class='choices'>"+TEMPLATES.map((x,i)=>"<button class='choice' type='button' data-tpl='"+i+"' style='"+(i===G3.tpl?"outline:3px solid #ffd400;":"")+"'><b>"+esc(x.name)+"</b><p>"+esc(x.desc)+"</p></button>").join("")+"</div>"
   +"<div class='row center' style='margin:14px 0'><button class='btn primary' type='button' id='g3AllRandom'>⚡ 一鍵全隨機生成荒謬劇本</button></div>"
   +"<p class='feedback' style='text-align:center;margin:0 0 10px'>👇 每個欄位從下拉選單選詞，選到滿意再開演；🎲 單欄隨機、⚡ 全部隨機</p>"
-  +"<div class='g3grid'>"+t.fields.map(fieldHtml).join("")+"</div>"
+  +(t.variants?"<div class='row center' style='margin:0 0 12px'>"+Object.keys(t.variants).map(m=>"<button class='btn"+(G3.takurouMode===m?" primary":"")+"' type='button' data-takmode='"+m+"'>"+esc(t.variants[m].label)+"</button>").join("")+"</div>":"")
+  +"<div class='g3grid'>"+g3Fields().map(fieldHtml).join("")+"</div>"
   +"<div class='row center'><button class='btn primary' type='button' id='g3Stage'>🎬 登上 M-1 舞台開演！</button></div>"
   +"<div id='g3StageArea'></div>";
   document.querySelectorAll("[data-tpl]").forEach(el=>el.addEventListener("click",()=>{collectG3();G3.tpl=+el.dataset.tpl;renderG3Form();}));
+  document.querySelectorAll("[data-takmode]").forEach(el=>el.addEventListener("click",()=>{collectG3();G3.takurouMode=el.dataset.takmode;SFX.ding(3);renderG3Form();}));
   document.querySelectorAll("[data-dice]").forEach(el=>el.addEventListener("click",()=>{const sel=$("#g3_"+el.dataset.dice);sel.value=pickFromPool(el.dataset.cat);G3.vals[el.dataset.dice]=sel.value;SFX.ding(3);}));
   document.querySelectorAll(".g3inrow select").forEach(el=>el.addEventListener("change",()=>{collectG3();}));
   $("#g3AllRandom").addEventListener("click",()=>{g3Fields().forEach(f=>{$("#g3_"+f.k).value=pickFromPool(f.cat);});SFX.combo(5);generateG3();});
@@ -2092,6 +1955,7 @@ function generateG3(){
   const v={};
   g3Fields().forEach(f=>{v[f.k]=poolWords(f.cat).includes(G3.vals[f.k])?G3.vals[f.k]:pickFromPool(f.cat);G3.vals[f.k]=v[f.k];const el=$("#g3_"+f.k);if(el)el.value=v[f.k];});
   const t=TEMPLATES[G3.tpl];
+  if(t.id==="takurou")v.mode=G3.takurouMode;
   G3.lines=t.build(v).map(l=>({who:l[0],text:l[1],punch:!!l[2]}));
   G3.idx=-1;G3.playing=false;G3.paused=false;
   P.g3count=(P.g3count||0)+1;P.best.g3=P.g3count;save();renderProfile();
@@ -2099,9 +1963,10 @@ function generateG3(){
   SFX.cheer();confetti(70);
   renderG3Stage();
 }
+function g3WhoLabel(who){return who==="kimura"?"🎩 木村":who==="akagi"?"🫥 赤木":who==="boke"?"🤪 裝傻":"😤 吐槽";}
 function g3ScriptText(){
   const t=TEMPLATES[G3.tpl];
-  return "🌀【漫才遊樂場】詭辯段子產生器\\n模板："+t.name+"\\n\\n"+G3.lines.map(l=>(l.who==="boke"?"🤪 裝傻：":"😤 吐槽：")+l.text).join("\\n")+"\\n\\n你也來生成一段荒謬段子！";
+  return "🌀【漫才遊樂場】詭辯段子產生器\\n模板："+t.name+"\\n\\n"+G3.lines.map(l=>g3WhoLabel(l.who)+"："+l.text).join("\\n")+"\\n\\n你也來生成一段荒謬段子！";
 }
 function renderG3Stage(){
   const t=TEMPLATES[G3.tpl];
@@ -2154,7 +2019,9 @@ function ttsPlay(){
     const l=G3.lines[G3.idx];
     const u=new SpeechSynthesisUtterance(l.text);
     const voice=ttsVoice();if(voice)u.voice=voice;u.lang="zh-TW";
-    if(l.who==="boke"){u.pitch=0.9;u.rate=1.0*G3.speed;}
+    if(l.who==="kimura"){u.pitch=1.12;u.rate=1.18*G3.speed;}
+    else if(l.who==="akagi"){u.pitch=0.95;u.rate=0.90*G3.speed;}
+    else if(l.who==="boke"){u.pitch=0.9;u.rate=1.0*G3.speed;}
     else{u.pitch=1.25;u.rate=1.25*G3.speed;}
     u.onend=()=>{if(G3.playing)setTimeout(speakNext,160);};
     u.onerror=()=>{if(G3.playing)setTimeout(speakNext,160);};
@@ -2177,8 +2044,8 @@ function makeG3Poster(){
     x.textAlign="left";x.font="400 30px 'PingFang TC','Microsoft JhengHei',sans-serif";
     let y=330;
     for(const l of G3.lines.slice(0,10)){
-      x.fillStyle=l.who==="boke"?"#ffe9b0":"#ffd400";
-      y=wrapCanvas(x,(l.who==="boke"?"🤪 ":"😤 ")+l.text,80,y,740,40)+14;
+      x.fillStyle=(l.who==="boke"||l.who==="akagi")?"#ffe9b0":"#ffd400";
+      y=wrapCanvas(x,g3WhoLabel(l.who)+"："+l.text,80,y,740,40)+14;
       if(y>1020)break;
     }
     x.textAlign="center";x.fillStyle="#ffd400";x.font="800 32px sans-serif";
