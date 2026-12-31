@@ -54,7 +54,7 @@ a{color:var(--gold)}
 .stage .sub{color:var(--dim);margin:0 0 16px;line-height:1.65}
 .hidden{display:none!important}
 .meterwrap{background:#26262e;border:1px solid var(--line);border-radius:999px;height:24px;overflow:hidden;position:relative}
-.meter{height:100%;width:50%;background:linear-gradient(90deg,#ff5a00,var(--gold));transition:width .35s}
+.meter{height:100%;width:50%;background:linear-gradient(90deg,#c2380a,var(--gold));transition:width .35s}
 .meterlabel{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin:6px 2px 12px}
 .combo{font-size:20px;font-weight:900;color:var(--gold)}
 .combo .flame{filter:drop-shadow(0 0 6px #ff7b00)}
@@ -128,7 +128,7 @@ input[type=text],textarea.ans,select{font-family:inherit}
 .choice p{color:var(--dim);line-height:1.65;margin:6px 0 0;font-size:14px}
 .statbar{display:grid;grid-template-columns:74px 1fr 34px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
 .statbar .bar{background:#2b2b31;border-radius:999px;height:14px;overflow:hidden}
-.statbar .fill{height:100%;background:linear-gradient(90deg,#ff5a00,var(--gold))}
+.statbar .fill{height:100%;background:linear-gradient(90deg,#c2380a,var(--gold))}
 .kuji{font-size:clamp(64px,16vw,120px);font-weight:900;color:var(--gold);text-align:center;text-shadow:0 4px 0 #7a4d00;min-height:150px;display:flex;align-items:center;justify-content:center}
 .flipcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-top:14px}
 .flip{background:linear-gradient(180deg,#3d0509,#1a0205);border:2px solid var(--gold);border-radius:14px;padding:14px 8px;text-align:center;min-height:104px}
@@ -212,7 +212,7 @@ body{overflow-x:hidden}
 @keyframes bubblePop{from{transform:scale(.7) translateX(-14px);opacity:0}to{transform:none;opacity:1}}
 .bubble.punch{animation:punchPulse .5s ease-in-out infinite alternate}
 @keyframes punchPulse{from{box-shadow:0 0 0 0 rgba(255,212,0,.0)}to{box-shadow:0 0 26px 4px rgba(255,212,0,.75)}}
-.meter{background:linear-gradient(90deg,#ff5a00,#ffd400,#ffe45c,#ff5a00);background-size:220% 100%;animation:meterFlow 1.1s linear infinite}
+.meter{background:linear-gradient(90deg,#c2380a,#ffd400,#ffe45c,#c2380a);background-size:220% 100%;animation:meterFlow 1.1s linear infinite}
 @keyframes meterFlow{from{background-position:0 0}to{background-position:220% 0}}
 .combo .flame{display:inline-block;animation:flameWig .32s ease-in-out infinite alternate}
 @keyframes flameWig{from{transform:scale(1) rotate(-7deg)}to{transform:scale(1.3) rotate(8deg)}}
@@ -289,7 +289,7 @@ table.rank tr:nth-child(2){animation-delay:.05s}table.rank tr:nth-child(3){anima
 .g3who{flex:0 0 auto;font-size:13px;color:var(--dim);padding-top:12px;font-weight:800}
 .g3bubble{background:#fff8e6;color:#1c1607;border-radius:16px;padding:12px 16px;font-size:clamp(16px,3.2vw,20px);line-height:1.6;font-weight:700;max-width:78%}
 .g3line.tsuk .g3bubble,.g3line.kimura .g3bubble{background:var(--gold)}
-.g3line.active .g3bubble{box-shadow:0 0 0 3px #ff5a00,0 0 26px rgba(255,212,0,.85);transform:scale(1.03)}
+.g3line.active .g3bubble{box-shadow:0 0 0 3px #c2380a,0 0 26px rgba(255,212,0,.85);transform:scale(1.03)}
 .g3poster{text-align:center;margin-top:14px}.g3poster img{max-width:min(420px,100%);border-radius:14px;border:2px solid var(--gold)}
 
 /* 一發藝急救箱 */
@@ -314,8 +314,8 @@ table.rank tr:nth-child(2){animation-delay:.05s}table.rank tr:nth-child(3){anima
 .gagFx.hair .line{color:#ffe9b0}
 .gagFx.hair .hairline{position:absolute;top:-10%;width:5px;height:75vh;background:linear-gradient(180deg,transparent,#3a2a18 30%,#120c04);border-radius:99px;transform-origin:top;animation:hairSwing 1.5s ease-in-out both}
 @keyframes hairSwing{0%{transform:rotate(38deg)}55%{transform:rotate(-30deg)}100%{transform:rotate(8deg)}}
-.gagFx.flames{background:radial-gradient(ellipse 90% 60% at 50% 105%,rgba(255,90,0,.75),rgba(163,22,33,.35) 55%,transparent 75%)}
-.gagFx.flames .line{color:#ffb300;text-shadow:0 4px 0 #7a1e00,0 0 54px rgba(255,90,0,.95)}
+.gagFx.flames{background:radial-gradient(ellipse 90% 60% at 50% 105%,rgba(194,56,10,.75),rgba(163,22,33,.35) 55%,transparent 75%)}
+.gagFx.flames .line{color:#ffb300;text-shadow:0 4px 0 #7a1e00,0 0 54px rgba(194,56,10,.95)}
 .gagFx.freeze{background:rgba(70,80,95,.55);filter:grayscale(.9)}
 .gagFx.freeze .line{color:#dfe6ee;text-shadow:0 3px 0 #556}
 .gagFx.launch .inner{animation:gagLaunch 1.7s ease-in both}
@@ -717,7 +717,7 @@ footer a{color:var(--ochre2)}
    thin teal/orange borders, Crash yellow buttons/badges, orange marquee
    strip, cream text. Keep yellow+warm black+cream+deep teal+ochre/bronze;
    red family minimal — orange only as thin accent/marquee. */
-:root{--bg:#0d1f1c;--bg2:#0a1715;--card:#122b28;--card2:#17332f;--teal-line:#2c4f49;--orange:#ff5a00;
+:root{--bg:#0d1f1c;--bg2:#0a1715;--card:#122b28;--card2:#17332f;--teal-line:#2c4f49;--orange:#c2380a;
 --ink:#f5ecd7;--cream:#f5ecd7;--paper:#122b28;--text:#f5ecd7;--dim:#b9c4b8;--line:#2c4f49;
 --yellow:#ffd400;--mustard:#e9a90c;--ochre:#c99a4a;--ochre2:#a97c34;--bronze:#b08a68;
 --deepteal:#0e4f4a;--deepteal2:#093833;--teal:#177a6e;--dark:#0d1f1c;--dark2:#0a1715;--sand:#cfd6c4}
@@ -733,7 +733,7 @@ a{color:var(--yellow)}
 .curtain{background:repeating-linear-gradient(90deg,#0a1a17 0 14px,#12302b 14px 28px,#07120f 28px 42px);opacity:.5}
 /* hero */
 .hero{border-left-color:var(--yellow);box-shadow:-10px 0 0 -4px var(--orange)}
-.hero h1{color:var(--cream);text-shadow:4px 4px 0 rgba(255,90,0,.85),9px 9px 0 rgba(169,124,52,.45)}
+.hero h1{color:var(--cream);text-shadow:4px 4px 0 rgba(194,56,10,.85),9px 9px 0 rgba(169,124,52,.45)}
 .hero .en{color:var(--yellow)}
 .hero .heroSub{color:#d8e0d2;background:linear-gradient(90deg,var(--orange),var(--yellow) 55%,var(--ochre)) left bottom/100% 5px no-repeat}
 .hero::after{color:var(--ochre)}
@@ -784,7 +784,7 @@ a{color:var(--yellow)}
 .homeNote{color:#aebbae}
 /* stage & game surfaces */
 .stage,.g3stage{background:radial-gradient(ellipse 80% 50% at 50% 0,rgba(255,212,0,.14),transparent 60%),linear-gradient(180deg,#17332f,#0a1c19);border:2px solid var(--teal-line);box-shadow:0 0 0 5px rgba(245,236,215,.08),16px 16px 0 rgba(0,0,0,.8);color:var(--cream)}
-.stage h2,.g3stage h3{color:var(--cream);text-shadow:3px 3px 0 rgba(255,90,0,.7)}
+.stage h2,.g3stage h3{color:var(--cream);text-shadow:3px 3px 0 rgba(194,56,10,.7)}
 .stage .sub{color:#c3cec0}
 .bubble,.g3bubble{background:var(--cream);color:#211a10;border:3px solid #171207;box-shadow:7px 7px 0 var(--orange)}
 .g3bubble{box-shadow:6px 6px 0 var(--teal)}
@@ -830,13 +830,13 @@ table.rank td,table.rank th{border-bottom:1px solid var(--teal-line);color:var(-
 table.rank tr.me{background:rgba(255,212,0,.18);color:var(--cream)}
 .meter{background:linear-gradient(90deg,var(--bronze),var(--ochre),var(--yellow),var(--teal))}
 .zone.good{background:var(--ochre)}
-.bigword span,.kuji{color:var(--cream);text-shadow:5px 5px 0 rgba(255,90,0,.85),-3px -3px 0 var(--deepteal)}
+.bigword span,.kuji{color:var(--cream);text-shadow:5px 5px 0 rgba(194,56,10,.85),-3px -3px 0 var(--deepteal)}
 .gagFx .who{background:var(--cream);color:#171207;border-color:#171207;box-shadow:5px 5px 0 var(--orange)}
-.gagFx .line{color:var(--cream);text-shadow:5px 5px 0 rgba(255,90,0,.85),-3px -3px 0 var(--deepteal)}
+.gagFx .line{color:var(--cream);text-shadow:5px 5px 0 rgba(194,56,10,.85),-3px -3px 0 var(--deepteal)}
 .gagFx .sub{background:#0a1c19;color:var(--cream);border:2px solid var(--mustard)}
 footer{border-top:3px solid var(--teal-line);color:#aebbae}
 footer a{color:var(--yellow)}
-@media(max-width:560px){.hero h1{text-shadow:3px 3px 0 rgba(255,90,0,.85),6px 6px 0 rgba(169,124,52,.45)}.rescue{box-shadow:7px 7px 0 rgba(0,0,0,.85)}.stage,.g3stage{box-shadow:0 0 0 4px rgba(245,236,215,.08),8px 9px 0 rgba(0,0,0,.8)}}
+@media(max-width:560px){.hero h1{text-shadow:3px 3px 0 rgba(194,56,10,.85),6px 6px 0 rgba(169,124,52,.45)}.rescue{box-shadow:7px 7px 0 rgba(0,0,0,.85)}.stage,.g3stage{box-shadow:0 0 0 4px rgba(245,236,215,.08),8px 9px 0 rgba(0,0,0,.8)}}
 
 
 /* ===== CREAM PAPER REVERT 2026-12-31 =====
@@ -960,16 +960,16 @@ footer a{color:var(--ochre2)}
 @media(max-width:560px){.hero h1{text-shadow:3px 3px 0 var(--yellow),6px 6px 0 rgba(150,104,31,.45)}.rescue{box-shadow:7px 7px 0 var(--yellow),7px 7px 0 3px #241a12}.stage,.g3stage{box-shadow:0 0 0 4px rgba(251,244,226,.9),8px 9px 0 rgba(36,26,18,.85)}}
 
 /* ===== VIVID ORANGE-RED ACCENTS 2026-12-31 =====
-   Amos: red blocks OK, but vivid like BBFFMF #ff5a00 — no dull
+   Amos: red blocks OK vivid but #ff5a00 too bright — deepened to #c2380a, no dull
    tomato/terracotta. Cream base stays large, Crash yellow + warm
    black primary, vivid orange-red secondary blocks, teal/ochre minor. */
-:root{--vivid:#ff5a00;--orange:#ff5a00}
+:root{--vivid:#c2380a;--orange:#c2380a}
 body:after{background:linear-gradient(90deg,#241a12 0 18%,var(--yellow) 18% 38%,var(--vivid) 38% 58%,var(--deepteal) 58% 78%,var(--ochre) 78% 100%)}
 ::selection{background:var(--vivid);color:#fff8e8}
 .hero h1{text-shadow:4px 4px 0 var(--yellow),9px 9px 0 var(--vivid)}
 .hero .heroSub{background:linear-gradient(90deg,#241a12,var(--yellow) 45%,var(--vivid)) left bottom/100% 5px no-repeat}
 /* ticker: BBFFMF-style vivid marquee strip */
-.ticker{background:var(--vivid);border:3px solid #241a12;border-left:10px solid #241a12;color:#241a12;box-shadow:6px 6px 0 #241a12}
+.ticker{background:var(--vivid);border:3px solid #241a12;border-left:10px solid #241a12;color:#fff8e8;box-shadow:6px 6px 0 #241a12}
 /* rescue: warm black block, vivid button + hazard strip */
 .rescue{box-shadow:10px 10px 0 var(--vivid),10px 10px 0 3px #241a12}
 .rescue h2{text-shadow:3px 3px 0 var(--vivid)}
@@ -997,7 +997,7 @@ body:after{background:linear-gradient(90deg,#241a12 0 18%,var(--yellow) 18% 38%,
 .shareBtn{appearance:none;border:3px solid #241a12;border-radius:0;box-shadow:4px 4px 0 #241a12;color:#fff;font-weight:900;font-size:14.5px;padding:9px 14px;cursor:pointer;font-family:inherit;transition:transform .1s,box-shadow .1s}
 .shareBtn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #241a12}
 .shareBtn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #241a12}
-.shareBtn.line{background:#06c755}.shareBtn.threads{background:#000}.shareBtn.fb{background:#1877f2}.shareBtn.x{background:#333}.shareBtn.copy{background:#f5c518;color:#241a12}.shareBtn.native{background:#ff5a00}
+.shareBtn.line{background:#06c755}.shareBtn.threads{background:#000}.shareBtn.fb{background:#1877f2}.shareBtn.x{background:#333}.shareBtn.copy{background:#f5c518;color:#241a12}.shareBtn.native{background:#c2380a}
 .shareHome{margin:16px 0;padding:14px 16px;text-align:center;background:#fbf4e2;border:3.5px solid #241a12;box-shadow:8px 8px 0 #241a12;color:#241a12}
 .shareHome h2{margin:0 0 4px;font-size:clamp(19px,3.6vw,25px);font-weight:900}
 .shareHome p{margin:0;color:#4a3f30;font-weight:700;line-height:1.6}
@@ -1435,7 +1435,7 @@ function bindCopy(){const b=$("#copyBtn");if(!b)return;b.addEventListener("click
 (function(){const box=$("#dustBox");if(!box)return;let h="";for(let i=0;i<26;i++){const s=4+Math.random()*9;h+="<span class='dust' style='left:"+(Math.random()*100)+"%;top:0;width:"+s+"px;height:"+s+"px;animation-duration:"+(9+Math.random()*11)+"s;animation-delay:-"+(Math.random()*14)+"s'></span>";}box.innerHTML=h;})();
 const reducedMotion=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function confetti(n){if(reducedMotion)return;const cv=$("#confettiCv"),ctx=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
-  const colors=["#ffd400","#ffe45c","#ff5a00","#a31621","#fff8e6","#4ade80"];
+  const colors=["#ffd400","#ffe45c","#c2380a","#a31621","#fff8e6","#4ade80"];
   const parts=Array.from({length:n||130},()=>({x:Math.random()*cv.width,y:-30-Math.random()*cv.height*.35,w:6+Math.random()*8,h:8+Math.random()*10,vy:2.2+Math.random()*3.6,vx:-1.6+Math.random()*3.2,rot:Math.random()*Math.PI,vr:-.16+Math.random()*.32,c:colors[Math.floor(Math.random()*colors.length)]}));
   const t0=performance.now();
   (function frame(now){const el=now-t0;ctx.clearRect(0,0,cv.width,cv.height);
@@ -1765,7 +1765,7 @@ function finishG1(){
 function svgScene(kind){
   const head="<svg viewBox='0 0 340 190' role='img' aria-label='看圖說故事'>";
   if(kind==="store")return head+"<rect width='340' height='190' fill='#0d2b1d'/><rect x='30' y='40' width='280' height='120' fill='#fff'/><rect x='30' y='40' width='280' height='26' fill='#009a44'/><text x='170' y='59' text-anchor='middle' font-size='17' font-weight='bold' fill='#fff'>超商</text><circle cx='110' cy='105' r='20' fill='#ffd9b3'/><rect x='88' y='124' width='44' height='36' fill='#009a44'/><circle cx='235' cy='105' r='20' fill='#ffd9b3'/><rect x='213' y='124' width='44' height='36' fill='#345'/><rect x='60' y='150' width='220' height='12' fill='#8a5a2b'/><text x='170' y='184' text-anchor='middle' font-size='15' fill='#ffd400'>櫃檯前，店員正對客人做一件怪事…</text></svg>";
-  if(kind==="scooter")return head+"<rect width='340' height='190' fill='#1b2436'/><rect y='150' width='340' height='40' fill='#333'/><circle cx='105' cy='150' r='26' fill='none' stroke='#ffd400' stroke-width='7'/><circle cx='240' cy='150' r='26' fill='none' stroke='#ffd400' stroke-width='7'/><path d='M105 150 L160 92 L225 92 L240 150 M160 92 L140 150' stroke='#ff5a00' stroke-width='9' fill='none'/><circle cx='168' cy='58' r='19' fill='#ffd9b3'/><path d='M168 77 L160 92 M168 84 L205 78' stroke='#fff' stroke-width='8'/><rect x='196' y='58' width='46' height='42' rx='6' fill='#00a651'/><text x='170' y='184' text-anchor='middle' font-size='15' fill='#ffd400'>這台機車後座載的東西不太對勁…</text></svg>";
+  if(kind==="scooter")return head+"<rect width='340' height='190' fill='#1b2436'/><rect y='150' width='340' height='40' fill='#333'/><circle cx='105' cy='150' r='26' fill='none' stroke='#ffd400' stroke-width='7'/><circle cx='240' cy='150' r='26' fill='none' stroke='#ffd400' stroke-width='7'/><path d='M105 150 L160 92 L225 92 L240 150 M160 92 L140 150' stroke='#c2380a' stroke-width='9' fill='none'/><circle cx='168' cy='58' r='19' fill='#ffd9b3'/><path d='M168 77 L160 92 M168 84 L205 78' stroke='#fff' stroke-width='8'/><rect x='196' y='58' width='46' height='42' rx='6' fill='#00a651'/><text x='170' y='184' text-anchor='middle' font-size='15' fill='#ffd400'>這台機車後座載的東西不太對勁…</text></svg>";
   if(kind==="grandma")return head+"<rect width='340' height='190' fill='#3a1020'/><circle cx='170' cy='74' r='38' fill='#ffd9b3'/><path d='M132 66 Q140 28 170 28 Q200 28 208 66 Q188 44 170 46 Q152 44 132 66' fill='#ddd'/><circle cx='154' cy='74' r='5' fill='#111'/><circle cx='186' cy='74' r='5' fill='#111'/><path d='M152 96 Q170 108 188 96' stroke='#111' stroke-width='5' fill='none'/><path d='M104 190 Q116 128 170 124 Q224 128 236 190Z' fill='#a31621'/><rect x='238' y='104' width='58' height='40' rx='9' fill='#fff'/><path d='M238 124 L218 116 L240 138Z' fill='#fff'/><text x='267' y='130' text-anchor='middle' font-size='19' fill='#111'>？？？</text><text x='170' y='184' text-anchor='middle' font-size='15' fill='#ffd400'>阿嬤對著手機說了什麼，全家都安靜了？</text></svg>";
   return head+"<rect width='340' height='190' fill='#241a02'/><rect x='45' y='34' width='250' height='58' rx='10' fill='#ffd400'/><text x='170' y='72' text-anchor='middle' font-size='24' font-weight='bold' fill='#111'>夜市攤販招牌</text><rect x='70' y='104' width='200' height='10' fill='#8a5a2b'/><circle cx='110' cy='134' r='17' fill='#ffd9b3'/><rect x='90' y='150' width='40' height='34' fill='#a31621'/><circle cx='232' cy='134' r='17' fill='#ffd9b3'/><rect x='212' y='150' width='40' height='34' fill='#345'/><text x='170' y='184' text-anchor='middle' font-size='15' fill='#ffd400'>招牌上寫了什麼，客人看完轉頭就走？</text></svg>";
 }
