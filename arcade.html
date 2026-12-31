@@ -524,6 +524,46 @@ footer a{color:var(--tomato)}
 .audience{border-top-color:rgba(216,205,178,.4)}
 .audience .head{background:#0b130f;box-shadow:0 -3px 0 rgba(245,197,24,.4) inset}
 @media(max-width:560px){.card h3{font-size:17px}.stage,.g3stage{box-shadow:0 0 0 4px var(--cream),0 0 0 6px var(--ink),8px 9px 0 rgba(94,58,28,.85)}.rescue{box-shadow:6px 6px 0 var(--ink)}.hero h1{text-shadow:3px 3px 0 var(--tomato),6px 6px 0 rgba(233,169,12,.5)}}
+/* ===== SPAIN REFS REFINEMENT 2026-12-31 (4 more photos) =====
+   Sampled: ochre facade #a87848/#c09060, terracotta playground #d87848/#c06030,
+   graffiti coral-red, deep teal suitcase/shirt, bronze suitcase #a9765a,
+   sun-bleached cream walls, deep warm shadows #241a12. */
+:root{--ochre:#b9822e;--ochre2:#96681f;--terra:#d96a3b;--terra2:#b95027;--coral:#e4572e;--bronze:#a9765a;--deepteal:#0e4f4a;--deepteal2:#093833;--wall:#f5ecd7;--shadow:#241a12;
+--paper:#f5ecd7;--cream:#fbf4e2;--ink:#241a12;--tomato:#d94f2a;--tomato2:#b23a1d;--teal:#0e5a50;--teal2:#093833;--mustard:#d99a16;--orange:#d96a3b;--dark:#122b28;--dark2:#0b1f1d;--sand:#dcc9a3}
+body{background:
+ radial-gradient(ellipse 85% 42% at 50% -8%,rgba(217,154,22,.38),transparent 62%),
+ radial-gradient(ellipse 55% 34% at 97% 8%,rgba(217,106,59,.22),transparent 60%),
+ radial-gradient(ellipse 55% 34% at 2% 24%,rgba(14,79,74,.16),transparent 60%),
+ linear-gradient(180deg,#f8efdb 0%,var(--paper) 46%,#ead9b8 100%)}
+body:after{background:linear-gradient(90deg,var(--terra) 0 20%,var(--ochre) 20% 40%,var(--coral) 40% 60%,var(--deepteal) 60% 80%,var(--yellow) 80% 100%)}
+.hero h1{text-shadow:4px 4px 0 var(--terra),9px 9px 0 rgba(185,130,46,.55)}
+.hero .en{color:var(--deepteal)}
+/* graffiti brush underline under hero sub */
+.hero .heroSub{display:inline-block;padding-bottom:6px;background:linear-gradient(90deg,var(--coral),var(--terra) 55%,var(--ochre)) left bottom/100% 5px no-repeat;border-radius:2px}
+.ticker{box-shadow:5px 5px 0 var(--ochre)}
+/* rescue: terracotta playground block */
+.rescue{background:linear-gradient(140deg,#e2763f 0%,var(--terra) 52%,var(--terra2) 100%)}
+.rescue h2{text-shadow:3px 3px 0 rgba(36,26,18,.9)}
+/* cards: ochre/terra/coral/deep-teal identities, bronze shadows */
+.menu .card:nth-child(1):before{background:var(--terra)}
+.menu .card:nth-child(2):before{background:var(--deepteal)}
+.menu .card:nth-child(3):before{background:var(--ochre)}
+.menu .card:nth-child(4):before{background:var(--coral)}
+.menu .card:nth-child(1){box-shadow:7px 7px 0 var(--terra2)}
+.menu .card:nth-child(2){box-shadow:7px 7px 0 var(--deepteal2)}
+.menu .card:nth-child(3){box-shadow:7px 7px 0 var(--ochre2)}
+.menu .card:nth-child(4){box-shadow:7px 7px 0 var(--bronze)}
+/* stage: deep teal suitcase darkroom */
+.stage,.g3stage{background:radial-gradient(ellipse 80% 50% at 50% 0,rgba(217,154,22,.24),transparent 60%),linear-gradient(180deg,#173a36,var(--dark2))}
+.btn{box-shadow:4px 4px 0 var(--terra)}
+.btn:hover{box-shadow:7px 7px 0 var(--terra)}
+.btn.primary{background:var(--terra)}
+.btn.primary:hover{background:var(--terra2)}
+.switch button.on{background:var(--terra)}
+.g3field{box-shadow:5px 5px 0 var(--deepteal)}
+.g3bubble{box-shadow:5px 5px 0 var(--deepteal)}
+footer a{color:var(--terra2)}
+@media(max-width:560px){.hero h1{text-shadow:3px 3px 0 var(--terra),6px 6px 0 rgba(185,130,46,.55)}}
 </style>
 </head>
 <body>
